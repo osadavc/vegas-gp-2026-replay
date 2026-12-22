@@ -1,0 +1,90 @@
+{
+ "base": "#15181d",
+ "parts": {
+  "headrest": {
+   "base": "#15181d",
+   "views": []
+  },
+  "cover": {
+   "base": "#15181d",
+   "views": []
+  },
+  "halo": {
+   "base": "#15181d",
+   "views": []
+  },
+  "mirror_*": {
+   "base": "#ff5a2c",
+   "views": []
+  },
+  "fw_footplate_*": {
+   "base": "#15181d"
+  },
+  "board_*": {
+   "base": "#15181d",
+   "views": []
+  },
+  "inlet_lip_*": {
+   "base": "#15181d"
+  },
+  "airbox": {
+   "views": [
+    "side_L",
+    "side_R",
+    "top"
+   ]
+  }
+ },
+ "finish": {
+  "#15181d": [
+   0.42,
+   0.0
+  ]
+ },
+ "decals": [
+  {
+   "file": "decal_number.svg",
+   "at": [
+    2140,
+    150,
+    880
+   ],
+   "dir": "left",
+   "size": [
+    230,
+    160
+   ],
+   "parts": [
+    "body",
+    "fin",
+    "airbox"
+   ]
+  },
+  {
+   "file": "decal_number.svg",
+   "at": [
+    2140,
+    -150,
+    880
+   ],
+   "dir": "right",
+   "size": [
+    230,
+    160
+   ],
+   "parts": [
+    "body",
+    "fin",
+    "airbox"
+   ]
+  }
+ ],
+ "drivers": {
+  "1": {
+   "code": "ONE"
+  },
+  "2": {
+   "code": "TWO"
+  }
+ }
+}

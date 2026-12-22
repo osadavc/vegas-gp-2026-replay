@@ -1,0 +1,17 @@
+{
+ "lat0": 36.1147,
+ "lon0": -115.166,
+ "mPerDegLon": 90033.02944809828,
+ "mPerDegLat": 110961.10308944994,
+ "scale": 1.0,
+ "rotationRad": 0.018533805299538814,
+ "tx": -137.44206772980996,
+ "ty": 581.7518358650025,
+ "note": "e=(lon-lon0)*mPerDegLon; n=(lat-lat0)*mPerDegLat; x=scale*(e*cos-n*sin)+tx; y=scale*(e*sin+n*cos)+ty; world X=x, Z=-y; Blender (x,y). TRUE METRES (scale 1): fitted by aligning the FIA 2026 circuit map (CAD, 6201 m centreline) to OSM roads and to the OpenF1 feed.",
+ "previous": {
+  "scale": 0.9974242215619683,
+  "rotationRad": 0.017629445823257466,
+  "tx": -138.45809507154726,
+  "ty": 580.1736270415835
+ }
+}

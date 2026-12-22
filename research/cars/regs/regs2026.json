@@ -1,0 +1,1718 @@
+{
+ "title": "2026 F1 car: regulation dimensions for modelling",
+ "units": "mm, degrees",
+ "regulation_issue": "FIA 2026 F1 Regulations Section C Issue 21, 2026-10-19 (the issue in force at Las Vegas, 19-21 Nov 2026)",
+ "frames": {
+  "fia": "X rearward, Y to the driver's RIGHT, Z up from the reference plane (bottom of the sprung floor, plank hangs 10 below). XF=0 front axle, XR=0 rear axle, XA=0 front of survival cell, XC=0 rear of cockpit, XDIF=0 final drive axis.",
+  "design": "x rearward from the front axle, y LEFT, z up from the GROUND. x = XF; x = wheelbase + XR; x = xa + XA; x = xc + XC. z = Z_fia + ride height at that x (cars are symmetric, so the Y sign does not matter).",
+  "note": "Every *_design block below already includes the estimated ride height."
+ },
+ "ride_height": {
+  "front": {
+   "value": 32,
+   "tag": "estimated",
+   "note": "reference plane above ground at the front axle, static/low-speed look. Real cars run about 20-40."
+  },
+  "rear": {
+   "value": 52,
+   "tag": "estimated",
+   "note": "reference plane above ground at the rear axle. Real cars run about 40-75 (little rake in 2026)."
+  },
+  "formula": "rh(x) = 32 + (52-32) * x / wheelbase"
+ },
+ "wheelbase": {
+  "max": {
+   "value": 3400,
+   "tag": "measured",
+   "ref": "C2.3.3",
+   "note": "Teams may be shorter. Measure from side photos; if unknown use 3400."
+  },
+  "default": {
+   "value": 3400,
+   "tag": "estimated",
+   "note": "most teams are believed to be at or near the maximum"
+  }
+ },
+ "axle_datums": {
+  "XF_minus_XA": {
+   "value": [
+    0,
+    150
+   ],
+   "tag": "measured",
+   "ref": "C2.3.4",
+   "note": "front axle is 0-150 behind the front bulkhead"
+  },
+  "XC_minus_XA": {
+   "value": [
+    1830,
+    2030
+   ],
+   "tag": "measured",
+   "ref": "C2.3.5"
+  },
+  "xa_default": {
+   "value": -90,
+   "tag": "estimated",
+   "note": "x of the front bulkhead in the design frame"
+  },
+  "xc_default": {
+   "value": 1860,
+   "tag": "estimated",
+   "note": "x of the cockpit rear plane (XC=0) in the design frame; allowed range is 1680..2030 from the two articles above. Fit per team: the halo front pin is at xc-975 and the roll hoop top is at xc+55"
+  },
+  "XPU_minus_XC": {
+   "value": [
+    360,
+    null
+   ],
+   "tag": "measured",
+   "ref": "C2.3.6"
+  },
+  "XDIF_minus_XR": {
+   "value": [
+    -60,
+    60
+   ],
+   "tag": "measured",
+   "ref": "C9.5.1"
+  },
+  "XDIF_Z": {
+   "value": [
+    260,
+    280
+   ],
+   "tag": "measured",
+   "ref": "C9.5.1"
+  }
+ },
+ "width": {
+  "bodywork_max": {
+   "value": 1900,
+   "tag": "measured",
+   "ref": "C2.3.1",
+   "note": "950 each side for everything except tyres, rims and rim-mounted parts"
+  },
+  "floor_max": {
+   "value": 1540,
+   "tag": "measured",
+   "ref": "RV-FLOOR-BODY 4.9",
+   "note": "y 770 at XF 1100 narrowing linearly to 700 at XR -335"
+  },
+  "front_hub_face_y": {
+   "value": 603,
+   "tag": "measured",
+   "ref": "C10.10.1",
+   "note": "inboard plane of the front rim, max"
+  },
+  "rear_hub_face_y": {
+   "value": 525,
+   "tag": "measured",
+   "ref": "C10.10.1",
+   "note": "inboard plane of the rear rim, max"
+  },
+  "over_front_tyres": {
+   "value": 1874,
+   "tag": "scaled",
+   "note": "2*(603+334): outer face of the front rim at the limit; the tyre is centred on the rim and bulges less than the rim is wide"
+  },
+  "over_rear_tyres": {
+   "value": 1891,
+   "tag": "scaled",
+   "note": "2*(525+420.3)"
+  }
+ },
+ "tyres": {
+  "front": {
+   "diameter": {
+    "value": 705,
+    "tag": "measured",
+    "ref": "Mercedes-AMG F1, 2026 British GP tyre article"
+   },
+   "width": {
+    "value": 280,
+    "tag": "measured",
+    "ref": "same source; 25 narrower than 2025"
+   },
+   "designation": "280/705-18"
+  },
+  "rear": {
+   "diameter": {
+    "value": 710,
+    "tag": "measured",
+    "ref": "same source"
+   },
+   "width": {
+    "value": 375,
+    "tag": "measured",
+    "ref": "same source; 30 narrower than 2025"
+   },
+   "designation": "375/710-18"
+  },
+  "loaded_radius_front": {
+   "value": 347,
+   "tag": "estimated",
+   "note": "static deflection about 5-6 mm; the model keeps the tyre round with the axle at diameter/2"
+  },
+  "loaded_radius_rear": {
+   "value": 349,
+   "tag": "estimated",
+   "note": "see above"
+  },
+  "tread_width_front": {
+   "value": 245,
+   "tag": "estimated",
+   "note": "flat contact band before the shoulder radius"
+  },
+  "tread_width_rear": {
+   "value": 330,
+   "tag": "estimated",
+   "note": "flat contact band before the shoulder radius"
+  },
+  "compound_colours": {
+   "soft": "red",
+   "medium": "yellow",
+   "hard": "white",
+   "intermediate": "green",
+   "wet": "blue"
+  },
+  "las_vegas_nominated": "check race data; C3/C4/C5 is usual",
+  "section_width_mounted": {
+   "front": {
+    "value": 340,
+    "plus_minus": 10,
+    "tag": "scaled"
+   },
+   "rear": {
+    "value": 426,
+    "plus_minus": 10,
+    "tag": "scaled"
+   },
+   "outer_face_y": {
+    "front": 940,
+    "rear": 948,
+    "tag": "scaled"
+   },
+   "note": "280/375 are Pirelli nominal (tread) widths. The mounted tyre is wider and, except for tolerance, wider than its rim. Replaces the earlier 324/408, which was narrower than the regulation rim and therefore wrong.",
+   "evidence": [
+    {
+     "source": "Rims of 334 (front) and 420.3 (rear) overall width, see rims",
+     "gives": "section must be at least 334 / 420",
+     "quality": "measured, lower bound"
+    },
+    {
+     "source": "FIA generic orthographic drawing, research/cars/regs/ref/fia_generic_2026_ortho.jpg, scaled by tyre height, camber removed",
+     "gives": "front 331-341, rear 415-434",
+     "quality": "orthographic, best source",
+     "readings": "front view y 1000: edges x 99.5 and 219.5, tyre height 255 px = 705 mm. Rear view y 450-520: x 90.5 and 245.5, height 255 px = 710 mm. Top view (4.367 mm/px): front 263 to 348, rear 263 to 361, less the camber projection of 31 and 13 mm"
+    },
+    {
+     "source": "Audi, COTA, straight rear long lens (research/cars/audi/photos/late_03_rear_27_cota.jpg), about 5 deg yaw removed",
+     "gives": "rear 420-426, outer faces 1909 apart (y 955)",
+     "quality": "good",
+     "readings": "y 560-700: left tyre x 973 to 1237, right tyre 1835 to 2112, tyre height 413 px = 710 mm (1.719 mm/px): 454 and 476 apparent, outer faces 1958 apart, less about 50 mm of visible sidewall depth for the 5 deg yaw (estimated)"
+    },
+    {
+     "source": "Ferrari studio rear (ferrari/photos/la_21_rear.jpg), camera about 8.4 m away, perspective removed",
+     "gives": "rear 392-426, outer face y 938",
+     "quality": "fair: camera is close"
+    },
+    {
+     "source": "Audi studio rear (audi/photos/ref_studio_rear.jpg)",
+     "gives": "outer face y about 940",
+     "quality": "fair: camera distance assumed"
+    },
+    {
+     "source": "Aston Martin, Abu Dhabi, head-on long lens (astonmartin/photos/ad_front_14.jpg), yaw and steering removed",
+     "gives": "front 317-353, mean 335",
+     "quality": "weak: wheels steered"
+    },
+    {
+     "source": "Cadillac 1:1 floor mat, measured by car-cadillac",
+     "gives": "front 364, rear 437, outer faces about y 950",
+     "quality": "printed outline, larger than every photo; not used for the value"
+    }
+   ]
+  }
+ },
+ "rims": {
+  "bead_diameter": {
+   "value": [
+    462.5,
+    463
+   ],
+   "tag": "measured",
+   "ref": "C10.7.2 (18 inch)"
+  },
+  "lip_external_diameter": {
+   "value": 496,
+   "tag": "measured",
+   "ref": "C10.7.2"
+  },
+  "front": {
+   "overall_width": {
+    "value": 334,
+    "tag": "measured",
+    "ref": "C10.7.2"
+   },
+   "tyre_mounting_width": {
+    "value": 315,
+    "tag": "measured",
+    "ref": "C10.7.2"
+   }
+  },
+  "rear": {
+   "overall_width": {
+    "value": 420.3,
+    "tag": "measured",
+    "ref": "C10.7.2"
+   },
+   "tyre_mounting_width": {
+    "value": 401.3,
+    "tag": "measured",
+    "ref": "C10.7.2"
+   }
+  },
+  "material": {
+   "value": "magnesium alloy AZ70/AZ80",
+   "tag": "measured",
+   "ref": "C10.7.1"
+  },
+  "outboard_disc": {
+   "value": "annular, axisymmetric cover fixed to the rim and turning with it, fitted to all four wheels",
+   "tag": "measured",
+   "ref": "C10.7.5",
+   "note": "The 2022-25 standard full covers are gone: the hub and part of the spokes can be seen through the middle"
+  },
+  "wheel_nut_max_diameter": {
+   "value": 105,
+   "tag": "measured",
+   "ref": "C10.9.1"
+  },
+  "wheel_nut_max_length": {
+   "value": 75,
+   "tag": "measured",
+   "ref": "C10.9.1"
+  }
+ },
+ "brakes": {
+  "disc_diameter_front": {
+   "value": [
+    325,
+    345
+   ],
+   "tag": "measured",
+   "ref": "C11.3.3"
+  },
+  "disc_diameter_rear": {
+   "value": [
+    260,
+    280
+   ],
+   "tag": "measured",
+   "ref": "C11.3.3"
+  },
+  "disc_thickness_max": {
+   "value": 34,
+   "tag": "measured",
+   "ref": "C11.3.2"
+  },
+  "front_drum": {
+   "value": "prescribed shape, sealed drum with scoop inlet and outlet; rear deflector behind the front drum",
+   "tag": "measured",
+   "ref": "C3.14"
+  }
+ },
+ "suspension": {
+  "fairing_max_chord": {
+   "value": 100,
+   "tag": "measured",
+   "ref": "C3.17.3"
+  },
+  "fairing_max_aspect": {
+   "value": 3.5,
+   "tag": "measured",
+   "ref": "C3.17.3",
+   "note": "chord / thickness"
+  },
+  "front_incidence": {
+   "value": [
+    0,
+    10
+   ],
+   "tag": "measured",
+   "ref": "C3.17.3, nose down"
+  },
+  "rear_incidence": {
+   "value": [
+    -10,
+    10
+   ],
+   "tag": "measured",
+   "ref": "C3.17.3"
+  },
+  "track_rod_and_arms": "double wishbone + push or pull rod + track rod; layout is free per team"
+ },
+ "floor": {
+  "start_x": {
+   "value": 350,
+   "tag": "measured",
+   "ref": "RV-FLOOR-BODY"
+  },
+  "end_XR": {
+   "value": 300,
+   "tag": "measured",
+   "ref": "RV-FLOOR-BODY",
+   "note": "diffuser trailing edge 300 behind the rear axle"
+  },
+  "plan_max_XF_y": {
+   "value": [
+    [
+     350,
+     25
+    ],
+    [
+     1100,
+     300
+    ],
+    [
+     1100,
+     770
+    ],
+    [
+     "wb-335",
+     700
+    ],
+    [
+     "wb-335",
+     400
+    ],
+    [
+     "wb-150",
+     365
+    ],
+    [
+     "wb+300",
+     365
+    ]
+   ],
+   "tag": "measured",
+   "ref": "RV-FLOOR-BODY 4.1, 4.9"
+  },
+  "plan_min_XF_y": {
+   "value": [
+    [
+     450,
+     50
+    ],
+    [
+     1150,
+     250
+    ],
+    [
+     1150,
+     730
+    ],
+    [
+     "wb-360",
+     680
+    ],
+    [
+     "wb-360",
+     350
+    ],
+    [
+     "wb+290",
+     350
+    ]
+   ],
+   "tag": "measured",
+   "ref": "RS-FLOOR-BODY",
+   "note": "the floor must cover at least this outline"
+  },
+  "underside_profile_fia_z": {
+   "value": [
+    [
+     "wb-600",
+     75
+    ],
+    [
+     "wb-350",
+     175
+    ],
+    [
+     "wb+300",
+     250
+    ]
+   ],
+   "tag": "measured",
+   "ref": "RV-FLOOR-BODY 4.11",
+   "note": "upper limit of the floor volume: diffuser roof can reach 250"
+  },
+  "diffuser_exit_height_fia": {
+   "value": [
+    165,
+    250
+   ],
+   "tag": "measured",
+   "ref": "RV-FLOOR-BODY 4.20/4.11",
+   "note": "underside at least 165 and top at most 250 above the reference plane at wb+300"
+  },
+  "step_plane": {
+   "value": "flat, 0 at y<=250, rising 10 over the next 125 outboard; R200 at the reference plane edge",
+   "tag": "measured",
+   "ref": "RV-FLOOR-BODY 4.3-4.4"
+  },
+  "plank": {
+   "value": {
+    "thickness": 10,
+    "x_start": 430,
+    "x_end": "wb-350",
+    "half_width": [
+     [
+      430,
+      75
+     ],
+     [
+      690,
+      125
+     ],
+     [
+      "wb-1300",
+      125
+     ],
+     [
+      "wb-350",
+      50
+     ]
+    ]
+   },
+   "tag": "measured",
+   "ref": "RV-PLANK, C3.6"
+  },
+  "bib": {
+   "value": {
+    "x": [
+     425,
+     1200
+    ],
+    "half_width": [
+     [
+      425,
+      100
+     ],
+     [
+      1075,
+      300
+     ],
+     [
+      1200,
+      300
+     ]
+    ],
+    "z_fia": [
+     0,
+     50
+    ]
+   },
+   "tag": "measured",
+   "ref": "RV-FLOOR-BIB"
+  },
+  "floor_board": {
+   "value": {
+    "x": [
+     650,
+     1350
+    ],
+    "y": [
+     710,
+     890
+    ],
+    "z_fia": [
+     70,
+     450
+    ],
+    "min_side_outline_XF_Z": [
+     [
+      675,
+      325
+     ],
+     [
+      1050,
+      325
+     ],
+     [
+      1300,
+      160
+     ],
+     [
+      1300,
+      90
+     ],
+     [
+      675,
+      90
+     ]
+    ]
+   },
+   "tag": "measured",
+   "ref": "RV/RS-FLOOR-BOARD",
+   "note": "the 2026 bargeboard-like wheel wake board, up to 3 elements, washes air inboard; stands ahead of the sidepod"
+  },
+  "floor_foot": {
+   "value": {
+    "plan_XF_y": [
+     [
+      675,
+      700
+     ],
+     [
+      675,
+      800
+     ],
+     [
+      750,
+      850
+     ],
+     [
+      1225,
+      725
+     ],
+     [
+      1225,
+      650
+     ]
+    ],
+    "z_fia": [
+     50,
+     150
+    ]
+   },
+   "tag": "measured",
+   "ref": "RS/RV-FLOOR-FOOT"
+  },
+  "leading_edge_device": {
+   "value": {
+    "x": [
+     1075,
+     1225
+    ],
+    "y": [
+     310,
+     600
+    ],
+    "z_fia": [
+     50,
+     150
+    ],
+    "max_sections": 5
+   },
+   "tag": "measured",
+   "ref": "RV-FLOOR-LED"
+  },
+  "floor_corner": {
+   "value": "cut and slotted edge just ahead of the rear tyre: x wb-825..wb-335, y 420..750, z_fia 50..135, up to 4 sections",
+   "tag": "measured",
+   "ref": "RV-FLOOR-CORNER"
+  },
+  "sidewall": {
+   "value": "diffuser side wall x wb-335..wb+350, y 345..400",
+   "tag": "measured",
+   "ref": "RV-FLOOR-SIDEWALL"
+  }
+ },
+ "nose_and_front_chassis": {
+  "x_start": {
+   "value": -1300,
+   "tag": "measured",
+   "ref": "RV-NOSE",
+   "note": "tip may start here"
+  },
+  "min_plan_outline": {
+   "value": [
+    [
+     "XF -1200",
+     0
+    ],
+    [
+     "XF -1175",
+     100
+    ],
+    [
+     "XC -2030",
+     134
+    ],
+    [
+     "XC -1330",
+     190
+    ]
+   ],
+   "tag": "measured",
+   "ref": "RS-NOSE"
+  },
+  "max_half_width": {
+   "value": [
+    [
+     "XF -1300",
+     150
+    ],
+    [
+     "XC -1830",
+     200
+    ],
+    [
+     "XC -1015",
+     265
+    ],
+    [
+     "XC -400",
+     400
+    ]
+   ],
+   "tag": "measured",
+   "ref": "RV-BODY-FRONT 12.9"
+  },
+  "top_max_fia_z": {
+   "value": [
+    [
+     "XF -1300",
+     "about 640"
+    ],
+    [
+     "XC -1000",
+     647
+    ],
+    [
+     "XC -350",
+     645
+    ],
+    [
+     "XC -350..0",
+     770
+    ],
+    [
+     "XC 0..75",
+     970
+    ]
+   ],
+   "tag": "measured",
+   "ref": "RV-BODY-FRONT",
+   "note": "crown is an arc of radius 5500 centred at XC -1000, Z -4853"
+  },
+  "underside_min_fia_z": {
+   "value": [
+    [
+     "XF -1300",
+     125
+    ],
+    [
+     "XF -1000",
+     125
+    ],
+    [
+     "XC -1830",
+     225
+    ],
+    [
+     "XC -875",
+     195
+    ]
+   ],
+   "tag": "measured",
+   "ref": "RV-BODY-FRONT 12.2"
+  },
+  "chassis_min_section": {
+   "value": [
+    {
+     "XC": -2030,
+     "width": 268,
+     "height": 300
+    },
+    {
+     "XC": -1330,
+     "width": 380,
+     "height": 375
+    },
+    {
+     "XC": -875,
+     "width": 490,
+     "height": 415
+    }
+   ],
+   "tag": "measured",
+   "ref": "RV-CH-FRONT-MIN"
+  },
+  "min_radius": {
+   "value": {
+    "nose": 20,
+    "front_bulkhead": 45,
+    "chassis_convex": 45,
+    "chassis_concave": 500
+   },
+   "tag": "measured",
+   "ref": "C3.7.1-C3.7.2"
+  }
+ },
+ "cockpit": {
+  "opening_box_max": {
+   "value": {
+    "length": 850,
+    "half_width": 200
+   },
+   "tag": "measured",
+   "ref": "C3.16.10"
+  },
+  "opening_x": {
+   "value": [
+    "xc-850",
+    "xc"
+   ],
+   "tag": "estimated",
+   "note": "steering wheel sits at least 50 behind the front edge of the opening"
+  },
+  "head_side_gap_max": {
+   "value": 550,
+   "tag": "measured",
+   "ref": "C12.2.1",
+   "note": "survival cell each side of the head no more than 550 apart"
+  },
+  "helmet_rear_XC": {
+   "value": [
+    -125,
+    -50
+   ],
+   "tag": "measured",
+   "ref": "C12.5.2"
+  },
+  "headrest_inner_gap_min": {
+   "value": 320,
+   "tag": "measured",
+   "ref": "C12.6.1 k"
+  },
+  "headrest_side_thickness_min": {
+   "value": 95,
+   "tag": "measured",
+   "ref": "C12.6.1"
+  },
+  "rear_pad": {
+   "value": {
+    "width": [
+     260,
+     380
+    ],
+    "thickness": [
+     75,
+     90
+    ]
+   },
+   "tag": "measured",
+   "ref": "C12.6.1"
+  },
+  "leg_section": {
+   "value": {
+    "width": 300,
+    "height": 300,
+    "corner_radius": 50
+   },
+   "tag": "measured",
+   "ref": "Appendix C3 drawing 3"
+  },
+  "windscreen_max": {
+   "value": {
+    "height": 30,
+    "width": 600,
+    "thickness": 3
+   },
+   "tag": "measured",
+   "ref": "C3.13.1"
+  },
+  "pedal_face_XC": {
+   "value": -1515,
+   "tag": "measured",
+   "ref": "C12.5.5"
+  },
+  "eye_point_design": {
+   "value": [
+    "xc-250",
+    0,
+    760
+   ],
+   "tag": "estimated",
+   "note": "driver's eyes, reclined, just above the cockpit rim; derived from helmet position and the halo line"
+  },
+  "steering_wheel_centre_design": {
+   "value": [
+    "xc-590",
+    0,
+    600
+   ],
+   "tag": "estimated",
+   "note": "about 340 ahead of the eyes"
+  }
+ },
+ "halo": {
+  "front_pin": {
+   "value": {
+    "XC": -975,
+    "Z_fia": 660
+   },
+   "tag": "measured",
+   "ref": "C12.4.2"
+  },
+  "rear_mount_plane_Z_fia": {
+   "value": 695,
+   "tag": "measured",
+   "ref": "C12.4.2"
+  },
+  "tube_diameter": {
+   "value": 48,
+   "tag": "estimated",
+   "note": "titanium tube about 48-50 with a fairing (max envelope RV-HALO) around it"
+  },
+  "rear_mount_XC": {
+   "value": -30,
+   "tag": "scaled",
+   "note": "legs run back to about here at y 290, then into the bodywork; FIA orthographic drawing"
+  },
+  "outer_half_width": {
+   "value": 291,
+   "tag": "scaled",
+   "note": "tube centreline at the widest point, from the FIA orthographic drawing; a camera solve on two 2026 Las Vegas T-cam frames gives the same width within 9 percent"
+  },
+  "top_height_fia": {
+   "value": 815,
+   "tag": "estimated",
+   "note": "top of the hoop near the driver"
+  },
+  "standard": {
+   "value": "FIA 8869-2018, one shape for all teams, team-made fairing",
+   "tag": "measured",
+   "ref": "C12.4.2"
+  }
+ },
+ "roll_hoop": {
+  "top": {
+   "value": {
+    "XC": 55,
+    "Z_fia": 968
+   },
+   "tag": "measured",
+   "ref": "C12.4.1"
+  },
+  "max_Z_fia": {
+   "value": 970,
+   "tag": "measured",
+   "ref": "RV-ROLL-HOOP"
+  },
+  "strap_opening": {
+   "value": [
+    60,
+    30
+   ],
+   "tag": "measured",
+   "ref": "C12.4.1"
+  }
+ },
+ "mirrors": {
+  "glass": {
+   "value": [
+    200,
+    50
+   ],
+   "tag": "measured",
+   "ref": "C14.2.2, corner radius up to 10"
+  },
+  "body_box": {
+   "value": {
+    "XC": [
+     -830,
+     -650
+    ],
+    "y": [
+     470,
+     680
+    ],
+    "Z_fia": [
+     640,
+     720
+    ]
+   },
+   "tag": "measured",
+   "ref": "RV-MIRROR-BODY"
+  },
+  "inner_stay": {
+   "value": {
+    "XC": [
+     -830,
+     -730
+    ],
+    "y": [
+     175,
+     500
+    ],
+    "Z_fia": [
+     570,
+     665
+    ]
+   },
+   "tag": "measured",
+   "ref": "RV-MIRROR-ISTAY"
+  },
+  "lateral_safety_light": {
+   "value": "mandatory light in the outboard face of each mirror body (new for 2026)",
+   "tag": "measured",
+   "ref": "C14.7, C3.7.5"
+  }
+ },
+ "sidepods": {
+  "x_front_min": {
+   "value": 900,
+   "tag": "measured",
+   "ref": "RV-SIDEPOD",
+   "note": "at the centreline; 1200 at y=715"
+  },
+  "half_width_max": {
+   "value": 715,
+   "tag": "measured",
+   "ref": "RV-SIDEPOD, RV-EC"
+  },
+  "top_max_fia_z": {
+   "value": 725,
+   "tag": "measured",
+   "ref": "RV-SIDEPOD"
+  },
+  "inlet_min_fia_z": {
+   "value": 275,
+   "tag": "measured",
+   "ref": "C3.16.9"
+  },
+  "inlet_max_area": {
+   "value": 80000,
+   "tag": "measured",
+   "ref": "C3.16.9 mm2 per side"
+  },
+  "min_convex_radius": {
+   "value": 50,
+   "tag": "measured",
+   "ref": "C3.8.1"
+  },
+  "min_concave_radius": {
+   "value": 100,
+   "tag": "measured",
+   "ref": "C3.8.1"
+  },
+  "engine_cover_half_width": {
+   "value": [
+    [
+     "XR -1500",
+     715
+    ],
+    [
+     "XR -500",
+     575
+    ],
+    [
+     "XR -500",
+     350
+    ],
+    [
+     "XR -50",
+     300
+    ]
+   ],
+   "tag": "measured",
+   "ref": "RV-EC"
+  },
+  "tail_exit": {
+   "value": "ends at XR -50 (plane XR -55); hot air leaves around the gearbox",
+   "tag": "measured",
+   "ref": "RV-EC, C3.16.13"
+  }
+ },
+ "engine_cover_spine": {
+  "max_top_fia_z": {
+   "value": [
+    [
+     "XC 320..500",
+     970
+    ],
+    [
+     "XR -900",
+     950
+    ],
+    [
+     "XR -150",
+     825
+    ],
+    [
+     "XR -50",
+     500
+    ]
+   ],
+   "tag": "measured",
+   "ref": "RV-EC 17.7"
+  },
+  "min_side_view": {
+   "value": [
+    [
+     "XC 320",
+     967
+    ],
+    [
+     "XR -1000",
+     955
+    ],
+    [
+     "XR -475",
+     850
+    ],
+    [
+     "XR -150",
+     815
+    ],
+    [
+     "XR -75",
+     575
+    ],
+    [
+     "XR -53",
+     570
+    ],
+    [
+     "XR -53",
+     50
+    ]
+   ],
+   "tag": "measured",
+   "ref": "RS-EC",
+   "note": "in side view the cover (with its fin) must be at least this tall, so every car has a tall thin fin in front of the rear wing"
+  },
+  "fin_half_width_max": {
+   "value": 25,
+   "tag": "measured",
+   "ref": "RV-EC 17.8"
+  }
+ },
+ "tail": {
+  "exhaust": {
+   "value": {
+    "exit_XR": [
+     390,
+     400
+    ],
+    "inner_diameter": [
+     90,
+     130
+    ],
+    "Z_fia_min": 350
+   },
+   "tag": "measured",
+   "ref": "C3.9.2"
+  },
+  "impact_structure": {
+   "value": {
+    "rear_face_XDIF": 750,
+    "top_Z_fia": 372.5,
+    "bottom_Z_fia_about": 225,
+    "half_width_about": 60
+   },
+   "tag": "measured",
+   "ref": "C13.7.1, RV-TAIL"
+  }
+ },
+ "front_wing": {
+  "elements_max": {
+   "value": 3,
+   "tag": "measured",
+   "ref": "C3.10.1"
+  },
+  "profile_box": {
+   "value": {
+    "leading_edge_XF_y": [
+     [
+      -1287,
+      0
+     ],
+     [
+      -1250,
+      100
+     ],
+     [
+      -1025,
+      700
+     ]
+    ],
+    "trailing_edge_XF_y": [
+     [
+      -750,
+      0
+     ],
+     [
+      -500,
+      400
+     ],
+     [
+      -475,
+      415
+     ],
+     [
+      -475,
+      675
+     ]
+    ],
+    "z_fia_at_y": [
+     [
+      0,
+      60,
+      200
+     ],
+     [
+      100,
+      60,
+      null
+     ],
+     [
+      400,
+      null,
+      300
+     ],
+     [
+      675,
+      115,
+      275
+     ]
+    ]
+   },
+   "tag": "measured",
+   "ref": "RV-FW-PROFILES",
+   "note": "leading edge swept 20.6 deg"
+  },
+  "must_cover_plan": {
+   "value": [
+    [
+     -1225,
+     0
+    ],
+    [
+     -1000,
+     675
+    ],
+    [
+     -700,
+     675
+    ],
+    [
+     -850,
+     0
+    ]
+   ],
+   "tag": "measured",
+   "ref": "RS-FW-PROFILES (XF, y)"
+  },
+  "main_span": {
+   "value": 1350,
+   "tag": "measured",
+   "ref": "profiles end at y = 675"
+  },
+  "overall_width_max": {
+   "value": 1800,
+   "tag": "measured",
+   "ref": "footplate box ends at y = 900; must reach 895"
+  },
+  "slot_gap": {
+   "value": [
+    5,
+    15
+   ],
+   "tag": "measured",
+   "ref": "C3.10.1 k"
+  },
+  "gurney_max": {
+   "value": 10,
+   "tag": "measured",
+   "ref": "C3.10.1"
+  },
+  "endplate_body_box": {
+   "value": {
+    "XF": [
+     -1250,
+     -300
+    ],
+    "y": [
+     575,
+     680
+    ],
+    "Z_fia": [
+     75,
+     375
+    ],
+    "min_side_outline_XF_Z": [
+     [
+      -950,
+      80
+     ],
+     [
+      -975,
+      175
+     ],
+     [
+      -625,
+      350
+     ],
+     [
+      -475,
+      350
+     ],
+     [
+      -460,
+      225
+     ],
+     [
+      -400,
+      80
+     ]
+    ]
+   },
+   "tag": "measured",
+   "ref": "RV-FWEP-BODY, RS-FWEP-SIDE",
+   "note": "rear edge follows a 462.5 radius around the front axle at Z 360"
+  },
+  "footplate_outboard": {
+   "value": {
+    "y": [
+     750,
+     900
+    ],
+    "Z_fia": [
+     75,
+     170
+    ],
+    "min_plan_XF_y": [
+     [
+      -875,
+      895
+     ],
+     [
+      -425,
+      895
+     ],
+     [
+      -425,
+      670
+     ],
+     [
+      -1000,
+      670
+     ]
+    ]
+   },
+   "tag": "measured",
+   "ref": "RV-FWEP-OFP, RS-FWEP-TOP"
+  },
+  "footplate_inboard": {
+   "value": {
+    "y": [
+     560,
+     750
+    ],
+    "Z_fia": [
+     75,
+     120
+    ]
+   },
+   "tag": "measured",
+   "ref": "RV-FWEP-IFP"
+  },
+  "diveplane": {
+   "value": {
+    "XF": [
+     -950,
+     -550
+    ],
+    "y": [
+     575,
+     900
+    ],
+    "Z_fia": [
+     175,
+     340
+    ],
+    "max_size": [
+     300,
+     325,
+     50
+    ]
+   },
+   "tag": "measured",
+   "ref": "RV-FWEP-DIVEPLANE"
+  },
+  "pylons": {
+   "value": {
+    "XF": [
+     -1200,
+     -950
+    ],
+    "y": [
+     50,
+     150
+    ],
+    "max_thickness": 35
+   },
+   "tag": "measured",
+   "ref": "RV-FW-PYLON"
+  },
+  "strake": {
+   "value": {
+    "XF": [
+     -1125,
+     -375
+    ],
+    "y": [
+     450,
+     555
+    ],
+    "Z_fia": [
+     75,
+     200
+    ]
+   },
+   "tag": "measured",
+   "ref": "RV-FW-STRAKE"
+  }
+ },
+ "rear_wing": {
+  "elements_max": {
+   "value": 3,
+   "tag": "measured",
+   "ref": "C3.11.1",
+   "note": "mainplane + two-part flap on most cars; there is no separate beam wing in 2026"
+  },
+  "profile_box": {
+   "value": {
+    "XR": [
+     165,
+     630
+    ],
+    "half_span": 575,
+    "Z_fia": [
+     725,
+     880
+    ]
+   },
+   "tag": "measured",
+   "ref": "RV-RW-PROFILES"
+  },
+  "endplate": {
+   "value": {
+    "XR": [
+     160,
+     750
+    ],
+    "section_y_z": [
+     [
+      345,
+      250
+     ],
+     [
+      345,
+      425
+     ],
+     [
+      535,
+      700
+     ],
+     [
+      535,
+      880
+     ],
+     [
+      575,
+      880
+     ],
+     [
+      575,
+      675
+     ],
+     [
+      375,
+      375
+     ],
+     [
+      375,
+      250
+     ]
+    ],
+    "min_side_outline_XR_Z": [
+     [
+      250,
+      870
+     ],
+     [
+      740,
+      870
+     ],
+     [
+      625,
+      310
+     ],
+     [
+      375,
+      310
+     ],
+     [
+      165,
+      700
+     ],
+     [
+      165,
+      800
+     ]
+    ]
+   },
+   "tag": "measured",
+   "ref": "RV/RS-RWEP",
+   "note": "seen from behind the endplate runs vertical at y 555, then slants inwards to y 360 low down by the diffuser"
+  },
+  "brace": {
+   "value": {
+    "XR": [
+     375,
+     625
+    ],
+    "y": [
+     0,
+     375
+    ],
+    "Z_fia": [
+     310,
+     350
+    ],
+    "max_size": [
+     100,
+     375,
+     40
+    ]
+   },
+   "tag": "measured",
+   "ref": "RV-RW-BRACE",
+   "note": "cross-member joining the endplate feet to the crash structure"
+  },
+  "pylon": {
+   "value": {
+    "XR": [
+     0,
+     450
+    ],
+    "y": [
+     50,
+     110
+    ],
+    "max_thickness": 25
+   },
+   "tag": "measured",
+   "ref": "RV-RW-PYLON",
+   "note": "swan neck or straight, one or two"
+  },
+  "slot_gap": {
+   "value": [
+    8,
+    12
+   ],
+   "tag": "measured",
+   "ref": "C3.11.1 g"
+  },
+  "flap_moves_inboard_of_y": {
+   "value": 530,
+   "tag": "measured",
+   "ref": "C3.11.6"
+  }
+ },
+ "active_aero": {
+  "corner_mode": "default, high downforce, as designed",
+  "straight_mode": "flaps drop to a lower angle in activation zones; front and rear move together. A partial mode (front only) also exists in the 2026 rules.",
+  "transition_ms_max": {
+   "value": 400,
+   "tag": "measured",
+   "ref": "C3.10.10 o, C3.11.6 d"
+  },
+  "front": {
+   "moving_parts": {
+    "value": "2nd and/or 3rd element, hinge within 25 of the flap leading edge, both sides",
+    "tag": "measured",
+    "ref": "C3.10.10"
+   },
+   "open_deg": {
+    "value": -28,
+    "tag": "estimated",
+    "note": "rotation about the hinge; no published figure. Team agents should fit it to straight-mode photos"
+   },
+   "closed_deg": 0
+  },
+  "rear": {
+   "moving_parts": {
+    "value": "the flap assembly (all but the mainplane) between y = -530 and +530",
+    "tag": "measured",
+    "ref": "C3.11.6"
+   },
+   "axis": {
+    "value": "fixed, parallel to Y, in the rear half of the flap",
+    "tag": "measured",
+    "ref": "C3.11.6 b"
+   },
+   "open_deg": {
+    "value": -50,
+    "tag": "estimated",
+    "note": "conventional layout (leading edge lifts, trailing edge stays). No numeric limit in the rules"
+   },
+   "team_variants": {
+    "tag": "measured",
+    "ref": "The Race, Gary Anderson: how each active rear wing concept works",
+    "items": {
+     "mercedes_type": "leading edge lifts like a large DRS",
+     "ferrari_redbull_mclaren_type": "flap flips upside down, about 225 deg by one estimate (Ferrari and Red Bull/McLaren turn in opposite directions)",
+     "alpine_type": "trailing edge drops",
+     "audi_type": "turns about roughly mid-chord: trailing edge down, leading edge up"
+    }
+   }
+  }
+ },
+ "lights_and_cameras": {
+  "central_rear_light": {
+   "value": {
+    "XDIF": 750,
+    "y": 0,
+    "Z_fia": [
+     295,
+     305
+    ]
+   },
+   "tag": "measured",
+   "ref": "C14.3.2"
+  },
+  "endplate_rear_lights": {
+   "value": {
+    "count": 2,
+    "Z_fia": [
+     700,
+     870
+    ]
+   },
+   "tag": "measured",
+   "ref": "C14.3.3"
+  },
+  "tcam_position4": {
+   "value": "on the roll hoop, forward-most point ahead of xc+80",
+   "tag": "measured",
+   "ref": "C8.16.9"
+  },
+  "camera3": {
+   "value": {
+    "XC": [
+     0,
+     300
+    ],
+    "Z_fia": [
+     840,
+     900
+    ],
+    "inner_y": [
+     120,
+     170
+    ]
+   },
+   "tag": "measured",
+   "ref": "C8.16.8",
+   "note": "side-of-airbox cameras, fitted when requested"
+  },
+  "camera2_pods": {
+   "value": {
+    "XF": [
+     -450,
+     -150
+    ],
+    "y_max": 330,
+    "Z_fia": [
+     325,
+     550
+    ]
+   },
+   "tag": "measured",
+   "ref": "RV-CAMERA-2",
+   "note": "small pod each side of the nose"
+  },
+  "camera1": {
+   "value": "on the chassis just ahead of the cockpit facing the driver, behind the halo pin",
+   "tag": "measured",
+   "ref": "C8.16.6"
+  },
+  "camera5": {
+   "value": "360 camera on the chassis top, centred, ahead of XC -1250",
+   "tag": "measured",
+   "ref": "C8.16.10"
+  },
+  "ers_light_roll_hoop": {
+   "value": "small green/red ERS status light on the roll hoop fairing, seen above the airbox",
+   "tag": "estimated",
+   "note": "position from photos"
+  },
+  "tcam_colours": "black (first car) or fluorescent yellow (second car)"
+ },
+ "heights_above_ground_design": {
+  "rear_wing_top": {
+   "value": 935,
+   "tag": "scaled",
+   "note": "880 + 55 ride height"
+  },
+  "roll_hoop_top": {
+   "value": 1012,
+   "tag": "scaled",
+   "note": "968 + 44"
+  },
+  "tcam_top": {
+   "value": 1075,
+   "tag": "estimated",
+   "note": "T-camera unit about 60 tall above the hoop"
+  },
+  "halo_top": {
+   "value": 855,
+   "tag": "estimated",
+   "note": "815 + 40"
+  },
+  "mirror_centre": {
+   "value": 719,
+   "tag": "scaled",
+   "note": "680 + 39"
+  }
+ },
+ "overall_length": {
+  "value": [
+   5350,
+   5480
+  ],
+  "tag": "scaled",
+  "note": "nose tip XF about -1230..-1300, tail XR +750"
+ },
+ "mass_min": {
+  "value": "724 kg plus the nominal tyre mass in the race (726 kg plus tyres in qualifying)",
+  "tag": "measured",
+  "ref": "C4.1"
+ },
+ "sources": [
+  {
+   "what": "FIA 2026 F1 Regulations Section C Issue 21, 2026-10-19",
+   "url": "https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_21_-_2026-10-19.pdf"
+  },
+  {
+   "what": "Mercedes-AMG F1: tyre options for the 2026 British GP (tyre sizes)",
+   "url": "https://www.mercedesamgf1.com/news/what-are-the-tyre-options-for-the-2026-british-gp"
+  },
+  {
+   "what": "The Race / Gary Anderson: how each active rear wing concept works",
+   "url": "https://www.the-race.com/formula-1/how-each-active-f1-rear-wing-concept-works-gary-anderson-explains/"
+  },
+  {
+   "what": "Motorsport.com: Pirelli 2026 tyre targets (-25 front, -30 rear)",
+   "url": "https://www.motorsport.com/f1/news/the-challenges-pirelli-faces-to-meet-f1s-2026-rules-targets/10623997/"
+  }
+ ]
+}

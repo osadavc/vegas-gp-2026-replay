@@ -1,0 +1,31 @@
+node_modules
+dist
+shots
+data/raw
+research/**/photos
+*.blend1
+research/paused
+
+# reference material that is not ours: videos, stills, photos, drawings (only our own notes and measurements are kept)
+research/video
+research/restore
+research/**/*.jpg
+research/**/*.jpeg
+research/**/*.png
+research/**/*.webp
+research/**/*.avif
+research/**/*.gif
+research/**/*.pdf
+research/**/*.mp4
+research/**/*.tif
+research/**/*.tiff
+# generated again by the scripts
+blender/**/build
+blender/**/out
+blender/**/__pycache__
+**/__pycache__
+data/geo/pending/circuit/restore_live_*
+.DS_Store
+*.log
+blender/cars/for_blender
+blender/**/compare_*.jpg

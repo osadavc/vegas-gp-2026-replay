@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-750 -800 1500 160" width="1500mm" height="160mm">
+<rect x="-750" y="-800" width="1500" height="160" fill="#00C29C" data-finish="gloss"/>
+<path d="M-468 -800L-482 -800L-482 -640L-468 -640Z" fill="#08090B" data-finish="gloss"/>
+<path d="M-684 -800L-700 -800L-700 -640L-684 -640Z" fill="#08090B" data-finish="gloss"/>
+<path d="M-468 -698L-700 -665L-700 -640L-468 -640Z" fill="#08090B" data-finish="gloss"/>
+<path d="M468 -800L482 -800L482 -640L468 -640Z" fill="#08090B" data-finish="gloss"/>
+<path d="M684 -800L700 -800L700 -640L684 -640Z" fill="#08090B" data-finish="gloss"/>
+<path d="M468 -698L700 -665L700 -640L468 -640Z" fill="#08090B" data-finish="gloss"/>
+</svg>

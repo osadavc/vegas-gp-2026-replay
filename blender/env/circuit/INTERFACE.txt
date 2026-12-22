@@ -1,0 +1,18 @@
+Agreed names (lead, overrides the first brief)
+- Road: M_Asphalt (track), M_AsphaltPit (pit lane, boxes), M_AsphaltRunoff. Engine shades them. UV in metres: u = d (left +), v = s. 2-4 m between vertices along the lap.
+- Real features (patches, joints, manholes, start-line tyre marks): thin decal meshes or one mask texture; tell the lead which.
+- Painted lines/logos: separate meshes a few mm above road, M_Paint*.
+- public/data/floodlights.json {"lights":[{x,y,z,s,side:"L"|"R"}]} every floodlight head. Replaces circuit_lights.json. Lamp faces M_Floodlight.
+- M_Concrete, M_Fence (alpha-tested), M_Kerb*, M_LedBoard*; nodes startlight_1..startlight_5.
+- No lights inside GLBs. Emissive strength: LED boards 1.5-3, lamp faces 4-10.
+- crowd_zones.json: {"version":1,"zones":[...]} kinds stand(rows a,b,yaw; occupancy; y = floor under feet; a/b at FRONT edge of seat; seat top 0.43 above; row depth >= 0.75), standing/terrace(polygon, density, yaw, avoid [[x,z,r]]), marshal/photographer(points [x,y,z,yaw]). yaw = facing the track, forward=(sin yaw,0,cos yaw). Model seat rows must match exactly.
+
+State on 22 December (overrides older lines above)
+- Live: public/models/env/circuit_road.glb, circuit_walls.glb, circuit_rig.glb, circuit.json (all priority 0). Build and publish: ./publish.sh [road walls rig]; art first if changed: ./run.sh boards.py, ./run.sh art.py, ./run.sh tex.py; lamps: data/scripts/geo/lights.py.
+- M_Fence is BLEND, not alpha-tested. Walls, fences and boards carry a vertex tint (COLOR_0): 0.17 under a lamp string, 1.0 opposite it.
+- Walls that track.json does not hold: Turn 5 escape road (turn5 in build.py), Turn 8 infield (data/geo/t8_infield.json), Turn 3 outer wall (data/geo/t3_runoff.json) and Turn 14 closed Strip (data/geo/t14_escape.json), where wallLeft/wallRight stop at 22 m, nose and right wall of the pit entry. wallLeft/wallRight still give the old closed line there. Check cars against them with new_walls.py, then gap_new.mjs.
+- polecam.py gives the pole-lap camera for any s on the straights (not in Turns 5, 7, 8, 12, 14). Benchmark views: research/track/benchmarks.json.
+- Not built: grandstand structures, marshal posts, FIA light panels.
+- benchmarks.json: second is the number of the shared still (research/video/stills/<video>/<second>.jpg). For q2026_antonelli_onboard the still is 1.0 s later in the mp4 than its number.
+
+- Data drafts: build_track.py, lights.py and stands.py write data/geo/*_draft.json; kit.py, lights.py and stands.py read track_draft.json; preview.mjs shows the drafts; ./publish.sh --data swaps drafts and models in one step.

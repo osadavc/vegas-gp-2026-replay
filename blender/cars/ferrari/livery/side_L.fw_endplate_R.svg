@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1100 -450 750 400"><filter id="aa" filterUnits="userSpaceOnUse" x="-1100" y="-450" width="750" height="400" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="0.5"/></filter>
+<g filter="url(#aa)">
+<circle cx="-659" cy="-323" r="10" fill="#F2D81A"/>
+<circle cx="-659" cy="-323" r="6" fill="#8C7F16"/>
+<circle cx="-659" cy="-323" r="3.2" fill="#F2D81A"/>
+<circle cx="-496" cy="-332" r="10" fill="#F2D81A"/>
+<circle cx="-496" cy="-332" r="6" fill="#8C7F16"/>
+<circle cx="-496" cy="-332" r="3.2" fill="#F2D81A"/>
+<circle cx="-659" cy="-240" r="10" fill="#F2D81A"/>
+<circle cx="-659" cy="-240" r="6" fill="#8C7F16"/>
+<circle cx="-659" cy="-240" r="3.2" fill="#F2D81A"/>
+<circle cx="-497" cy="-248" r="10" fill="#F2D81A"/>
+<circle cx="-497" cy="-248" r="6" fill="#8C7F16"/>
+<circle cx="-497" cy="-248" r="3.2" fill="#F2D81A"/>
+</g>
+</svg>

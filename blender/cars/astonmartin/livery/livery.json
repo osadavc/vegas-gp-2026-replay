@@ -1,0 +1,1272 @@
+{
+ "base": "#0d0f11",
+ "decals": [
+  {
+   "file": "decal_fill_k.svg",
+   "at": [
+    1265,
+    0,
+    830
+   ],
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "up": [
+    1,
+    0,
+    0
+   ],
+   "size": [
+    700,
+    440
+   ],
+   "rot": 0,
+   "parts": [
+    "halo"
+   ],
+   "depth": 110,
+   "min_facing": 0.3
+  },
+  {
+   "file": "decal_fill_k.svg",
+   "at": [
+    945,
+    0,
+    715
+   ],
+   "dir": [
+    1,
+    0,
+    0
+   ],
+   "size": [
+    440,
+    150
+   ],
+   "rot": 0,
+   "parts": [
+    "chassis"
+   ],
+   "depth": 75,
+   "min_facing": 0.4
+  },
+  {
+   "file": "decal_hoop.svg",
+   "at": [
+    1400,
+    0,
+    830
+   ],
+   "dir": "top",
+   "size": [
+    700,
+    700
+   ],
+   "rot": 0,
+   "parts": [
+    "halo"
+   ],
+   "depth": 130,
+   "min_facing": 0.3
+  },
+  {
+   "file": "decal_fill_k.svg",
+   "at": [
+    1380,
+    255,
+    800
+   ],
+   "dir": "right",
+   "size": [
+    166,
+    90
+   ],
+   "rot": 0,
+   "parts": [
+    "halo"
+   ],
+   "depth": 45,
+   "min_facing": 0.2
+  },
+  {
+   "file": "decal_fill_k.svg",
+   "at": [
+    1380,
+    -255,
+    800
+   ],
+   "dir": "left",
+   "size": [
+    166,
+    90
+   ],
+   "rot": 0,
+   "parts": [
+    "halo"
+   ],
+   "depth": 45,
+   "min_facing": 0.2
+  },
+  {
+   "file": "decal_tc_valhalla_w.svg",
+   "at": [
+    1148.8,
+    2.1,
+    880.9
+   ],
+   "dir": [
+    0.9494,
+    0.1277,
+    0.287
+   ],
+   "size": [
+    151.3,
+    35.16
+   ],
+   "rot": 0,
+   "parts": [
+    "halo"
+   ],
+   "depth": 60,
+   "min_facing": 0.04
+  },
+  {
+   "file": "decal_tc_aston_w.svg",
+   "at": [
+    1124.1,
+    0.6,
+    886.7
+   ],
+   "dir": [
+    0.9543,
+    0.1259,
+    0.2709
+   ],
+   "size": [
+    89.66,
+    16.62
+   ],
+   "rot": 0,
+   "parts": [
+    "halo"
+   ],
+   "depth": 60,
+   "min_facing": 0.04
+  },
+  {
+   "file": "decal_tc_maaden_logo.svg",
+   "at": [
+    1162.1,
+    56.9,
+    854.4
+   ],
+   "dir": [
+    0.9434,
+    0.0536,
+    0.3274
+   ],
+   "size": [
+    36.63,
+    32.55
+   ],
+   "rot": 0,
+   "parts": [
+    "halo"
+   ],
+   "depth": 60,
+   "min_facing": 0.04
+  },
+  {
+   "file": "decal_tc_maaden.svg",
+   "at": [
+    1163.0,
+    -16.6,
+    858.7
+   ],
+   "dir": [
+    0.9352,
+    0.1539,
+    0.319
+   ],
+   "size": [
+    120.59,
+    26.19
+   ],
+   "rot": 0,
+   "parts": [
+    "halo"
+   ],
+   "depth": 60,
+   "min_facing": 0.04
+  },
+  {
+   "file": "decal_tc_aramco.svg",
+   "at": [
+    1194.0,
+    -160.5,
+    874.8
+   ],
+   "dir": [
+    0.8889,
+    0.3499,
+    0.2957
+   ],
+   "size": [
+    117.2,
+    38.61
+   ],
+   "rot": 0,
+   "parts": [
+    "halo"
+   ],
+   "depth": 60,
+   "min_facing": 0.04
+  },
+  {
+   "file": "decal_tc_coinpayments.svg",
+   "at": [
+    1262.5,
+    -205.9,
+    847.9
+   ],
+   "dir": [
+    0.8324,
+    0.4312,
+    0.348
+   ],
+   "size": [
+    102.74,
+    43.3
+   ],
+   "rot": 0,
+   "parts": [
+    "halo"
+   ],
+   "depth": 60,
+   "min_facing": 0.04
+  },
+  {
+   "file": "decal_tc_vlogo_w.svg",
+   "at": [
+    1220.4,
+    190.1,
+    869.1
+   ],
+   "dir": [
+    0.9327,
+    -0.1411,
+    0.332
+   ],
+   "size": [
+    57.32,
+    30.29
+   ],
+   "rot": 0,
+   "parts": [
+    "halo"
+   ],
+   "depth": 60,
+   "min_facing": 0.04
+  },
+  {
+   "file": "decal_tc_valvoline.svg",
+   "at": [
+    1189.9,
+    142.8,
+    873.5
+   ],
+   "dir": [
+    0.9467,
+    -0.0682,
+    0.3149
+   ],
+   "size": [
+    86.01,
+    41.51
+   ],
+   "rot": 0,
+   "parts": [
+    "halo"
+   ],
+   "depth": 60,
+   "min_facing": 0.04
+  },
+  {
+   "file": "decal_tc_pepper_i.svg",
+   "at": [
+    1284.1,
+    258.7,
+    857.8
+   ],
+   "dir": [
+    0.8915,
+    -0.2594,
+    0.3713
+   ],
+   "size": [
+    44.42,
+    22.08
+   ],
+   "rot": 0,
+   "parts": [
+    "halo"
+   ],
+   "depth": 60,
+   "min_facing": 0.04
+  },
+  {
+   "file": "decal_tc_pepper_w.svg",
+   "at": [
+    1292.9,
+    242.3,
+    854.4
+   ],
+   "dir": [
+    0.8926,
+    -0.2373,
+    0.3833
+   ],
+   "size": [
+    95.66,
+    56.98
+   ],
+   "rot": 0,
+   "parts": [
+    "halo"
+   ],
+   "depth": 60,
+   "min_facing": 0.04
+  },
+  {
+   "file": "decal_tc_servicenow.svg",
+   "at": [
+    1248.7,
+    194.5,
+    842.4
+   ],
+   "dir": [
+    0.9122,
+    -0.1513,
+    0.3809
+   ],
+   "size": [
+    83.91,
+    55.17
+   ],
+   "rot": 0,
+   "parts": [
+    "halo"
+   ],
+   "depth": 60,
+   "min_facing": 0.04
+  },
+  {
+   "file": "decal_tc_boss.svg",
+   "at": [
+    1396.9,
+    283.8,
+    835.3
+   ],
+   "dir": [
+    0.8156,
+    -0.3427,
+    0.4663
+   ],
+   "size": [
+    57.67,
+    59.02
+   ],
+   "rot": 0,
+   "parts": [
+    "halo"
+   ],
+   "depth": 60,
+   "min_facing": 0.04
+  },
+  {
+   "file": "decal_tc_tiktok.svg",
+   "at": [
+    1413.8,
+    255.4,
+    814.3
+   ],
+   "dir": [
+    0.803,
+    -0.2977,
+    0.5163
+   ],
+   "size": [
+    39.77,
+    66.14
+   ],
+   "rot": 0,
+   "parts": [
+    "halo"
+   ],
+   "depth": 60,
+   "min_facing": 0.04
+  },
+  {
+   "file": "decal_tc_cogn_i.svg",
+   "at": [
+    1338.8,
+    -295.3,
+    842.8
+   ],
+   "dir": [
+    0.7374,
+    0.5701,
+    0.3622
+   ],
+   "size": [
+    47.43,
+    26.64
+   ],
+   "rot": 0,
+   "parts": [
+    "halo"
+   ],
+   "depth": 60,
+   "min_facing": 0.04
+  },
+  {
+   "file": "decal_tc_cogn_w.svg",
+   "at": [
+    1393.4,
+    -298.5,
+    832.8
+   ],
+   "dir": [
+    0.6915,
+    0.6041,
+    0.3961
+   ],
+   "size": [
+    87.29,
+    63.42
+   ],
+   "rot": 0,
+   "parts": [
+    "halo"
+   ],
+   "depth": 60,
+   "min_facing": 0.04
+  },
+  {
+   "file": "decal_tc_public.svg",
+   "at": [
+    1430.9,
+    -260.0,
+    818.2
+   ],
+   "dir": [
+    0.6781,
+    0.583,
+    0.4476
+   ],
+   "size": [
+    56.93,
+    58.59
+   ],
+   "rot": 0,
+   "parts": [
+    "halo"
+   ],
+   "depth": 60,
+   "min_facing": 0.04
+  },
+  {
+   "file": "decal_tc_lime_L.svg",
+   "at": [
+    1231.0,
+    182.3,
+    856.7
+   ],
+   "dir": [
+    0.9261,
+    -0.1307,
+    0.354
+   ],
+   "size": [
+    158.8,
+    85.8
+   ],
+   "rot": 0,
+   "parts": [
+    "halo"
+   ],
+   "depth": 60,
+   "min_facing": 0.04
+  },
+  {
+   "file": "decal_tc_lime_R.svg",
+   "at": [
+    1247.3,
+    -200.1,
+    857.2
+   ],
+   "dir": [
+    0.8455,
+    0.4187,
+    0.3313
+   ],
+   "size": [
+    175.8,
+    46.8
+   ],
+   "rot": 0,
+   "parts": [
+    "halo"
+   ],
+   "depth": 60,
+   "min_facing": 0.04
+  },
+  {
+   "file": "decal_acura_w.svg",
+   "at": [
+    1077,
+    8,
+    664
+   ],
+   "dir": "top",
+   "up": [
+    -1,
+    0,
+    0
+   ],
+   "size": [
+    146,
+    20
+   ],
+   "rot": 0,
+   "parts": [
+    "wheel_badge"
+   ],
+   "depth": 60,
+   "min_facing": 0.1
+  },
+  {
+   "file": "decal_breitling.svg",
+   "at": [
+    1144,
+    207,
+    853
+   ],
+   "dir": [
+    -0.717,
+    0.698,
+    0.1
+   ],
+   "size": [
+    168,
+    26
+   ],
+   "rot": 0,
+   "parts": [
+    "halo"
+   ],
+   "depth": 60,
+   "min_facing": 0.35
+  },
+  {
+   "file": "decal_cognition.svg",
+   "at": [
+    1292,
+    303,
+    823
+   ],
+   "dir": [
+    -0.307,
+    0.952,
+    0.1
+   ],
+   "size": [
+    162,
+    29
+   ],
+   "rot": -7,
+   "parts": [
+    "halo"
+   ],
+   "depth": 60,
+   "min_facing": 0.35
+  },
+  {
+   "file": "decal_nxe.svg",
+   "at": [
+    845,
+    20,
+    756
+   ],
+   "dir": "left",
+   "size": [
+    76,
+    26
+   ],
+   "rot": 0,
+   "parts": [
+    "halo"
+   ],
+   "depth": 60
+  },
+  {
+   "file": "decal_aramco.svg",
+   "at": [
+    782,
+    20,
+    703
+   ],
+   "dir": "left",
+   "size": [
+    60,
+    17
+   ],
+   "rot": 0,
+   "parts": [
+    "halo"
+   ],
+   "depth": 60
+  },
+  {
+   "file": "decal_cohere.svg",
+   "at": [
+    1722,
+    292,
+    682
+   ],
+   "dir": "left",
+   "size": [
+    415,
+    69
+   ],
+   "rot": -1.1,
+   "parts": [
+    "halo",
+    "halo_foot_*",
+    "chassis"
+   ],
+   "depth": 70,
+   "min_facing": 0.1
+  },
+  {
+   "file": "decal_fill_k.svg",
+   "at": [
+    1206,
+    320,
+    610
+   ],
+   "dir": "left",
+   "size": [
+    200,
+    130
+   ],
+   "rot": 0,
+   "parts": [
+    "body"
+   ],
+   "depth": 45,
+   "min_facing": 0.05
+  },
+  {
+   "file": "decal_fill_g.svg",
+   "at": [
+    1406,
+    318,
+    610
+   ],
+   "dir": "left",
+   "size": [
+    200,
+    130
+   ],
+   "rot": 0,
+   "parts": [
+    "body"
+   ],
+   "depth": 40,
+   "min_facing": 0.05
+  },
+  {
+   "file": "decal_pod_L.svg",
+   "at": [
+    1585,
+    460,
+    610
+   ],
+   "dir": "top",
+   "size": [
+    1010,
+    360
+   ],
+   "rot": 0,
+   "parts": [
+    "body"
+   ],
+   "depth": 110,
+   "min_facing": 0.3
+  },
+  {
+   "file": "decal_fill_k.svg",
+   "at": [
+    1160,
+    158,
+    705
+   ],
+   "dir": "right",
+   "size": [
+    474,
+    150
+   ],
+   "rot": 0,
+   "parts": [
+    "chassis"
+   ],
+   "depth": 62,
+   "min_facing": 0.4
+  },
+  {
+   "file": "decal_arm.svg",
+   "at": [
+    3690,
+    24,
+    948
+   ],
+   "dir": "left",
+   "size": [
+    112,
+    38
+   ],
+   "rot": 0,
+   "parts": [
+    "rw_pod"
+   ],
+   "depth": 40
+  },
+  {
+   "file": "decal_e.svg",
+   "at": [
+    2014,
+    200,
+    725
+   ],
+   "dir": [
+    0,
+    0.6,
+    0.8
+   ],
+   "up": [
+    0,
+    -0.8,
+    0.6
+   ],
+   "size": [
+    100,
+    72
+   ],
+   "rot": 0,
+   "parts": [
+    "body"
+   ],
+   "depth": 110,
+   "min_facing": 0.5
+  },
+  {
+   "file": "decal_seam.svg",
+   "at": [
+    1450,
+    236,
+    700
+   ],
+   "dir": [
+    -1,
+    0,
+    0.1
+   ],
+   "size": [
+    6,
+    112
+   ],
+   "rot": 0,
+   "parts": [
+    "chassis",
+    "headrest"
+   ],
+   "depth": 70,
+   "min_facing": 0.1
+  },
+  {
+   "file": "decal_vword.svg",
+   "at": [
+    1445,
+    209,
+    688
+   ],
+   "dir": [
+    -1,
+    0,
+    0.2
+   ],
+   "size": [
+    88,
+    56
+   ],
+   "rot": 0,
+   "parts": [
+    "headrest",
+    "chassis",
+    "body"
+   ],
+   "depth": 80
+  },
+  {
+   "file": "decal_zlogo.svg",
+   "at": [
+    1055,
+    459,
+    730
+   ],
+   "dir": [
+    0.62,
+    -0.7,
+    0.3
+   ],
+   "size": [
+    34,
+    21
+   ],
+   "rot": 0,
+   "parts": [
+    "mirror_*"
+   ],
+   "depth": 26
+  },
+  {
+   "file": "decal_breitling.svg",
+   "at": [
+    1144,
+    -207,
+    853
+   ],
+   "dir": [
+    -0.717,
+    -0.698,
+    0.1
+   ],
+   "size": [
+    168,
+    26
+   ],
+   "rot": 0,
+   "parts": [
+    "halo"
+   ],
+   "depth": 60,
+   "min_facing": 0.35
+  },
+  {
+   "file": "decal_cognition.svg",
+   "at": [
+    1292,
+    -303,
+    823
+   ],
+   "dir": [
+    -0.307,
+    -0.952,
+    0.1
+   ],
+   "size": [
+    162,
+    29
+   ],
+   "rot": 7,
+   "parts": [
+    "halo"
+   ],
+   "depth": 60,
+   "min_facing": 0.35
+  },
+  {
+   "file": "decal_nxe.svg",
+   "at": [
+    845,
+    -20,
+    756
+   ],
+   "dir": "right",
+   "size": [
+    76,
+    26
+   ],
+   "rot": 0,
+   "parts": [
+    "halo"
+   ],
+   "depth": 60
+  },
+  {
+   "file": "decal_valvoline.svg",
+   "at": [
+    782,
+    -20,
+    703
+   ],
+   "dir": "right",
+   "size": [
+    60,
+    17
+   ],
+   "rot": 0,
+   "parts": [
+    "halo"
+   ],
+   "depth": 60
+  },
+  {
+   "file": "decal_cohere.svg",
+   "at": [
+    1722,
+    -292,
+    682
+   ],
+   "dir": "right",
+   "size": [
+    415,
+    69
+   ],
+   "rot": 1.1,
+   "parts": [
+    "halo",
+    "halo_foot_*",
+    "chassis"
+   ],
+   "depth": 70,
+   "min_facing": 0.1
+  },
+  {
+   "file": "decal_fill_k.svg",
+   "at": [
+    1206,
+    -320,
+    610
+   ],
+   "dir": "right",
+   "size": [
+    200,
+    130
+   ],
+   "rot": 0,
+   "parts": [
+    "body"
+   ],
+   "depth": 45,
+   "min_facing": 0.05
+  },
+  {
+   "file": "decal_fill_g.svg",
+   "at": [
+    1406,
+    -318,
+    610
+   ],
+   "dir": "right",
+   "size": [
+    200,
+    130
+   ],
+   "rot": 0,
+   "parts": [
+    "body"
+   ],
+   "depth": 40,
+   "min_facing": 0.05
+  },
+  {
+   "file": "decal_pod_R.svg",
+   "at": [
+    1585,
+    -460,
+    610
+   ],
+   "dir": "top",
+   "size": [
+    1010,
+    360
+   ],
+   "rot": 0,
+   "parts": [
+    "body"
+   ],
+   "depth": 110,
+   "min_facing": 0.3
+  },
+  {
+   "file": "decal_fill_k.svg",
+   "at": [
+    1160,
+    -158,
+    705
+   ],
+   "dir": "left",
+   "size": [
+    474,
+    150
+   ],
+   "rot": 0,
+   "parts": [
+    "chassis"
+   ],
+   "depth": 62,
+   "min_facing": 0.4
+  },
+  {
+   "file": "decal_arm.svg",
+   "at": [
+    3690,
+    -24,
+    948
+   ],
+   "dir": "right",
+   "size": [
+    112,
+    38
+   ],
+   "rot": 0,
+   "parts": [
+    "rw_pod"
+   ],
+   "depth": 40
+  },
+  {
+   "file": "decal_e.svg",
+   "at": [
+    2014,
+    -200,
+    725
+   ],
+   "dir": [
+    0,
+    -0.6,
+    0.8
+   ],
+   "up": [
+    0,
+    0.8,
+    0.6
+   ],
+   "size": [
+    100,
+    72
+   ],
+   "rot": 0,
+   "parts": [
+    "body"
+   ],
+   "depth": 110,
+   "min_facing": 0.5
+  },
+  {
+   "file": "decal_seam.svg",
+   "at": [
+    1450,
+    -236,
+    700
+   ],
+   "dir": [
+    -1,
+    0,
+    0.1
+   ],
+   "size": [
+    6,
+    112
+   ],
+   "rot": 0,
+   "parts": [
+    "chassis",
+    "headrest"
+   ],
+   "depth": 70,
+   "min_facing": 0.1
+  },
+  {
+   "file": "decal_vword.svg",
+   "at": [
+    1445,
+    -201,
+    688
+   ],
+   "dir": [
+    -1,
+    0,
+    0.2
+   ],
+   "size": [
+    88,
+    56
+   ],
+   "rot": 0,
+   "parts": [
+    "headrest",
+    "chassis",
+    "body"
+   ],
+   "depth": 80
+  },
+  {
+   "file": "decal_zlogo.svg",
+   "at": [
+    1055,
+    -459,
+    730
+   ],
+   "dir": [
+    0.62,
+    0.7,
+    0.3
+   ],
+   "size": [
+    34,
+    21
+   ],
+   "rot": 0,
+   "parts": [
+    "mirror_*"
+   ],
+   "depth": 26
+  }
+ ],
+ "colors": {},
+ "bias": {
+  "halo": {
+   "top": 1.7,
+   "front": 0.9,
+   "rear": 1.0
+  }
+ },
+ "drivers": {
+  "14": {
+   "code": "ALO",
+   "helmet_base": "#1d3fae"
+  },
+  "18": {
+   "code": "STR",
+   "helmet_base": "#eceef0"
+  }
+ },
+ "parts": {
+  "body": {
+   "base": "#0d0f11"
+  },
+  "chassis": {
+   "base": "#0d0f11",
+   "general": true
+  },
+  "fin": {
+   "base": "#0d0f11"
+  },
+  "airbox": {
+   "base": "#0d0f11",
+   "views": []
+  },
+  "headrest": {
+   "base": "#2b7b64",
+   "views": []
+  },
+  "halo": {
+   "base": "#2b7b64"
+  },
+  "halo_foot_*": {
+   "base": "#2b7b64",
+   "views": []
+  },
+  "mirror_*": {
+   "base": "#0d0f11"
+  },
+  "stay_*": {
+   "base": "#0d0f11"
+  },
+  "blade_*": {
+   "base": "#0d0f11",
+   "views": []
+  },
+  "wheel_badge": {
+   "base": "#0d0f11",
+   "views": []
+  },
+  "fw_pylon_*": {
+   "base": "#0d0f11"
+  },
+  "board_*": {
+   "base": "#0d0f11"
+  },
+  "fw*": {
+   "base": "#0d0f11"
+  },
+  "rw[12]": {
+   "base": "#0d0f11",
+   "views": [
+    "top",
+    "rear"
+   ]
+  },
+  "rw0": {
+   "base": "#0d0f11",
+   "views": []
+  },
+  "rw_tip_*": {
+   "base": "#0d0f11",
+   "views": []
+  },
+  "rw_endplate_*": {
+   "base": "#0d0f11"
+  },
+  "tail_stripe": {
+   "base": "#c9dc28",
+   "views": []
+  },
+  "rw_pod": {
+   "base": "#0d0f11",
+   "views": []
+  },
+  "wheel_mark*": {
+   "base": "#c9dc28",
+   "views": []
+  },
+  "cover": {
+   "base": "#0d0f11"
+  }
+ },
+ "finish": {
+  "#2b7b64": [
+   0.3,
+   0.35
+  ],
+  "#0d0f11": [
+   0.24,
+   0.0
+  ],
+  "#e8ebec": [
+   0.34,
+   0.0
+  ],
+  "#1f2fd0": [
+   0.32,
+   0.1
+  ],
+  "#1c78d8": [
+   0.34,
+   0.0
+  ],
+  "#c9dc28": [
+   0.5,
+   0.0
+  ],
+  "#acdf2c": [
+   0.4,
+   0.0
+  ]
+ }
+}

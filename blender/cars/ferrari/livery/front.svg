@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1000 -1200 2000 1200"><filter id="aa" filterUnits="userSpaceOnUse" x="-1000" y="-1200" width="2000" height="1200" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="0.5"/></filter>
+<g filter="url(#aa)">
+<rect x="-420" y="-700" width="840" height="457" fill="#C8130E"/>
+<rect x="-300" y="-1200" width="600" height="460" fill="#F6F6F4"/>
+</g>
+</svg>

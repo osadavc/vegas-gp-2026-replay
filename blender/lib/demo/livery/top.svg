@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1300 -1000 5700 2000">
+<rect x="-1300" y="-1000" width="5700" height="2000" fill="#eef1f5"/>
+<path d="M-1300,-26 L800,-46 L800,46 L-1300,26Z" fill="#ff5a2c"/>
+<path d="M2380,-400 L2620,-400 L2900,0 L2620,400 L2380,400 L2660,0Z" fill="#2a6df4"/>
+<circle cx="-560" cy="0" r="86" fill="#eef1f5"/><g transform="translate(-560,0) rotate(90)"><text y="42" font-size="118" text-anchor="middle" font-family="Arial Black" fill="#15181d">{number}</text></g>
+</svg>

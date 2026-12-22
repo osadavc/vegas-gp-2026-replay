@@ -1,0 +1,62 @@
+{
+ "team": "mclaren",
+ "name": "McLaren MCL40",
+ "lods": [
+  {
+   "file": "mclaren_lod0.glb",
+   "maxDistance": 28
+  },
+  {
+   "file": "mclaren_lod1.glb",
+   "maxDistance": 130
+  },
+  {
+   "file": "mclaren_lod2.glb",
+   "maxDistance": 100000
+  }
+ ],
+ "wheelbase": 3.25,
+ "length": 5.303,
+ "width": 1.896,
+ "height": 1.139,
+ "tyreRadiusFront": 0.3525,
+ "tyreRadiusRear": 0.355,
+ "drivers": {
+  "1": {
+   "livery": "mclaren_1_livery.webp",
+   "liverySmall": "mclaren_1_livery_1k.webp",
+   "tcam": "yellow",
+   "suit": "#ff7c12",
+   "glove": "#121316",
+   "helmet": "mclaren_1_helmet.webp"
+  },
+  "81": {
+   "livery": "mclaren_81_livery.webp",
+   "liverySmall": "mclaren_81_livery_1k.webp",
+   "tcam": "black",
+   "suit": "#ff7c12",
+   "glove": "#121316",
+   "helmet": "mclaren_81_helmet.webp"
+  }
+ },
+ "colors": {
+  "primary": "#ff7a0a",
+  "secondary": "#15171c",
+  "accent": "#00758f",
+  "halo": "#15171c"
+ },
+ "sources": [
+  "research/cars/mclaren/dossier.md",
+  "research/cars/mclaren/spec.json",
+  "research/cars/mclaren/photos/photos.csv",
+  "research/cars/regs/regs2026.md"
+ ],
+ "approximations": [
+  "Silhouette, wheel positions and wing outlines were read from 8 photographs with solved cameras (6.6 mm rms), assuming a 3250 mm wheelbase",
+  "Each car has its own floor board (Norris the newer one, Piastri the older one with a separate front strip), outlines read from side photographs; far away both show the newer one",
+  "The steering wheel is laid out from the T-camera picture; the controls hidden by the helmet and the hands are by eye",
+  "Not measured: body cross-sections between the silhouettes, wing section thickness and camber, lower floor-board slats, halo plan shape, suspension pickups inside the body, underfloor and diffuser",
+  "The flap angles and hinge lines are estimated from pictures",
+  "Paint colours are matched by eye to night photographs; small print and the backs of both helmets are approximate"
+ ]
+}

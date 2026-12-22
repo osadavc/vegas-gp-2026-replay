@@ -1,0 +1,671 @@
+{
+ "note": "Side of the attacking car, seen from the drivers. t = seconds after lights out; matched to the nearest stretch within 4 s where these two cars are level in the data.",
+ "passes": [
+  {
+   "attacker": 6,
+   "defender": 1,
+   "t": 5.7,
+   "lap": 1,
+   "side": "left",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 53-55: into turn 1 Hadjar is on the inside of Norris"
+  },
+  {
+   "attacker": 6,
+   "defender": 41,
+   "t": 10.5,
+   "lap": 1,
+   "side": "left",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 53-55: Hadjar on the inside, Lindblad towards the outside"
+  },
+  {
+   "attacker": 6,
+   "defender": 1,
+   "t": 17,
+   "lap": 1,
+   "side": "left",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 63-77: Hadjar on Norris's left from turn 4 to turn 5"
+  },
+  {
+   "attacker": 6,
+   "defender": 1,
+   "t": 28,
+   "lap": 1,
+   "side": "left",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 63-77: Hadjar on Norris's left from turn 4 to turn 5"
+  },
+  {
+   "attacker": 6,
+   "defender": 1,
+   "t": 84.3,
+   "lap": 1,
+   "side": "right",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 89-93: Hadjar passes on the Strip on Norris's right"
+  },
+  {
+   "attacker": 10,
+   "defender": 43,
+   "t": 87.5,
+   "lap": 1,
+   "side": "left",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 95-98: into turn 14 Gasly is on the inside of Colapinto"
+  },
+  {
+   "attacker": 44,
+   "defender": 16,
+   "t": 88,
+   "lap": 1,
+   "side": "right",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 98-101: into turn 14 Leclerc (number 16) is inside and ahead, Hamilton on his right"
+  },
+  {
+   "attacker": 10,
+   "defender": 43,
+   "t": 105,
+   "lap": 2,
+   "side": "inside",
+   "basis": "sourced",
+   "source": "planetf1.com race report: Gasly passes Colapinto on the inside"
+  },
+  {
+   "attacker": 63,
+   "defender": 3,
+   "t": 180,
+   "lap": 2,
+   "side": "left",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 114-118: Russell on the inside before turn 14"
+  },
+  {
+   "attacker": 3,
+   "defender": 63,
+   "t": 199.7,
+   "lap": 2,
+   "side": "right",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 133 and the formula1.com race report: Verstappen goes around the outside of turn 17"
+  },
+  {
+   "attacker": 6,
+   "defender": 63,
+   "t": 299.7,
+   "lap": 3,
+   "side": "left",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 150-152 and the formula1.com race report: Hadjar on the inside before turn 17"
+  },
+  {
+   "attacker": 6,
+   "defender": 3,
+   "t": 775,
+   "lap": 8,
+   "side": "right",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 176-180: Hadjar on the outside before turn 14"
+  },
+  {
+   "attacker": 3,
+   "defender": 6,
+   "t": 782.6,
+   "lap": 8,
+   "side": "left",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 180-188: Verstappen takes the inside of turn 14"
+  },
+  {
+   "attacker": 6,
+   "defender": 3,
+   "t": 801,
+   "lap": 9,
+   "side": "right",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 194-202: Hadjar on the outside from turn 17 to turn 2"
+  },
+  {
+   "attacker": 10,
+   "defender": 41,
+   "t": 801,
+   "lap": 9,
+   "side": "right",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 199-204: before turn 1 Lindblad is on Gasly's left"
+  },
+  {
+   "attacker": 63,
+   "defender": 3,
+   "t": 972.6,
+   "lap": 10,
+   "side": "right",
+   "basis": "sourced",
+   "source": "Formula 1 radio rewind (research/video/race2026_radio_rewind), second 224-227: Russell passes on the Strip on Verstappen's right"
+  },
+  {
+   "attacker": 10,
+   "defender": 6,
+   "t": 975.6,
+   "lap": 10,
+   "side": "right",
+   "basis": "sourced",
+   "source": "Formula 1 radio rewind (research/video/race2026_radio_rewind), second 227-231: Gasly passes on the Strip on Hadjar's right"
+  },
+  {
+   "attacker": 3,
+   "defender": 63,
+   "t": 990.6,
+   "lap": 10,
+   "side": "left",
+   "basis": "sourced",
+   "source": "Formula 1 radio rewind (research/video/race2026_radio_rewind), second 238-242: Verstappen passes before turn 17 on the inside"
+  },
+  {
+   "attacker": 6,
+   "defender": 10,
+   "t": 999.6,
+   "lap": 11,
+   "side": "right",
+   "basis": "sourced",
+   "source": "Formula 1 radio rewind (research/video/race2026_radio_rewind), second 246-248: before turn 1 Gasly is on Hadjar's left"
+  },
+  {
+   "attacker": 44,
+   "defender": 1,
+   "t": 1103,
+   "lap": 12,
+   "side": "right",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 221-225: Hamilton on the outside of turn 1, then inside turn 3"
+  },
+  {
+   "attacker": 44,
+   "defender": 1,
+   "t": 1123.3,
+   "lap": 12,
+   "side": "right",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 241-245: Hamilton on the inside of turn 5"
+  },
+  {
+   "attacker": 16,
+   "defender": 1,
+   "t": 1127.4,
+   "lap": 12,
+   "side": "right",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 247-253: Norris is on the left of both Ferraris"
+  },
+  {
+   "attacker": 44,
+   "defender": 16,
+   "t": 1136,
+   "lap": 12,
+   "side": "left",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 247-253: Leclerc is the car on the right of the three"
+  },
+  {
+   "attacker": 43,
+   "defender": 1,
+   "t": 1178,
+   "lap": 12,
+   "side": "left",
+   "basis": "sourced",
+   "source": "Formula 1 top 10 onboards (research/video/race2026_top10_onboards), second 282-286 and 320: three abreast on the Strip: Colapinto left, Norris in the middle, Piastri right"
+  },
+  {
+   "attacker": 81,
+   "defender": 1,
+   "t": 1178.5,
+   "lap": 12,
+   "side": "right",
+   "basis": "sourced",
+   "source": "Formula 1 top 10 onboards (research/video/race2026_top10_onboards), second 301-306 and 319-325: three abreast on the Strip: Colapinto left, Norris in the middle, Piastri right"
+  },
+  {
+   "attacker": 43,
+   "defender": 81,
+   "t": 1179,
+   "lap": 12,
+   "side": "left",
+   "basis": "sourced",
+   "source": "Formula 1 top 10 onboards (research/video/race2026_top10_onboards), second 281-286 and 307-311: three abreast on the Strip: Colapinto left, Norris in the middle, Piastri right"
+  },
+  {
+   "attacker": 44,
+   "defender": 16,
+   "t": 1377,
+   "lap": 14,
+   "side": "left",
+   "basis": "sourced",
+   "source": "Formula 1 radio rewind (research/video/race2026_radio_rewind), second 363-367: Hamilton passes on the Strip on Leclerc's left"
+  },
+  {
+   "attacker": 16,
+   "defender": 44,
+   "t": 1497,
+   "lap": 16,
+   "side": "right",
+   "basis": "sourced",
+   "source": "Formula 1 radio rewind (research/video/race2026_radio_rewind), second 382-385: turns 1 and 2: Leclerc's wheel is on Hamilton's right"
+  },
+  {
+   "attacker": 63,
+   "defender": 3,
+   "t": 1665.7,
+   "lap": 17,
+   "side": "right",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 310-316: Russell on the outside before turn 14, Verstappen on the inside"
+  },
+  {
+   "attacker": 63,
+   "defender": 3,
+   "t": 1759.8,
+   "lap": 18,
+   "side": "right",
+   "basis": "sourced",
+   "source": "Formula 1 top 10 onboards (research/video/race2026_top10_onboards), second 434-436: Russell passes on the Strip on Verstappen's right"
+  },
+  {
+   "attacker": 3,
+   "defender": 63,
+   "t": 1780.6,
+   "lap": 18,
+   "side": "right",
+   "basis": "sourced",
+   "source": "Formula 1 top 10 onboards (research/video/race2026_top10_onboards), second 457-460 and 486: Verstappen goes around the outside of turn 17 and is on Russell's right along the pits"
+  },
+  {
+   "attacker": 11,
+   "defender": 51,
+   "t": 1786.7,
+   "lap": 18,
+   "side": "left",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 356-364 and the stewards' decision: Perez on the inside"
+  },
+  {
+   "attacker": 6,
+   "defender": 63,
+   "t": 1803.2,
+   "lap": 19,
+   "side": "right",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 340-346: Hadjar on the inside of turn 5"
+  },
+  {
+   "attacker": 10,
+   "defender": 6,
+   "t": 2860,
+   "lap": 26,
+   "side": "left",
+   "basis": "sourced",
+   "source": "Formula 1 top 10 onboards (research/video/race2026_top10_onboards), second 27-31: Gasly passes between turns 6 and 7 on Hadjar's left"
+  },
+  {
+   "attacker": 12,
+   "defender": 6,
+   "t": 2870.7,
+   "lap": 26,
+   "side": "left",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 524-532: Antonelli and Norris are on Hadjar's left"
+  },
+  {
+   "attacker": 1,
+   "defender": 6,
+   "t": 2872.3,
+   "lap": 26,
+   "side": "left",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 528-532: Antonelli and Norris are on Hadjar's left"
+  },
+  {
+   "attacker": 12,
+   "defender": 1,
+   "t": 2878,
+   "lap": 26,
+   "side": "left",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 531-533: after turn 9 Norris is behind Antonelli's right side"
+  },
+  {
+   "attacker": 63,
+   "defender": 3,
+   "t": 3100.1,
+   "lap": 28,
+   "side": "right",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 550-552: Russell on the outside before turn 14"
+  },
+  {
+   "attacker": 1,
+   "defender": 12,
+   "t": 3106.1,
+   "lap": 28,
+   "side": "left",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 550-554: Norris on the inside before turn 14"
+  },
+  {
+   "attacker": 43,
+   "defender": 81,
+   "t": 3108,
+   "lap": 28,
+   "side": "left",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 550-554: Colapinto on the inside before turn 14"
+  },
+  {
+   "attacker": 16,
+   "defender": 12,
+   "t": 3110,
+   "lap": 28,
+   "side": "right",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 552-556: into turn 14 Leclerc is behind Antonelli's right side"
+  },
+  {
+   "attacker": 3,
+   "defender": 63,
+   "t": 3125.1,
+   "lap": 29,
+   "side": "left",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 563-573: Verstappen attacks on the inside of turn 1, Russell stays ahead"
+  },
+  {
+   "attacker": 1,
+   "defender": 12,
+   "t": 3126,
+   "lap": 29,
+   "side": "left",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 570-572: before turn 1 Norris is on Antonelli's left"
+  },
+  {
+   "attacker": 3,
+   "defender": 63,
+   "t": 3131.3,
+   "lap": 29,
+   "side": "left",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 575-577: Verstappen passes on Russell's left after turn 2"
+  },
+  {
+   "attacker": 81,
+   "defender": 10,
+   "t": 3610.8,
+   "lap": 34,
+   "side": "right",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 593-595: Piastri on Gasly's right on the pit straight"
+  },
+  {
+   "attacker": 63,
+   "defender": 3,
+   "t": 3613,
+   "lap": 34,
+   "side": "right",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 591-597: Russell on the outside of turn 1"
+  },
+  {
+   "attacker": 1,
+   "defender": 63,
+   "t": 3619,
+   "lap": 34,
+   "side": "left",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 603 (Russell's onboard): Norris passes on Russell's left before turn 3"
+  },
+  {
+   "attacker": 1,
+   "defender": 3,
+   "t": 3690,
+   "lap": 34,
+   "side": "right",
+   "basis": "sourced",
+   "source": "Formula 1 top 10 onboards (research/video/race2026_top10_onboards), second 97-100: Norris passes on the Strip on Verstappen's right"
+  },
+  {
+   "attacker": 3,
+   "defender": 1,
+   "t": 3702.5,
+   "lap": 34,
+   "side": "left",
+   "basis": "sourced",
+   "source": "Formula 1 top 10 onboards (research/video/race2026_top10_onboards), second 139-142: Verstappen passes after turn 16 on Norris's left"
+  },
+  {
+   "attacker": 44,
+   "defender": 10,
+   "t": 3714,
+   "lap": 35,
+   "side": "left",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 609: Hamilton on the inside of turn 1"
+  },
+  {
+   "attacker": 81,
+   "defender": 12,
+   "t": 3718.6,
+   "lap": 35,
+   "side": "left",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 614-617: Piastri on Antonelli's left after turn 2"
+  },
+  {
+   "attacker": 12,
+   "defender": 81,
+   "t": 3785.8,
+   "lap": 35,
+   "side": "left",
+   "basis": "sourced",
+   "source": "Formula 1 radio rewind (research/video/race2026_radio_rewind), second 751-755: on the Strip Antonelli is on Piastri's left"
+  },
+  {
+   "attacker": 63,
+   "defender": 1,
+   "t": 3789,
+   "lap": 35,
+   "side": "left",
+   "basis": "sourced",
+   "source": "Formula 1 radio rewind (research/video/race2026_radio_rewind), second 751-756: into turn 14 Russell is on the inside of Norris"
+  },
+  {
+   "attacker": 12,
+   "defender": 1,
+   "t": 3887,
+   "lap": 36,
+   "side": "left",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 636-638: Antonelli on the inside before turn 14"
+  },
+  {
+   "attacker": 44,
+   "defender": 81,
+   "t": 3891,
+   "lap": 36,
+   "side": "left",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 637-640: before turn 14 Hamilton is on Piastri's left"
+  },
+  {
+   "attacker": 63,
+   "defender": 3,
+   "t": 3903,
+   "lap": 37,
+   "side": "right",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 652-656: Russell on the outside from turn 17 to the line"
+  },
+  {
+   "attacker": 16,
+   "defender": 44,
+   "t": 3904,
+   "lap": 37,
+   "side": "left",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 656: Leclerc on the left of Hamilton on the pit straight"
+  },
+  {
+   "attacker": 12,
+   "defender": 1,
+   "t": 3907.5,
+   "lap": 37,
+   "side": "left",
+   "basis": "sourced",
+   "source": "Formula 1 top 10 onboards (research/video/race2026_top10_onboards), second 266-269: before turn 1 Antonelli is on Norris's left"
+  },
+  {
+   "attacker": 81,
+   "defender": 1,
+   "t": 3910,
+   "lap": 37,
+   "side": "left",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 656: Piastri on Norris's left into turn 1"
+  },
+  {
+   "attacker": 3,
+   "defender": 63,
+   "t": 3923,
+   "lap": 37,
+   "side": "left",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 673-675: Verstappen passes on Koval Lane, Russell is on his right"
+  },
+  {
+   "attacker": 44,
+   "defender": 81,
+   "t": 4028,
+   "lap": 38,
+   "side": "right",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 691-693: Hamilton on the inside of turn 5"
+  },
+  {
+   "attacker": 10,
+   "defender": 16,
+   "t": 4040.3,
+   "lap": 38,
+   "side": "right",
+   "basis": "sourced",
+   "source": "Formula 1 top 10 onboards (research/video/race2026_top10_onboards), second 392: after the Ferraris touch, Gasly (black T-camera) is already past Leclerc and in front of him on the right, on the inside of turn 8"
+  },
+  {
+   "attacker": 43,
+   "defender": 16,
+   "t": 4041.5,
+   "lap": 38,
+   "side": "right",
+   "basis": "sourced",
+   "source": "Formula 1 top 10 onboards (research/video/race2026_top10_onboards), seconds 393-394.5: Colapinto (yellow T-camera) beside Leclerc on his right after turn 8"
+  },
+  {
+   "attacker": 12,
+   "defender": 3,
+   "t": 4171.8,
+   "lap": 39,
+   "side": "left",
+   "basis": "sourced",
+   "source": "Formula 1 radio rewind (research/video/race2026_radio_rewind), second 827-831: Antonelli passes on the Strip on Verstappen's left"
+  },
+  {
+   "attacker": 3,
+   "defender": 12,
+   "t": 4583,
+   "lap": 44,
+   "side": "right",
+   "basis": "sourced",
+   "source": "Formula 1 radio rewind (research/video/race2026_radio_rewind), second 857-863: Verstappen is on Antonelli's right through turn 17 and along the pits"
+  },
+  {
+   "attacker": 63,
+   "defender": 12,
+   "t": 4993.7,
+   "lap": 48,
+   "side": "right",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 740-745: Russell dives to the inside of turn 5"
+  },
+  {
+   "attacker": 44,
+   "defender": 63,
+   "t": 5008.2,
+   "lap": 48,
+   "side": "left",
+   "basis": "sourced",
+   "source": "Formula 1 top 10 onboards (research/video/race2026_top10_onboards), second 354: after turn 5 a Ferrari passes on Russell's left"
+  },
+  {
+   "attacker": 12,
+   "defender": 3,
+   "t": 5142.9,
+   "lap": 49,
+   "side": "right",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 766: Antonelli looks to the outside before turn 14"
+  },
+  {
+   "attacker": 1,
+   "defender": 81,
+   "t": 5147,
+   "lap": 49,
+   "side": "left",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 768-770: Norris on the inside before turn 14"
+  },
+  {
+   "attacker": 1,
+   "defender": 12,
+   "t": 5160.8,
+   "lap": 49,
+   "side": "right",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 782-785: Norris on the outside before turn 17"
+  },
+  {
+   "attacker": 81,
+   "defender": 12,
+   "t": 5162.9,
+   "lap": 49,
+   "side": "right",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 785-788: Piastri also passes on the right"
+  },
+  {
+   "attacker": 10,
+   "defender": 12,
+   "t": 5221.7,
+   "lap": 50,
+   "side": "left",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 816-822: Gasly on the inside of turn 12"
+  },
+  {
+   "attacker": 12,
+   "defender": 10,
+   "t": 5246,
+   "lap": 50,
+   "side": "left",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 835-841: Antonelli on the inside before turn 14"
+  },
+  {
+   "attacker": 55,
+   "defender": 63,
+   "t": 5271.4,
+   "lap": 50,
+   "side": "left",
+   "basis": "sourced",
+   "source": "TSN race highlights (research/video/race2026_tsn_extended), second 867-869 (Russell's onboard) and the Williams race report: Sainz on the inside of the last corner"
+  }
+ ]
+}

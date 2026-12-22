@@ -1,0 +1,142 @@
+{
+ "base": "#0e1862",
+ "drivers": {
+  "3": {
+   "code": "VER"
+  },
+  "6": {
+   "code": "HAD"
+  }
+ },
+ "parts": {
+  "body_out": {
+   "general": true
+  },
+  "body_in_L": {
+   "general": true,
+   "views": [
+    "side_L",
+    "top",
+    "front",
+    "rear"
+   ]
+  },
+  "body_in_R": {
+   "general": true,
+   "views": [
+    "side_R",
+    "top",
+    "front",
+    "rear"
+   ]
+  },
+  "orbr_*": {
+   "base": "#15171b"
+  },
+  "light_frame": {
+   "base": "#d6f02a",
+   "views": []
+  },
+  "halo": {
+   "base": "#0c0d10"
+  },
+  "halo_in": {
+   "base": "#0c0d10"
+  },
+  "halo_out": {
+   "base": "#0c0d10"
+  },
+  "mirror_stay_*": {
+   "base": "#0c0d10"
+  },
+  "halo_winglet*": {
+   "base": "#0c0d10",
+   "views": []
+  },
+  "headrest": {
+   "base": "#0b0e1f"
+  },
+  "mirror_*": {
+   "base": "#0c0d10"
+  },
+  "board*": {
+   "base": "#15171b"
+  },
+  "fw_footplate_*": {
+   "base": "#15171b",
+   "views": []
+  },
+  "fw*": {
+   "base": "#15171b"
+  },
+  "rw*": {
+   "base": "#15171b"
+  },
+  "inlet_lip_*": {
+   "base": "#15171b",
+   "views": []
+  },
+  "cover": {
+   "base": "#0c0d10"
+  },
+  "tail": {
+   "base": "#15171b"
+  },
+  "suspension": {
+   "base": "#15171b",
+   "views": []
+  },
+  "fin": {
+   "base": "#15171b"
+  }
+ },
+ "bias": {
+  "body_out": {
+   "side_L": 2.4,
+   "side_R": 2.4,
+   "front": 0.8,
+   "rear": 0.7
+  },
+  "body_in_*": {
+   "side_L": 2.4,
+   "side_R": 2.4,
+   "front": 0.8,
+   "rear": 0.7
+  }
+ },
+ "finish": {
+  "#0e1862": [
+   0.3,
+   0.85
+  ],
+  "#070b30": [
+   0.36,
+   0.8
+  ],
+  "#ffb01c": [
+   0.3,
+   0.0
+  ],
+  "#ee1c14": [
+   0.3,
+   0.0
+  ],
+  "#e3202b": [
+   0.3,
+   0.0
+  ],
+  "#f4f5f7": [
+   0.35,
+   0.0
+  ],
+  "#15171b": [
+   0.5,
+   0.0
+  ],
+  "#0c0d10": [
+   0.55,
+   0.0
+  ]
+ },
+ "decals": []
+}

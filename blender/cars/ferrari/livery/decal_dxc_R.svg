@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -40 200 80"><filter id="aa" filterUnits="userSpaceOnUse" x="-100" y="-40" width="200" height="80" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="0.62"/></filter>
+<g filter="url(#aa)">
+<g  transform="translate(0 0) rotate(-10) skewX(0) scale(178 222.5)"><path d="M-.5 -0.0775H-.27A0.0775 0.0775 0 0 1 -.27 0.0775H-.5M.5 -0.0775H.27A0.0775 0.0775 0 0 0 .27 0.0775H.5M-.155 -0.0775C-.05 -0.0775 -.04 0 0 0S.05 0.0775 .155 0.0775M-.155 0.0775C-.05 0.0775 -.04 0 0 0S.05 -0.0775 .155 -0.0775" fill="none" stroke="#FFFFFF" stroke-width="0.034"/></g>
+</g>
+</svg>

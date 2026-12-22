@@ -1,0 +1,7 @@
+// node src/engine/dev/glb.mjs file.glb : node tree with materials, triangle counts, sizes and extras
+import { NodeIO } from '@gltf-transform/core'; import { ALL_EXTENSIONS } from '@gltf-transform/extensions'; import { MeshoptDecoder } from 'meshoptimizer';
+await MeshoptDecoder.ready; const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
+const doc = await io.read(process.argv[2]); const max = Number(process.argv[3] ?? 400); let n = 0;
+const walk = (node, d) => { if (n++ > max) return; const m = node.getMesh(); console.log('  '.repeat(d) + node.getName(), node.getTranslation().map((v) => +v.toFixed(3)).join(','), m ? m.listPrimitives().map((p) => `${p.getMaterial()?.getName()}:${((p.getIndices()?.getCount() ?? p.getAttribute('POSITION').getCount()) / 3) | 0}`).join(' ') : '', Object.keys(node.getExtras()).length ? JSON.stringify(node.getExtras()) : '', node.getExtension('EXT_mesh_gpu_instancing') ? 'INSTANCED x' + node.getExtension('EXT_mesh_gpu_instancing').listAttributes()[0].getCount() : ''); node.listChildren().forEach((c) => walk(c, d + 1)); };
+doc.getRoot().listScenes().forEach((s) => s.listChildren().forEach((c) => walk(c, 0)));
+console.log('materials', doc.getRoot().listMaterials().map((m) => `${m.getName()}${m.getBaseColorTexture() ? '[tex]' : ''}(${m.getBaseColorFactor().slice(0, 3).map((v) => v.toFixed(3))})`).join(' '));

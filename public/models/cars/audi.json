@@ -1,0 +1,63 @@
+{
+ "team": "audi",
+ "name": "Audi R26",
+ "lods": [
+  {
+   "file": "audi_lod0.glb",
+   "maxDistance": 28
+  },
+  {
+   "file": "audi_lod1.glb",
+   "maxDistance": 130
+  },
+  {
+   "file": "audi_lod2.glb",
+   "maxDistance": 100000
+  }
+ ],
+ "wheelbase": 3.4,
+ "length": 5.369,
+ "width": 1.896,
+ "height": 1.148,
+ "tyreRadiusFront": 0.3525,
+ "tyreRadiusRear": 0.355,
+ "drivers": {
+  "5": {
+   "livery": "audi_5_livery.webp",
+   "liverySmall": "audi_5_livery_1k.webp",
+   "tcam": "yellow",
+   "helmet": "audi_5_helmet.webp",
+   "suit": "#0b0b0c",
+   "glove": "#0b0b0c"
+  },
+  "27": {
+   "livery": "audi_27_livery.webp",
+   "liverySmall": "audi_27_livery_1k.webp",
+   "tcam": "black",
+   "helmet": "audi_27_helmet.webp",
+   "suit": "#0b0b0c",
+   "glove": "#c4140e"
+  }
+ },
+ "colors": {
+  "primary": "#b2b3b0",
+  "secondary": "#0f0f0f",
+  "accent": "#e80e08",
+  "halo": "#b2b3b0"
+ },
+ "sources": [
+  "research/cars/audi/dossier.md",
+  "research/cars/audi/spec.json",
+  "research/cars/audi/photos/photos.csv"
+ ],
+ "approximations": [
+  "Flap opening angles are estimated: rear -28 deg, front -20 deg (no photo shows a flap at its end stop)",
+  "Never measured, so estimated: rear suspension arm heights, underfloor, inner diffuser, floor board thickness and vanes, flap section thickness and camber, most radii",
+  "Engine cover, intake, mirrors and halo mounts follow race photos (Las Vegas, Austin, Mexico), good to about 10 to 20 mm; the lower body follows the launch car",
+  "Body heights read from photos were lowered by 13 mm (front axle) to 39 mm (rear axle) to reach race ride height; the fit leaves about +/-10 mm",
+  "Outer front wing heights are good to about 25 mm; overall length from photos is 5369 mm, published 5440 mm",
+  "The driver sits still: the real head leans and moves in the onboard pictures",
+  "The seal around the halo mounts and the rear light LEDs are simplified",
+  "Driver names and a few small words use the closest available font; small helmet marks are simplified"
+ ]
+}

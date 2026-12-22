@@ -1,0 +1,63 @@
+{
+ "team": "redbull",
+ "name": "Red Bull Racing RB22 (Las Vegas 2026)",
+ "lods": [
+  {
+   "file": "redbull_lod0.glb",
+   "maxDistance": 28
+  },
+  {
+   "file": "redbull_lod1.glb",
+   "maxDistance": 130
+  },
+  {
+   "file": "redbull_lod2.glb",
+   "maxDistance": 100000
+  }
+ ],
+ "wheelbase": 3.395,
+ "length": 5.386,
+ "width": 1.896,
+ "height": 1.134,
+ "tyreRadiusFront": 0.3525,
+ "tyreRadiusRear": 0.355,
+ "drivers": {
+  "3": {
+   "livery": "redbull_3_livery.webp",
+   "liverySmall": "redbull_3_livery_1k.webp",
+   "tcam": "black",
+   "helmet": "redbull_3_helmet.webp"
+  },
+  "6": {
+   "livery": "redbull_6_livery.webp",
+   "liverySmall": "redbull_6_livery_1k.webp",
+   "tcam": "yellow",
+   "helmet": "redbull_6_helmet.webp"
+  }
+ },
+ "colors": {
+  "primary": "#16278f",
+  "secondary": "#15171b",
+  "accent": "#ffb60a",
+  "halo": "#0c0d10"
+ },
+ "sources": [
+  "research/cars/redbull/dossier.md",
+  "research/cars/redbull/spec.json"
+ ],
+ "approximations": [
+  "Scaled dimensions come from solved photo cameras, about +-10 to 30 mm; tags, photos and errors in spec.json",
+  "Rear flap opens 150 +-10 degrees, front flap 25 +-8 degrees",
+  "Not measured: Underfloor, keel, plank, diffuser and fences: hidden in every photo found",
+  "Not measured: Rear suspension and its push-rod: hidden, press reports only",
+  "Not measured: Floor plan width: set inside the rule limit, not read",
+  "Not measured: Undercut depth below the sidepod, and the bodywork behind x 2620 (gearbox cover, exhaust exit)",
+  "Not measured: Wing chords, angles, thickness and camber, and the second front wing element",
+  "Not measured: Suspension arm x positions, chords and thickness (only heights and widths of the front arms were read)",
+  "Not measured: Radiator ducts, cockpit interior, seat and driver position",
+  "Not measured: Ride height",
+  "Not measured: Wheel dish: number of blades and their depths, drawn by eye from photos",
+  "Not measured: Front footplate behind its front edge, and the underside of the nose",
+  "Not measured: Clear plastic deflectors on both helmets: seen in photos, not built"
+ ]
+}

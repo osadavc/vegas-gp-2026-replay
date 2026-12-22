@@ -1,0 +1,86 @@
+{
+ "base": "#131418",
+ "drivers": {
+  "30": {
+   "code": "LAW"
+  },
+  "41": {
+   "code": "LIN"
+  }
+ },
+ "parts": {
+  "headrest": {
+   "base": "#f4f5f8",
+   "views": [
+    "top"
+   ]
+  },
+  "fw_footplate_*": {
+   "base": "#131418",
+   "views": []
+  },
+  "fw_diveplane_*": {
+   "base": "#131418",
+   "views": []
+  },
+  "inlet_lip_*": {
+   "base": "#11155f",
+   "views": []
+  },
+  "rw_tip_*": {
+   "base": "#f4f5f8"
+  },
+  "airbox": {
+   "views": [
+    "side_L",
+    "side_R",
+    "top"
+   ]
+  },
+  "fin": {
+   "views": [
+    "side_L",
+    "side_R"
+   ]
+  },
+  "rear_frame": {
+   "base": "#c9f31d",
+   "views": []
+  },
+  "board_*": {
+   "base": "#131418"
+  },
+  "pitot_foot": {
+   "base": "#f4f5f8",
+   "views": []
+  }
+ },
+ "bias": {
+  "body": {
+   "side_L": 2.4,
+   "side_R": 2.4
+  },
+  "chassis": {
+   "side_L": 1.05,
+   "side_R": 1.05
+  },
+  "halo": {
+   "front": 3.0,
+   "top": 1.5
+  }
+ },
+ "finish": {
+  "#131418": [
+   0.5,
+   0.0
+  ],
+  "#101114": [
+   0.5,
+   0.0
+  ],
+  "#f4f5f8": [
+   0.3,
+   0.0
+  ]
+ }
+}

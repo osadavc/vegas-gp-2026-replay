@@ -1,0 +1,24 @@
+c_caesars|Category:Caesars Palace (Las Vegas)
+c_sphere|Category:Sphere (venue)
+c_encore|Category:Encore (Las Vegas)
+c_venetian|Category:The Venetian Resort Las Vegas
+c_bellagio|Category:Bellagio Hotel & Casino
+c_ph|Category:Planet Hollywood Resort & Casino
+c_horseshoe|Category:Horseshoe Las Vegas
+c_f124|Category:2024 Las Vegas Grand Prix
+c_f125|Category:2025 Las Vegas Grand Prix
+c_f126|Category:2026 Las Vegas Grand Prix
+c_stripn|Category:Las Vegas Strip at night
+c_views|Category:Views of the Las Vegas Strip
+c_aerial|Category:Aerial photographs of Las Vegas at night
+c_blue|Category:Blue hour in Las Vegas
+c_nightfall|Category:Nightfall in Las Vegas
+c_mirage|Category:The Mirage
+c_harrahs|Category:Harrah's Las Vegas
+c_harmon|Category:Harmon Corner
+c_fashion|Category:Fashion Show Mall
+c_balloon|Category:Montgolfier Balloon Sign at night
+c_casroy|Category:Casino Royale Hotel & Casino
+c_ariac|Category:Aria Resort & Casino
+c_crystals|Category:The Crystals at night
+c_mgm|Category:MGM Grand Las Vegas

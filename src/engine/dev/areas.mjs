@@ -1,0 +1,41 @@
+// What each area costs per frame, on the graphics card and on the processor, with everything else still there.
+// node src/engine/dev/areas.mjs [--rounds 7] "t=300&cam=tv&car=1&ui=1" ...
+// Graphics card: a block of plain work keeps it busy while six frames are sent, then the time until all of it is finished is taken; so waiting for the processor is not in the number.
+// Processor: one frame (update and drawing calls) with the graphics card idle. Each part is taken away and put back in turns; medians of the differences. "nothing" shows the noise.
+import { chromium } from 'playwright'; import { spawnSync } from 'node:child_process'; import { loadavg } from 'node:os';
+if (!process.env.VEGAS_SLOT) { const r = spawnSync('python3', ['-I', new URL('../../../tools/slot.py', import.meta.url).pathname, 'browser', '2', process.execPath, ...process.argv.slice(1)], { stdio: 'inherit', env: { ...process.env, VEGAS_SLOT: '1' } }); process.exit(r.status ?? 1); }
+const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args.splice(i, 2)[1]; }, rounds = Number(opt('--rounds', '7'));
+const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist', '--mute-audio', '--disable-gpu-vsync', '--disable-frame-rate-limit'] });
+try {
+  const page = await browser.newPage({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 1 }); page.on('pageerror', (e) => console.log('[pageerror]', String(e).slice(0, 300)));
+  // Time of every animation callback, split into the 3D loop and the rest of the page.
+  await page.addInitScript(() => { const real = window.requestAnimationFrame.bind(window), T = (window.__raf = { loop: 0, page: 0, n: 0, drew: false }); window.requestAnimationFrame = (f) => real((now) => { T.drew = false; const a = performance.now(); f(now); const d = performance.now() - a; if (T.drew) { T.loop += d; T.n++; } else T.page += d; }); });
+  for (const q of args) {
+    await page.goto(`http://localhost:5199/?${q}`, { waitUntil: 'domcontentloaded' }); await page.waitForFunction(() => window.__READY__ === true && window.__STREAMED__ === true, null, { timeout: 180000 }); await page.waitForTimeout(2000);
+    const out = await page.evaluate(async (rounds) => {
+      const e = window.__engine, r = e.renderer, gl = r.getContext(), K = 6, W = innerWidth, H = innerHeight, D = 1 / 60, one = new Uint8Array(4), mid = (v) => [...v].sort((a, b) => a - b)[v.length >> 1], raf = () => new Promise((q) => requestAnimationFrame(q));
+      // The page as it runs: 3D loop, engine part of it, crowd and React part, rest of the page.
+      const eu = e.update.bind(e), er = e.render.bind(e); let engine = 0; e.update = (...a) => { const t = performance.now(); eu(...a); engine += performance.now() - t; }; e.render = (...a) => { window.__raf.drew = true; const t = performance.now(); er(...a); engine += performance.now() - t; };
+      Object.assign(window.__raf, { loop: 0, page: 0, n: 0 }); engine = 0; const t0 = performance.now(); while (performance.now() - t0 < 4000) await raf(); const R = { ...window.__raf }, live = { fps: R.n / 4, engine: engine / R.n, crowd: (R.loop - engine) / R.n, page: R.page / R.n }; e.update = eu; e.render = er;
+      window.__replay.pause(); await raf(); await raf();
+      const drain = () => { r.setRenderTarget(null); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, one); };
+      // Plain work: a full-screen loop in a program of its own, on a small texture; three's own state is reset afterwards.
+      const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }, prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, '#version 300 es\nvoid main(){ vec2 p = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 4.0 - 1.0; gl_Position = vec4(p, 0, 1); }')); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, '#version 300 es\nprecision highp float; out vec4 c; void main(){ float x = gl_FragCoord.x * 0.001; for (int i = 0; i < 400; i++) x = sin(x * 1.7 + 0.3); c = vec4(x); }')); gl.linkProgram(prog);
+      const tex = gl.createTexture(), fb = gl.createFramebuffer(), vao = gl.createVertexArray(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, 1024, 1024); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0); r.resetState();
+      let blocks = 4; const busy = () => { gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, 1024, 1024); gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE); gl.disable(gl.SCISSOR_TEST); gl.colorMask(true, true, true, true); gl.useProgram(prog); gl.bindVertexArray(vao); for (let i = 0; i < blocks; i++) gl.drawArrays(gl.TRIANGLES, 0, 3); r.resetState(); gl.flush(); };
+      const plain = () => { drain(); const a = performance.now(); busy(); drain(); return performance.now() - a; }; plain(); while (plain() < 130 && blocks < 4096) blocks *= 2;
+      const clockPlay = window.__replay; clockPlay.play();
+      const card = () => { drain(); const a = performance.now(); busy(); for (let i = 0; i < K; i++) er(W, H, 1, D); const sent = performance.now() - a; drain(); return [performance.now() - a, sent]; }, cpu = () => { drain(); const a = performance.now(); eu(0.001); er(W, H, 1, D); return performance.now() - a; };
+      const F = e.env, chunk = (b) => { const list = F.chunks.filter((c) => c.base === b && c.group).map((c) => c.group); return [() => list.forEach((g) => F.group.remove(g)), () => list.forEach((g) => F.group.add(g))]; };
+      const crowd = e.scene.children.filter((o) => o !== e.root && !o.isCamera), stub = (o, k) => { const was = o[k]; return [() => { o[k] = () => {}; }, () => { o[k] = was; }]; };
+      const tests = { 'nothing (noise)': [() => {}, () => {}], crowd: [() => crowd.forEach((o) => e.scene.remove(o)), () => crowd.forEach((o) => e.scene.add(o))], city: chunk('city'), circuit: chunk('circuit'), paddock: chunk('paddock'), cars: [() => { e.field.group.visible = false; }, () => { e.field.group.visible = true; }],
+        'picture passes': [() => { e.pipeline.finish = () => {}; }, ((f) => () => { e.pipeline.finish = f; })(e.pipeline.finish)], 'smoke and sparks': [() => { e.pipeline.spend.smoke = false; if (e.pipeline.sparks) e.__sp = e.pipeline.sparks, (e.pipeline.sparks = null); }, () => { e.pipeline.spend.smoke = true; if (e.__sp) e.pipeline.sparks = e.__sp; }],
+        'small picture': stub(e, 'drawSmall'), 'reflection probe': stub(e.probe, 'update'), mirrors: stub(e.mirrors, 'update'), 'all shadows': [() => { r.shadowMap.enabled = false; }, () => { r.shadowMap.enabled = true; }] };
+      const rows = [], all = [], sent = []; card(); cpu();
+      for (const [name, [off, on]] of Object.entries(tests)) { const g = [], c = []; for (let k = 0; k < rounds; k++) { on(); await raf(); const [x, s] = card(); const cx = [cpu(), cpu(), cpu(), cpu(), cpu(), cpu()].reduce((a, b) => a + b) / 6; off(); await raf(); const [y] = card(); const cy = [cpu(), cpu(), cpu(), cpu(), cpu(), cpu()].reduce((a, b) => a + b) / 6; on(); g.push((x - y) / K); c.push(cx - cy); all.push([(x - plain()) / K, cx]); sent.push(s); } rows.push([name, mid(g), mid(c)]); }
+      window.__replay.pause(); return { live, rows, card: mid(all.map((x) => x[0])), cpu: mid(all.map((x) => x[1])), plain: plain(), sent: mid(sent), calls: window.__stats.calls };
+    }, rounds);
+    console.log(`\n== ${q}  load ${loadavg()[0].toFixed(1)}\nplaying: ${out.live.fps.toFixed(0)} fps; processor per frame: engine ${out.live.engine.toFixed(1)} ms, crowd and React ${out.live.crowd.toFixed(1)} ms, rest of the page ${out.live.page.toFixed(1)} ms\nwhole frame: graphics card ${out.card.toFixed(1)} ms, engine on the processor ${out.cpu.toFixed(1)} ms  (busy work ${out.plain.toFixed(0)} ms, six frames sent in ${out.sent.toFixed(0)} ms${out.sent > out.plain ? ': TOO SHORT, card numbers contain waiting' : ''})`);
+    console.log('                      card   processor'); for (const [k, g, c] of out.rows) console.log(`  ${k.padEnd(18)} ${g.toFixed(2).padStart(6)}  ${c.toFixed(2).padStart(6)} ms`);
+  }
+} finally { await browser.close(); }

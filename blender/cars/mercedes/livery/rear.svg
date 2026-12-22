@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1000 -1200 2000 1200" width="2000mm" height="1200mm">
+<rect x="-1000" y="-1200" width="2000" height="1200" fill="#08090B" data-finish="gloss"/>
+<path id="crash_structure" d="M-75 -425L75 -425L75 -285L-75 -285Z" fill="#17181A" data-finish="satin-carbon"/>
+<path id="rear_light_frame" d="M-52 -410L52 -410L52 -300L-52 -300Z" fill="#E4F01E" data-finish="fluorescent"/>
+<path id="rear_light" d="M-32 -394L32 -394L32 -316L-32 -316Z" fill="#2A0506" data-finish="decal-gloss"/>
+<path id="diffuser" d="M770 -60L770 -110L560 -230L-560 -230L-770 -110L-770 -60Z" fill="#17181A" data-finish="satin-carbon"/>
+<path id="ep_light" d="M-575 -930L-567 -930L-567 -755L-575 -755Z" fill="#2A0506" data-finish="decal-gloss"/>
+<path id="ep_light" d="M575 -930L567 -930L567 -755L575 -755Z" fill="#2A0506" data-finish="decal-gloss"/>
+</svg>

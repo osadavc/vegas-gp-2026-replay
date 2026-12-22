@@ -1,0 +1,68 @@
+{
+ "team": "ferrari",
+ "name": "Ferrari SF-26",
+ "lods": [
+  {
+   "file": "ferrari_lod0.glb",
+   "maxDistance": 28
+  },
+  {
+   "file": "ferrari_lod1.glb",
+   "maxDistance": 130
+  },
+  {
+   "file": "ferrari_lod2.glb",
+   "maxDistance": 100000
+  }
+ ],
+ "wheelbase": 3.4,
+ "length": 5.399,
+ "width": 1.896,
+ "height": 1.141,
+ "tyreRadiusFront": 0.3525,
+ "tyreRadiusRear": 0.355,
+ "drivers": {
+  "16": {
+   "livery": "ferrari_16_livery.webp",
+   "liverySmall": "ferrari_16_livery_1k.webp",
+   "tcam": "black",
+   "suit": "#C21A12",
+   "glove": "#121214",
+   "helmet": "ferrari_16_helmet.webp",
+   "numberColor": "#FFFFFF"
+  },
+  "44": {
+   "livery": "ferrari_44_livery.webp",
+   "liverySmall": "ferrari_44_livery_1k.webp",
+   "tcam": "yellow",
+   "suit": "#C21A12",
+   "glove": "#121214",
+   "helmet": "ferrari_44_helmet.webp",
+   "numberColor": "#FFFFFF"
+  }
+ },
+ "colors": {
+  "primary": "#C8130E",
+  "secondary": "#F2F2EF",
+  "accent": "#FFD90F",
+  "halo": "#141416"
+ },
+ "sources": [
+  "research/cars/ferrari/dossier.md",
+  "2026 Las Vegas photos from formula1.com and motorsport.com (research/cars/ferrari/photos/photos.csv)",
+  "Las Vegas 2026 qualifying and race video stills (docs/VIDEO.md)",
+  "FIA car presentation submissions, Las Vegas 2026"
+ ],
+ "approximations": [
+  "Scaled numbers come from photos and launch images with fitted cameras, error 10 to 25 mm; only the regulation sizes (width, tyres, front wing span) are published figures",
+  "Never measured: floor underside and diffuser channels, wing section shapes, inner suspension points, depth of the undercut and of the sidepod inlet",
+  "Read from a side drawing only: cockpit rim height, antennas, front end of the floor",
+  "Read from one Las Vegas photo each: roll hoop side window, deck behind the cockpit, front upper arms (x within about 30 mm)",
+  "Judged by eye: fin and pylon thickness, nose tip rounding, front dive vane, hub ring and wheel cover diameters, all colours (no colour reference in any photo)",
+  "Front flap open angle (-17 deg, flaps level) is an estimate; the photos do not show it clearly",
+  "Rear flap leading edge in the closed position is hidden; its place follows from the measured open position and may be off by about 35 mm",
+  "Small sponsor lettering uses the closest font; cockpit inside, driver body, helmet shape and steering wheel come from the shared library",
+  "T-camera thickness and fin height, nose camera pod depth, depth of the upright vanes beside the cockpit, wheel nut and exhaust colour are estimates",
+  "Panel joints and fasteners were read on the left side only and mirrored to the right"
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "engine cover L": {
+  "kind": "tri",
+  "photos": "side_left_vegas_thu + rear34_left_vegas_quali_hadjar",
+  "n": 8,
+  "median": 7,
+  "max": 18
+ },
+ "engine cover flank L": {
+  "kind": "tri",
+  "photos": "side_left_vegas_thu + rear34_left_vegas_quali_hadjar",
+  "n": 5,
+  "median": 11,
+  "max": 29
+ },
+ "sidepod wall L": {
+  "kind": "tri",
+  "photos": "side_left_vegas_thu + rear34_left_vegas_quali_hadjar",
+  "n": 11,
+  "median": 20,
+  "max": 51
+ },
+ "sidepod wall R": {
+  "kind": "tri",
+  "photos": "front34_right_vegas_start + overhead_vegas_race + rear34_right_vegas_quali",
+  "n": 12,
+  "median": 6,
+  "max": 10
+ },
+ "sidepod lower wall R": {
+  "kind": "tri",
+  "photos": "front34_right_vegas_start + rear34_right_vegas_quali",
+  "n": 5,
+  "median": 8,
+  "max": 48
+ },
+ "engine cover R": {
+  "kind": "tri",
+  "photos": "overhead_vegas_race + rear34_right_vegas_quali",
+  "n": 5,
+  "median": 4,
+  "max": 51
+ },
+ "nose top line": {
+  "kind": "tri",
+  "photos": "overhead_vegas_race + front34_right_vegas_start + front34_right_vegas_race",
+  "n": 15,
+  "median": 0,
+  "max": 4
+ },
+ "nose half width": {
+  "kind": "plane",
+  "photos": "overhead_vegas_race",
+  "n": 12,
+  "median": 16,
+  "max": 28
+ },
+ "spine and fin top": {
+  "kind": "plane",
+  "photos": "side_left_vegas_thu",
+  "n": 9,
+  "median": 4,
+  "max": 6
+ },
+ "shoulder ridge": {
+  "kind": "plane",
+  "photos": "sidepod_side_baku_vs_spain",
+  "n": 9,
+  "median": 17,
+  "max": 30
+ }
+}

@@ -1,0 +1,4 @@
+import sys,json; src=open("/Users/osadavc/Documents/Projects/randoms/f1-explore/blender/env/circuit/build.py").read(); i=src.index("class Line3:"); j=src.index("def fill_tris"); sys.path.insert(0,"/Users/osadavc/Documents/Projects/randoms/f1-explore/blender/env/circuit"); sys.argv=["x"]
+from kit import *; exec(next(l for l in src.split("\n") if l.startswith("SA = ") or " SA = " in l)); k=src.index("PIT = {k:"); exec(src[k:src.index("\n",src.index("def pitd(s)"))]); exec(src[i:j])
+D5,far5,bar5,end5=turn5(); w8,_,_=turn8(); nose=track_wall('L',6116.9,L-16); pr=path_wall(6118-L,-20,-2.6); n=P(nose.s,np.minimum(wl(nose.s),15.9))
+json.dump({k_:np.round(v[:,[0,2]],3).tolist() for k_,v in dict(koval=far5.Q,barrier5=bar5.Q,end5=end5.Q,infield8=w8.Q,nose=n,pitlane=pr.Q,pitleft=path_wall(6112-L,-14,2.75).Q).items()},open(sys.path[0]+"/build/new_walls.json","w"))

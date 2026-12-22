@@ -1,0 +1,3120 @@
+{
+ "team": "redbull",
+ "name": "Red Bull Racing RB22 (Las Vegas 2026)",
+ "wheelbase": {
+  "value": 3395,
+  "tag": "scaled",
+  "photos": [
+   "side_left_vegas_thu",
+   "overhead_vegas_race",
+   "front34_right_vegas_start",
+   "front34_right_vegas_race",
+   "front34_left_vegas_race",
+   "rear34_right_vegas_quali",
+   "front_vegas_race",
+   "frontwing_vegas_pitstop"
+  ],
+  "err_mm": 15,
+  "note": "solved 3395.6, but the solve started from an assumed 3390 +-15, so it is not independent"
+ },
+ "xc": {
+  "value": 1690,
+  "tag": "scaled",
+  "photos": [
+   "overhead_vegas_race"
+  ],
+  "err_mm": 20,
+  "note": "the halo hoop, the same FIA part on every car, fits at 1680-1690; allowed 1680..2030"
+ },
+ "ride": {
+  "value": [
+   34,
+   58
+  ],
+  "tag": "estimated"
+ },
+ "chassis": {
+  "tip": {
+   "x": {
+    "value": -1187,
+    "tag": "scaled",
+    "photos": [
+     "overhead_vegas_race"
+    ],
+    "err_mm": 21
+   },
+   "round": {
+    "value": 58,
+    "tag": "estimated"
+   },
+   "p": {
+    "value": 3.0,
+    "tag": "estimated"
+   }
+  },
+  "top": {
+   "value": [
+    [
+     -1187,
+     268
+    ],
+    [
+     -1143,
+     295
+    ],
+    [
+     -1019,
+     341
+    ],
+    [
+     -830,
+     410
+    ],
+    [
+     -638,
+     476
+    ],
+    [
+     -493,
+     518
+    ],
+    [
+     -330,
+     563
+    ],
+    [
+     -146,
+     602
+    ],
+    [
+     100,
+     640
+    ],
+    [
+     300,
+     665
+    ],
+    [
+     560,
+     672
+    ],
+    [
+     691,
+     672
+    ],
+    [
+     850,
+     664
+    ],
+    [
+     1019,
+     656
+    ],
+    [
+     1200,
+     662
+    ],
+    [
+     1320,
+     680
+    ],
+    [
+     1400,
+     738
+    ],
+    [
+     1483,
+     768
+    ],
+    [
+     1590,
+     774
+    ],
+    [
+     1700,
+     768
+    ],
+    [
+     1790,
+     770
+    ]
+   ],
+   "tag": "estimated",
+   "read": "x -1143..691 triangulated in overhead_vegas_race+front34_right_vegas_start+front34_right_vegas_race, +-10; cockpit sides x 1019-1600 from sidepod_side_baku_vs_spain with the depth assumed, smoothed by eye"
+  },
+  "waist": {
+   "value": [
+    [
+     -1187,
+     0.3
+    ],
+    [
+     -900,
+     0.32
+    ],
+    [
+     -600,
+     0.5
+    ],
+    [
+     -300,
+     0.62
+    ],
+    [
+     0,
+     0.74
+    ],
+    [
+     600,
+     0.78
+    ],
+    [
+     1000,
+     0.75
+    ],
+    [
+     1500,
+     0.7
+    ],
+    [
+     1900,
+     0.7
+    ]
+   ],
+   "tag": "estimated"
+  },
+  "bottom_width": {
+   "value": [
+    [
+     -1187,
+     104
+    ],
+    [
+     -1060,
+     112
+    ],
+    [
+     -900,
+     104
+    ],
+    [
+     -640,
+     92
+    ],
+    [
+     -300,
+     78
+    ],
+    [
+     0,
+     74
+    ],
+    [
+     300,
+     84
+    ],
+    [
+     600,
+     104
+    ],
+    [
+     880,
+     140
+    ],
+    [
+     1200,
+     240
+    ],
+    [
+     1900,
+     300
+    ]
+   ],
+   "tag": "estimated"
+  },
+  "r_bottom": {
+   "value": [
+    [
+     -1187,
+     8
+    ],
+    [
+     -900,
+     12
+    ],
+    [
+     -640,
+     20
+    ],
+    [
+     -300,
+     34
+    ],
+    [
+     0,
+     40
+    ],
+    [
+     900,
+     50
+    ],
+    [
+     1900,
+     60
+    ]
+   ],
+   "tag": "estimated"
+  },
+  "r_top": {
+   "value": [
+    [
+     -1187,
+     22
+    ],
+    [
+     -900,
+     24
+    ],
+    [
+     -640,
+     30
+    ],
+    [
+     -300,
+     42
+    ],
+    [
+     0,
+     48
+    ],
+    [
+     900,
+     48
+    ],
+    [
+     1300,
+     62
+    ],
+    [
+     1900,
+     62
+    ]
+   ],
+   "tag": "estimated"
+  },
+  "bottom": {
+   "value": [
+    [
+     -1187,
+     247
+    ],
+    [
+     -1100,
+     250
+    ],
+    [
+     -1000,
+     252
+    ],
+    [
+     -900,
+     251
+    ],
+    [
+     -640,
+     255
+    ],
+    [
+     -300,
+     268
+    ],
+    [
+     0,
+     286
+    ],
+    [
+     300,
+     290
+    ],
+    [
+     600,
+     268
+    ],
+    [
+     880,
+     238
+    ],
+    [
+     1200,
+     150
+    ],
+    [
+     1790,
+     120
+    ]
+   ],
+   "tag": "estimated",
+   "read": "tip: black lip under the yellow in front34_right_vegas_race and front_vegas_race, z 250-262; behind x -1000 by eye"
+  },
+  "half_width": {
+   "value": [
+    [
+     -1187,
+     124
+    ],
+    [
+     -1121,
+     127
+    ],
+    [
+     -1028,
+     126
+    ],
+    [
+     -873,
+     128
+    ],
+    [
+     -749,
+     133
+    ],
+    [
+     -625,
+     140
+    ],
+    [
+     -409,
+     150
+    ],
+    [
+     -104,
+     158
+    ],
+    [
+     48,
+     168
+    ],
+    [
+     261,
+     184
+    ],
+    [
+     501,
+     212
+    ],
+    [
+     757,
+     232
+    ],
+    [
+     923,
+     254
+    ],
+    [
+     1100,
+     300
+    ],
+    [
+     1300,
+     330
+    ],
+    [
+     1500,
+     350
+    ],
+    [
+     1690,
+     370
+    ],
+    [
+     1790,
+     370
+    ]
+   ],
+   "tag": "estimated",
+   "read": "upper edge x -1121..923 from overhead_vegas_race; the widest line is drawn 2-28 wider by eye"
+  },
+  "top_width": {
+   "value": [
+    [
+     -1187,
+     104
+    ],
+    [
+     -1028,
+     106
+    ],
+    [
+     -749,
+     108
+    ],
+    [
+     -456,
+     110
+    ],
+    [
+     -104,
+     118
+    ],
+    [
+     48,
+     132
+    ],
+    [
+     261,
+     146
+    ],
+    [
+     501,
+     174
+    ],
+    [
+     757,
+     190
+    ],
+    [
+     923,
+     208
+    ],
+    [
+     1100,
+     246
+    ],
+    [
+     1300,
+     272
+    ],
+    [
+     1500,
+     282
+    ],
+    [
+     1790,
+     280
+    ]
+   ],
+   "tag": "estimated"
+  },
+  "opening": {
+   "value": {
+    "x0": 862,
+    "round": 320,
+    "half_width": [
+     [
+      862,
+      176
+     ],
+     [
+      1210,
+      188
+     ],
+     [
+      1410,
+      178
+     ],
+     [
+      1690,
+      168
+     ]
+    ],
+    "x1": 1634,
+    "p": 2.4,
+    "lip": 11,
+    "liner": 150
+   },
+   "tag": "estimated"
+  },
+  "x_end": {
+   "value": 1790,
+   "tag": "estimated"
+  }
+ },
+ "body": {
+  "tracks": {
+   "base": {
+    "value": [
+     [
+      1075,
+      288,
+      100.0
+     ],
+     [
+      1180,
+      318,
+      92.0
+     ],
+     [
+      1300,
+      372,
+      90.0
+     ],
+     [
+      1500,
+      440,
+      90.0
+     ],
+     [
+      1700,
+      520,
+      92.0
+     ],
+     [
+      1900,
+      612,
+      94.0
+     ],
+     [
+      1985,
+      638,
+      96.0
+     ],
+     [
+      2050,
+      650,
+      96.0
+     ],
+     [
+      2200,
+      648,
+      98.0
+     ],
+     [
+      2350,
+      636,
+      100.0
+     ],
+     [
+      2500,
+      628,
+      102.0
+     ],
+     [
+      2620,
+      590,
+      104.0
+     ],
+     [
+      2760,
+      450,
+      106.0
+     ],
+     [
+      2900,
+      380,
+      108.0
+     ],
+     [
+      3100,
+      340,
+      114.0
+     ],
+     [
+      3282,
+      306,
+      124.0
+     ]
+    ],
+    "tag": "estimated"
+   },
+   "foot": {
+    "value": [
+     [
+      1085,
+      296,
+      209.8
+     ],
+     [
+      1190,
+      330,
+      145.0
+     ],
+     [
+      1300,
+      378,
+      130.0
+     ],
+     [
+      1500,
+      430,
+      128.0
+     ],
+     [
+      1700,
+      505,
+      125.0
+     ],
+     [
+      1900,
+      606,
+      120.0
+     ],
+     [
+      1985,
+      640,
+      120.0
+     ],
+     [
+      2050,
+      652,
+      120.0
+     ],
+     [
+      2200,
+      646,
+      122.0
+     ],
+     [
+      2350,
+      636,
+      118.0
+     ],
+     [
+      2500,
+      628,
+      112.0
+     ],
+     [
+      2620,
+      575,
+      108.0
+     ],
+     [
+      2760,
+      430,
+      112.0
+     ],
+     [
+      2900,
+      350,
+      118.0
+     ],
+     [
+      3100,
+      305,
+      126.0
+     ],
+     [
+      3282,
+      262,
+      150.0
+     ]
+    ],
+    "tag": "estimated"
+   },
+   "under": {
+    "value": [
+     [
+      1110,
+      318,
+      331.4
+     ],
+     [
+      1200,
+      392,
+      295.1
+     ],
+     [
+      1300,
+      470,
+      268.9
+     ],
+     [
+      1500,
+      520,
+      248.5
+     ],
+     [
+      1700,
+      560,
+      213.6
+     ],
+     [
+      1900,
+      628,
+      188.9
+     ],
+     [
+      1985,
+      654,
+      182.0
+     ],
+     [
+      2050,
+      662,
+      179.0
+     ],
+     [
+      2200,
+      646,
+      169.3
+     ],
+     [
+      2350,
+      636,
+      159.6
+     ],
+     [
+      2500,
+      627,
+      130.0
+     ],
+     [
+      2620,
+      555,
+      112.0
+     ],
+     [
+      2760,
+      410,
+      118.0
+     ],
+     [
+      2900,
+      325,
+      130.0
+     ],
+     [
+      3100,
+      270,
+      145.0
+     ],
+     [
+      3282,
+      224,
+      187.3
+     ]
+    ],
+    "tag": "estimated"
+   },
+   "pod_low": {
+    "value": [
+     [
+      1172,
+      520,
+      370.8
+     ],
+     [
+      1235,
+      600,
+      348.6
+     ],
+     [
+      1300,
+      640,
+      328.4
+     ],
+     [
+      1500,
+      660,
+      332.2
+     ],
+     [
+      1700,
+      670,
+      296.8
+     ],
+     [
+      1900,
+      690,
+      264.8
+     ],
+     [
+      1985,
+      686,
+      251.9
+     ],
+     [
+      2050,
+      684,
+      246.8
+     ],
+     [
+      2200,
+      652,
+      236.7
+     ],
+     [
+      2350,
+      634,
+      212.3
+     ],
+     [
+      2500,
+      624,
+      154.8
+     ],
+     [
+      2620,
+      530,
+      116.0
+     ],
+     [
+      2760,
+      385,
+      126.0
+     ],
+     [
+      2900,
+      305,
+      150.0
+     ],
+     [
+      3100,
+      245,
+      178.1
+     ],
+     [
+      3282,
+      204,
+      233.9
+     ]
+    ],
+    "tag": "estimated",
+    "read": "x 1300-2450 fitted to 28 points triangulated in side_left_vegas_thu+rear34_left_vegas_quali_hadjar (left) and front34_right_vegas_start+overhead_vegas_race+rear34_right_vegas_quali (right); ahead and behind by eye"
+   },
+   "pod_side": {
+    "value": [
+     [
+      1232,
+      672,
+      450.2
+     ],
+     [
+      1300,
+      722,
+      437.7
+     ],
+     [
+      1500,
+      720,
+      442.2
+     ],
+     [
+      1700,
+      720,
+      414.7
+     ],
+     [
+      1900,
+      716,
+      383.5
+     ],
+     [
+      1985,
+      706,
+      355.7
+     ],
+     [
+      2050,
+      700,
+      343.6
+     ],
+     [
+      2200,
+      664,
+      313.8
+     ],
+     [
+      2350,
+      628,
+      265.1
+     ],
+     [
+      2500,
+      614,
+      183.4
+     ],
+     [
+      2620,
+      500,
+      120.0
+     ],
+     [
+      2760,
+      360,
+      142.0
+     ],
+     [
+      2900,
+      288,
+      187.7
+     ],
+     [
+      3100,
+      230,
+      234.3
+     ],
+     [
+      3282,
+      190,
+      289.8
+     ]
+    ],
+    "tag": "estimated",
+    "read": "x 1300-2450 fitted to 28 points triangulated in side_left_vegas_thu+rear34_left_vegas_quali_hadjar (left) and front34_right_vegas_start+overhead_vegas_race+rear34_right_vegas_quali (right); ahead and behind by eye"
+   },
+   "pod_edge": {
+    "value": [
+     [
+      1168,
+      590,
+      573.7
+     ],
+     [
+      1240,
+      650,
+      570.2
+     ],
+     [
+      1300,
+      690,
+      557.7
+     ],
+     [
+      1500,
+      704,
+      594.2
+     ],
+     [
+      1700,
+      700,
+      590.7
+     ],
+     [
+      1900,
+      692,
+      555.2
+     ],
+     [
+      1985,
+      681,
+      494.5
+     ],
+     [
+      2050,
+      674,
+      512.0
+     ],
+     [
+      2200,
+      650,
+      424.9
+     ],
+     [
+      2350,
+      616,
+      332.2
+     ],
+     [
+      2500,
+      598,
+      230.2
+     ],
+     [
+      2620,
+      460,
+      126.0
+     ],
+     [
+      2760,
+      338,
+      178.4
+     ],
+     [
+      2900,
+      275,
+      253.7
+     ],
+     [
+      3100,
+      218,
+      299.8
+     ],
+     [
+      3282,
+      176,
+      336.4
+     ]
+    ],
+    "tag": "estimated",
+    "read": "x 1300-2450 fitted to 28 points triangulated in side_left_vegas_thu+rear34_left_vegas_quali_hadjar (left) and front34_right_vegas_start+overhead_vegas_race+rear34_right_vegas_quali (right); ahead and behind by eye; height x 1500-2614 from sidepod_side_baku_vs_spain with the depth assumed"
+   },
+   "pod_top": {
+    "value": [
+     [
+      1040,
+      470,
+      611.7
+     ],
+     [
+      1160,
+      530,
+      612.8
+     ],
+     [
+      1300,
+      560,
+      607.7
+     ],
+     [
+      1500,
+      552,
+      594.2
+     ],
+     [
+      1700,
+      552,
+      582.7
+     ],
+     [
+      1900,
+      540,
+      541.2
+     ],
+     [
+      1985,
+      526,
+      474.5
+     ],
+     [
+      2050,
+      520,
+      444.0
+     ],
+     [
+      2200,
+      448,
+      306.1
+     ],
+     [
+      2350,
+      440,
+      228.6
+     ],
+     [
+      2500,
+      404,
+      167.2
+     ],
+     [
+      2620,
+      388,
+      170.9
+     ],
+     [
+      2760,
+      316,
+      256.0
+     ],
+     [
+      2900,
+      260,
+      331.0
+     ],
+     [
+      3100,
+      200,
+      360.7
+     ],
+     [
+      3282,
+      152,
+      378.3
+     ]
+    ],
+    "tag": "estimated",
+    "read": "gully depth x 2176 from side_left_vegas_thu+rear34_left_vegas_quali_hadjar (wall seen down to z 354); front outline x 957-1810 from overhead_vegas_race, height assumed"
+   },
+   "pod_in": {
+    "value": [
+     [
+      957,
+      330,
+      630.0
+     ],
+     [
+      1100,
+      372,
+      647.2
+     ],
+     [
+      1300,
+      410,
+      652.7
+     ],
+     [
+      1500,
+      396,
+      650.2
+     ],
+     [
+      1700,
+      388,
+      658.7
+     ],
+     [
+      1900,
+      404,
+      599.2
+     ],
+     [
+      1985,
+      418,
+      563.5
+     ],
+     [
+      2050,
+      424,
+      548.0
+     ],
+     [
+      2200,
+      426,
+      518.9
+     ],
+     [
+      2350,
+      402,
+      509.8
+     ],
+     [
+      2500,
+      371,
+      514.6
+     ],
+     [
+      2620,
+      338,
+      471.7
+     ],
+     [
+      2760,
+      288,
+      438.7
+     ],
+     [
+      2900,
+      230,
+      417.6
+     ],
+     [
+      3100,
+      168,
+      424.1
+     ],
+     [
+      3282,
+      128,
+      415.0
+     ]
+    ],
+    "tag": "estimated",
+    "read": "flank x 2170-2530 from side_left_vegas_thu+rear34_left_vegas_quali_hadjar"
+   },
+   "valley": {
+    "value": [
+     [
+      1900,
+      352,
+      657.2
+     ],
+     [
+      1985,
+      342,
+      634.5
+     ],
+     [
+      2050,
+      338,
+      624.0
+     ],
+     [
+      2200,
+      318,
+      588.9
+     ],
+     [
+      2350,
+      296,
+      563.8
+     ],
+     [
+      2500,
+      272,
+      544.6
+     ],
+     [
+      2620,
+      246,
+      532.7
+     ],
+     [
+      2760,
+      204,
+      512.7
+     ],
+     [
+      2900,
+      170,
+      493.6
+     ],
+     [
+      3100,
+      124,
+      472.1
+     ],
+     [
+      3282,
+      112,
+      453.0
+     ]
+    ],
+    "tag": "estimated",
+    "read": "one point near x 1740"
+   },
+   "haunch": {
+    "value": [
+     [
+      1900,
+      314,
+      731.2
+     ],
+     [
+      1985,
+      290,
+      715.5
+     ],
+     [
+      2050,
+      278,
+      708.0
+     ],
+     [
+      2200,
+      214,
+      694.9
+     ],
+     [
+      2350,
+      176,
+      689.8
+     ],
+     [
+      2500,
+      166,
+      733.6
+     ],
+     [
+      2620,
+      156,
+      722.7
+     ],
+     [
+      2760,
+      122,
+      648.7
+     ],
+     [
+      2900,
+      102,
+      597.6
+     ],
+     [
+      3100,
+      84,
+      542.1
+     ],
+     [
+      3282,
+      92,
+      493.0
+     ]
+    ],
+    "tag": "estimated",
+    "read": "x 2240-2600 fitted to side_left_vegas_thu+rear34_left_vegas_quali_hadjar"
+   },
+   "shoulder": {
+    "value": [
+     [
+      1900,
+      246,
+      785.2
+     ],
+     [
+      1985,
+      208,
+      814.5
+     ],
+     [
+      2050,
+      190,
+      838.0
+     ],
+     [
+      2200,
+      142,
+      886.9
+     ],
+     [
+      2350,
+      118,
+      894.8
+     ],
+     [
+      2500,
+      112,
+      868.6
+     ],
+     [
+      2620,
+      100,
+      837.7
+     ],
+     [
+      2760,
+      64,
+      776.7
+     ],
+     [
+      2900,
+      54,
+      713.6
+     ],
+     [
+      3100,
+      52,
+      630.1
+     ],
+     [
+      3282,
+      70,
+      529.0
+     ]
+    ],
+    "tag": "estimated",
+    "read": "x 2240-2780 fitted to side_left_vegas_thu+rear34_left_vegas_quali_hadjar"
+   },
+   "ridge_side": {
+    "value": [
+     [
+      1900,
+      124,
+      779.2
+     ],
+     [
+      1985,
+      108,
+      808.5
+     ],
+     [
+      2050,
+      118,
+      974.0
+     ],
+     [
+      2200,
+      94,
+      968.9
+     ],
+     [
+      2350,
+      64,
+      979.8
+     ],
+     [
+      2500,
+      48,
+      950.6
+     ],
+     [
+      2620,
+      38,
+      913.7
+     ],
+     [
+      2760,
+      26,
+      854.7
+     ],
+     [
+      2900,
+      24,
+      793.6
+     ],
+     [
+      3100,
+      28,
+      696.1
+     ],
+     [
+      3282,
+      40,
+      551.0
+     ]
+    ],
+    "tag": "estimated",
+    "read": "one point x 2300 from side_left_vegas_thu+rear34_left_vegas_quali_hadjar"
+   },
+   "ridge": {
+    "value": [
+     [
+      1900,
+      0,
+      769.2
+     ],
+     [
+      1985,
+      0,
+      802.5
+     ],
+     [
+      2050,
+      0,
+      1018.0
+     ],
+     [
+      2200,
+      0,
+      1013.9
+     ],
+     [
+      2350,
+      0,
+      1008.8
+     ],
+     [
+      2500,
+      0,
+      964.6
+     ],
+     [
+      2620,
+      0,
+      925.7
+     ],
+     [
+      2760,
+      0,
+      879.7
+     ],
+     [
+      2900,
+      0,
+      820.6
+     ],
+     [
+      3100,
+      0,
+      720.1
+     ],
+     [
+      3282,
+      0,
+      560.0
+     ]
+    ],
+    "tag": "estimated",
+    "read": "x 2330-3060 and the tail end from side_left_vegas_thu, centreline; under the airbox hidden"
+   }
+  },
+  "inlet": {
+   "value": {
+    "lip": 11,
+    "depth": 420,
+    "from": "under",
+    "to": "pod_in"
+   },
+   "tag": "estimated",
+   "read": "front edge height from sidepod_side_baku_vs_spain, depth assumed"
+  }
+ },
+ "airbox": {
+  "stations": {
+   "value": [
+    [
+     1806,
+     1007.9,
+     793.9,
+     114,
+     92
+    ],
+    [
+     1860,
+     1015.5,
+     793.5,
+     126,
+     104
+    ],
+    [
+     1960,
+     1016.2,
+     798.7,
+     126,
+     108
+    ],
+    [
+     2040,
+     1014.1,
+     808.1,
+     118,
+     106
+    ],
+    [
+     2120,
+     991.5,
+     827.5,
+     98,
+     96
+    ],
+    [
+     2200,
+     950.9,
+     840.9,
+     76,
+     78
+    ]
+   ],
+   "tag": "estimated",
+   "read": "heights turned back 0-17 mm for the pitch of the side photo, checked against the rule top line. Opening width and height from front_vegas_race (x assumed 1790-1800); lip top x 1768 z 1015 +-24/6 triangulated in 5 photos; top line from side_left_vegas_thu; the rest by eye"
+  },
+  "rake": {
+   "value": -36,
+   "tag": "scaled",
+   "photos": [
+    "sidepod_side_baku_vs_spain"
+   ],
+   "err_mm": 20,
+   "note": "x 1768 at mid height to 1844 at the top; depth y 60-140 assumed"
+  },
+  "lip": {
+   "value": 9,
+   "tag": "estimated"
+  },
+  "depth": {
+   "value": 165,
+   "tag": "estimated"
+  },
+  "legs": {
+   "value": [],
+   "tag": "estimated",
+   "note": "ribs inside the mouth are visible in the head-on photo but not modelled"
+  }
+ },
+ "fin": {
+  "top": {
+   "value": [
+    [
+     2200,
+     1011.9
+    ],
+    [
+     2348,
+     1008.2
+    ],
+    [
+     2462,
+     999.9
+    ],
+    [
+     2639,
+     976.7
+    ],
+    [
+     2877,
+     938.7
+    ],
+    [
+     3034,
+     913.6
+    ],
+    [
+     3205,
+     886.3
+    ],
+    [
+     3240,
+     878.0
+    ],
+    [
+     3320,
+     636
+    ],
+    [
+     3336,
+     585
+    ]
+   ],
+   "tag": "scaled",
+   "photos": [
+    "side_left_vegas_thu"
+   ],
+   "err_mm": 10,
+   "note": "centreline; heights turned back 0-17 mm for the pitch of the side photo, checked against the rule top line. Trailing edge x 3240-3336 from the rule outline (minimum and maximum are 10 mm apart there)"
+  },
+  "bottom": {
+   "value": [
+    [
+     2200,
+     970.9
+    ],
+    [
+     2330,
+     987.9
+    ],
+    [
+     2560,
+     926.2
+    ],
+    [
+     2765,
+     858.6
+    ],
+    [
+     2985,
+     761.0
+    ],
+    [
+     3060,
+     732.4
+    ],
+    [
+     3258,
+     568.0
+    ],
+    [
+     3336,
+     560
+    ]
+   ],
+   "tag": "estimated",
+   "read": "set 20-26 under the visible joint line x 2330-3060 of side_left_vegas_thu"
+  },
+  "thick": {
+   "value": 11,
+   "tag": "estimated"
+  }
+ },
+ "floor": {
+  "edge": {
+   "value": [
+    [
+     1080,
+     300
+    ],
+    [
+     1110,
+     560
+    ],
+    [
+     1160,
+     700
+    ],
+    [
+     1230,
+     745
+    ],
+    [
+     1500,
+     742
+    ],
+    [
+     2300,
+     716
+    ],
+    [
+     3027,
+     690
+    ]
+   ],
+   "tag": "estimated",
+   "note": "never read: kept inside the rule limit, y 770 at x 1100 narrowing to 700 at x 3060"
+  },
+  "edge_z": {
+   "value": [
+    [
+     1080,
+     92
+    ],
+    [
+     1400,
+     95
+    ],
+    [
+     2300,
+     98
+    ],
+    [
+     3060,
+     104
+    ]
+   ],
+   "tag": "estimated",
+   "read": "x 1441-3027 from side_left_vegas_thu and sidepod_side_baku_vs_spain, taken at an assumed y 745"
+  },
+  "top": {
+   "value": [
+    [
+     1080,
+     96
+    ],
+    [
+     1400,
+     96
+    ],
+    [
+     2300,
+     100
+    ],
+    [
+     2900,
+     106
+    ],
+    [
+     3060,
+     112
+    ],
+    [
+     3395,
+     180
+    ],
+    [
+     3695,
+     300
+    ]
+   ],
+   "tag": "estimated"
+  },
+  "edge_curl": {
+   "value": 30,
+   "tag": "estimated"
+  },
+  "x_cut": {
+   "value": 3060,
+   "tag": "estimated"
+  },
+  "x_end": {
+   "value": 3695,
+   "tag": "measured",
+   "src": "regs2026.json floor/end_XR: diffuser trailing edge 300 behind the rear axle"
+  }
+ },
+ "boards": {
+  "plan": {
+   "value": [
+    [
+     647,
+     860
+    ],
+    [
+     860,
+     848
+    ],
+    [
+     1100,
+     806
+    ],
+    [
+     1395,
+     745
+    ]
+   ],
+   "tag": "estimated",
+   "read": "ends x 647 and 1395 from sidepod_side_baku_vs_spain at an assumed y 800"
+  },
+  "slats": {
+   "value": [
+    [
+     [
+      647,
+      122
+     ],
+     [
+      1395,
+      110
+     ],
+     [
+      1395,
+      176
+     ],
+     [
+      647,
+      234
+     ]
+    ],
+    [
+     [
+      672,
+      254
+     ],
+     [
+      1330,
+      196
+     ],
+     [
+      1280,
+      268
+     ],
+     [
+      672,
+      336
+     ]
+    ],
+    [
+     [
+      700,
+      352
+     ],
+     [
+      1180,
+      292
+     ],
+     [
+      1120,
+      346
+     ],
+     [
+      712,
+      384
+     ]
+    ]
+   ],
+   "tag": "estimated",
+   "read": "outline z 92-385 from sidepod_side_baku_vs_spain; slat division by eye"
+  },
+  "foot": {
+   "value": {
+    "x": [
+     640,
+     1395
+    ],
+    "width": 120,
+    "z": 88
+   },
+   "tag": "estimated"
+  }
+ },
+ "front_wing": {
+  "elements": {
+   "value": [
+    [
+     [
+      0,
+      -1233,
+      134,
+      215,
+      -4,
+      0.1,
+      0.05
+     ],
+     [
+      141,
+      -1227,
+      144,
+      218,
+      -4,
+      0.1,
+      0.05
+     ],
+     [
+      275,
+      -1194,
+      159,
+      225,
+      -3,
+      0.1,
+      0.06
+     ],
+     [
+      413,
+      -1142,
+      162,
+      228,
+      -2,
+      0.1,
+      0.06
+     ],
+     [
+      510,
+      -1092,
+      165,
+      225,
+      -2,
+      0.1,
+      0.06
+     ],
+     [
+      600,
+      -1048,
+      148,
+      215,
+      0,
+      0.1,
+      0.06
+     ]
+    ],
+    [
+     [
+      100,
+      -1022,
+      142,
+      130,
+      10,
+      0.08,
+      0.06
+     ],
+     [
+      275,
+      -978,
+      166,
+      150,
+      15,
+      0.075,
+      0.08
+     ],
+     [
+      413,
+      -925,
+      180,
+      160,
+      16,
+      0.075,
+      0.08
+     ],
+     [
+      510,
+      -878,
+      178,
+      165,
+      15,
+      0.075,
+      0.08
+     ],
+     [
+      600,
+      -838,
+      172,
+      165,
+      12,
+      0.075,
+      0.07
+     ]
+    ],
+    [
+     [
+      100,
+      -905,
+      185,
+      150,
+      20,
+      0.08,
+      0.06
+     ],
+     [
+      200,
+      -868,
+      198,
+      182,
+      19,
+      0.07,
+      0.08
+     ],
+     [
+      275,
+      -846,
+      207,
+      250,
+      16,
+      0.065,
+      0.08
+     ],
+     [
+      343,
+      -822,
+      216,
+      318,
+      12,
+      0.06,
+      0.08
+     ],
+     [
+      470,
+      -775,
+      222,
+      300,
+      12,
+      0.06,
+      0.08
+     ],
+     [
+      600,
+      -725,
+      217,
+      275,
+      12,
+      0.06,
+      0.07
+     ]
+    ]
+   ],
+   "tag": "estimated",
+   "read": "mainplane leading edge: x from overhead_vegas_race (z assumed 125), z traced in front34_right_vegas_race and front_vegas_race on both sides, +-8 (measure/m9.py); flap trailing edge from overhead_vegas_race at three points. Element 2, chords, angles, thickness and camber by eye"
+  },
+  "moving": {
+   "value": [
+    2
+   ],
+   "tag": "estimated",
+   "note": "seen in video, not measured: the VISA element drops in straight mode"
+  },
+  "hinge": {
+   "value": [
+    [
+     100,
+     -893,
+     190
+    ],
+    [
+     600,
+     -714,
+     222
+    ]
+   ],
+   "tag": "estimated"
+  },
+  "open_deg": {
+   "value": -25,
+   "tag": "estimated",
+   "read": "trailing edge falls from z 255-280 to 200-212 in video still quali2026_highlights 140 s; +-8 degrees"
+  },
+  "hangers": {
+   "value": [
+    235,
+    455
+   ],
+   "tag": "estimated"
+  },
+  "pylon": {
+   "value": {
+    "y": 130,
+    "x": [
+     -1125,
+     -990
+    ],
+    "thick": 20,
+    "top_y": 98
+   },
+   "tag": "estimated",
+   "read": "feet and tops read in front34_right_vegas_race at an assumed x -1080"
+  },
+  "edge_trace": {
+   "value": [
+    [
+     602,
+     152
+    ],
+    [
+     620,
+     143
+    ],
+    [
+     633,
+     131
+    ],
+    [
+     655,
+     124
+    ],
+    [
+     690,
+     112
+    ],
+    [
+     735,
+     107
+    ],
+    [
+     762,
+     115
+    ],
+    [
+     776,
+     140
+    ],
+    [
+     803,
+     175
+    ],
+    [
+     838,
+     184
+    ],
+    [
+     872,
+     163
+    ],
+    [
+     890,
+     117
+    ],
+    [
+     899,
+     93
+    ]
+   ],
+   "tag": "scaled",
+   "photos": [
+    "front34_right_vegas_race",
+    "front_vegas_race"
+   ],
+   "err_mm": 8,
+   "note": "front edge of the footplate, y and z: down from the wing, up into a rolled tunnel, down at the outer edge. x from the plan line"
+  },
+  "endplate": {
+   "value": {
+    "side": [
+     [
+      -1063,
+      140,
+      186
+     ],
+     [
+      -1013,
+      126,
+      252
+     ],
+     [
+      -913,
+      120,
+      304
+     ],
+     [
+      -787,
+      118,
+      362
+     ],
+     [
+      -699,
+      118,
+      390
+     ],
+     [
+      -560,
+      120,
+      396
+     ],
+     [
+      -445,
+      128,
+      397
+     ],
+     [
+      -428,
+      170,
+      372
+     ]
+    ],
+    "y": [
+     [
+      -1063,
+      592
+     ],
+     [
+      -800,
+      600
+     ],
+     [
+      -428,
+      605
+     ]
+    ],
+    "flare": 2,
+    "thick": 11
+   },
+   "tag": "estimated",
+   "read": "top corners triangulated in 5 photos (x +-16 and +-48, y +-9 and +-19, z +-9); upper outline from side_left_vegas_thu and front34_right_vegas_start; lower edge by eye"
+  },
+  "footplate": {
+   "value": {
+    "plan": [
+     [
+      -1063,
+      625
+     ],
+     [
+      -1010,
+      740
+     ],
+     [
+      -941,
+      880
+     ],
+     [
+      -860,
+      905
+     ],
+     [
+      -700,
+      911
+     ],
+     [
+      -520,
+      911
+     ],
+     [
+      -428,
+      905
+     ]
+    ],
+    "z": [
+     [
+      -1063,
+      104
+     ],
+     [
+      -800,
+      100
+     ],
+     [
+      -600,
+      104
+     ],
+     [
+      -428,
+      122
+     ]
+    ],
+    "arch": 20,
+    "lip": 26,
+    "thick": 9
+   },
+   "tag": "estimated",
+   "read": "one outer point (-941, 897, 124); its y started from the rule limit. Curl height from video still quali2026_highlights 140 s"
+  },
+  "diveplane": {
+   "value": {
+    "x": [
+     -890,
+     -745
+    ],
+    "z": [
+     256,
+     246
+    ],
+    "y1": 893,
+    "twist": 0
+   },
+   "tag": "estimated",
+   "read": "tip (-780, 893, 246) in 5 photos, x +-27; its y started from the rule limit",
+   "note": "lowered and shortened for Las Vegas: FIA car presentation document"
+  },
+  "strakes": {
+   "value": [],
+   "tag": "estimated",
+   "read": "none seen under the wing in the front photos"
+  }
+ },
+ "rear_wing": {
+  "elements": {
+   "value": [
+    [
+     [
+      -568,
+      156,
+      836,
+      342,
+      1,
+      0.1,
+      0.05
+     ],
+     [
+      -420,
+      157,
+      812,
+      342,
+      4,
+      0.1,
+      0.07
+     ],
+     [
+      -200,
+      158,
+      787,
+      342,
+      6.5,
+      0.1,
+      0.085
+     ],
+     [
+      0,
+      158,
+      780,
+      342,
+      7,
+      0.1,
+      0.09
+     ],
+     [
+      200,
+      158,
+      787,
+      342,
+      6.5,
+      0.1,
+      0.085
+     ],
+     [
+      420,
+      157,
+      812,
+      342,
+      4,
+      0.1,
+      0.07
+     ],
+     [
+      568,
+      156,
+      836,
+      342,
+      1,
+      0.1,
+      0.05
+     ]
+    ],
+    [
+     [
+      -568,
+      496,
+      831,
+      75,
+      33,
+      0.1,
+      0.06
+     ],
+     [
+      -300,
+      492,
+      810,
+      85,
+      37,
+      0.1,
+      0.08
+     ],
+     [
+      0,
+      490,
+      802,
+      88,
+      38,
+      0.1,
+      0.08
+     ],
+     [
+      300,
+      492,
+      810,
+      85,
+      37,
+      0.1,
+      0.08
+     ],
+     [
+      568,
+      496,
+      831,
+      75,
+      33,
+      0.1,
+      0.06
+     ]
+    ],
+    [
+     [
+      -568,
+      549,
+      876,
+      86,
+      31,
+      0.09,
+      0.05
+     ],
+     [
+      -300,
+      551,
+      866,
+      96,
+      41,
+      0.09,
+      0.06
+     ],
+     [
+      0,
+      551,
+      862,
+      98,
+      43,
+      0.09,
+      0.06
+     ],
+     [
+      300,
+      551,
+      866,
+      96,
+      41,
+      0.09,
+      0.06
+     ],
+     [
+      568,
+      549,
+      876,
+      86,
+      31,
+      0.09,
+      0.05
+     ]
+    ]
+   ],
+   "tag": "estimated",
+   "read": "10 mm lower than read, so that the lip stays under the rule height of 935 (the reading error is 15). Mainplane leading edge x from overhead_vegas_race, z from rear34_right_vegas_quali (x assumed); flap gap and trailing edge heights from rear34_right_vegas_quali and rear34_left_vegas_quali_hadjar. Mainplane chord, section shapes and angles by eye"
+  },
+  "flap_y": {
+   "value": 530,
+   "tag": "estimated"
+  },
+  "hinge": {
+   "value": [
+    569,
+    927
+   ],
+   "tag": "scaled",
+   "photos": [
+    "overhead_vegas_race",
+    "rear34_left_vegas_quali_hadjar",
+    "video still quali2026_highlights 140 s"
+   ],
+   "err_mm": 15,
+   "note": "10 mm lower than read, with the flap: rule height. The one axis that turns the closed flap into the open one"
+  },
+  "open_deg": {
+   "value": 150,
+   "tag": "scaled",
+   "photos": [
+    "overhead_vegas_race",
+    "video still quali2026_highlights 140 s"
+   ],
+   "err_mm": "10 degrees",
+   "note": "press reports 110 to 160. Positive: the flap rolls over its trailing edge"
+  },
+  "gurney": {
+   "value": 6,
+   "tag": "estimated"
+  },
+  "endplate": {
+   "value": {
+    "rows": [
+     [
+      930,
+      572,
+      215,
+      735
+     ],
+     [
+      923,
+      572,
+      180,
+      743
+     ],
+     [
+      900,
+      572,
+      158,
+      744
+     ],
+     [
+      860,
+      572,
+      153,
+      745
+     ],
+     [
+      758,
+      570,
+      160,
+      739
+     ],
+     [
+      690,
+      526,
+      196,
+      722
+     ],
+     [
+      610,
+      466,
+      236,
+      700
+     ],
+     [
+      530,
+      420,
+      275,
+      674
+     ],
+     [
+      450,
+      385,
+      312,
+      648
+     ],
+     [
+      371,
+      365,
+      336,
+      628
+     ],
+     [
+      312,
+      365,
+      352,
+      615
+     ]
+    ],
+    "thick": 11,
+    "flare": 0
+   },
+   "tag": "estimated",
+   "read": "six corners solved in 8 photos (x +-16..23, z +-6..10); their y started from the rule limits. Edges between corners straight, rounded front corner by eye"
+  },
+  "pylons": {
+   "y": {
+    "value": 55,
+    "tag": "scaled",
+    "photos": [
+     "rear34_right_vegas_quali"
+    ],
+    "err_mm": 10,
+    "note": "x assumed 3650"
+   },
+   "foot": {
+    "value": [
+     90,
+     260,
+     470
+    ],
+    "tag": "estimated"
+   },
+   "top": {
+    "value": [
+     190,
+     340,
+     786
+    ],
+    "tag": "estimated"
+   },
+   "thick": {
+    "value": 15,
+    "tag": "estimated"
+   },
+   "lean": {
+    "value": 0,
+    "tag": "estimated"
+   }
+  },
+  "actuator": {
+   "value": {
+    "x": [
+     250,
+     590
+    ],
+    "z": 946,
+    "r": [
+     26,
+     34
+    ],
+    "strut": true
+   },
+   "tag": "estimated",
+   "read": "height and width from rear34_right_vegas_quali at an assumed x 3700"
+  }
+ },
+ "tail": {
+  "box": {
+   "value": [
+    [
+     -260,
+     150,
+     105,
+     470
+    ],
+    [
+     -40,
+     132,
+     118,
+     452
+    ],
+    [
+     150,
+     104,
+     170,
+     436
+    ],
+    [
+     330,
+     76,
+     236,
+     430
+    ],
+    [
+     452,
+     64,
+     268,
+     428
+    ],
+    [
+     752,
+     58,
+     278,
+     426
+    ]
+   ],
+   "tag": "estimated",
+   "read": "only the rear end, x 4147 z 360 +-17/8, from 3 photos"
+  }
+ },
+ "mirrors": {
+  "x_dx": {
+   "value": [
+    -712,
+    -606
+   ],
+   "tag": "estimated",
+   "read": "front edge from front34_right_vegas_start, front34_right_vegas_race, front34_left_vegas_race, front_vegas_race, +-31; depth by eye"
+  },
+  "y": {
+   "value": [
+    500,
+    678
+   ],
+   "tag": "scaled",
+   "photos": [
+    "front34_right_vegas_start",
+    "front34_right_vegas_race",
+    "front34_left_vegas_race",
+    "front_vegas_race"
+   ],
+   "err_mm": 8
+  },
+  "z": {
+   "value": [
+    700,
+    760
+   ],
+   "tag": "scaled",
+   "photos": [
+    "front34_right_vegas_start",
+    "front34_right_vegas_race",
+    "front34_left_vegas_race",
+    "front_vegas_race"
+   ],
+   "err_mm": 7
+  },
+  "sweep": {
+   "value": 26,
+   "tag": "estimated"
+  },
+  "stalk": {
+   "value": [
+    [
+     -690,
+     232,
+     688
+    ],
+    [
+     -688,
+     370,
+     712
+    ],
+    [
+     -676,
+     505,
+     730
+    ]
+   ],
+   "tag": "estimated"
+  },
+  "rear_stay": {
+   "value": [
+    [
+     -650,
+     520,
+     704
+    ],
+    [
+     -636,
+     520,
+     606
+    ]
+   ],
+   "tag": "estimated"
+  }
+ },
+ "suspension": {
+  "front": {
+   "type": {
+    "value": "push",
+    "tag": "estimated",
+    "note": "seen in the head-on photo and a Dutch GP photo"
+   },
+   "arms": {
+    "upper": {
+     "value": {
+      "out": [
+       4,
+       592,
+       588
+      ],
+      "in": [
+       [
+        -60,
+        152,
+        606
+       ],
+       [
+        330,
+        176,
+        612
+       ]
+      ],
+      "chord": 78,
+      "thick": 24
+     },
+     "tag": "estimated",
+     "read": "y and z of the front leg from video still quali2026_highlights 140 s, x assumed"
+    },
+    "lower": {
+     "value": {
+      "out": [
+       4,
+       585,
+       298
+      ],
+      "in": [
+       [
+        -60,
+        150,
+        330
+       ],
+       [
+        372,
+        196,
+        338
+       ]
+      ],
+      "chord": 82,
+      "thick": 25
+     },
+     "tag": "estimated",
+     "read": "y and z of the front leg from video still quali2026_highlights 140 s, x assumed"
+    },
+    "rod": {
+     "value": {
+      "out": [
+       0,
+       540,
+       402
+      ],
+      "in": [
+       [
+        20,
+        166,
+        574
+       ]
+      ],
+      "chord": 46,
+      "thick": 20
+     },
+     "tag": "estimated",
+     "read": "y and z from video still quali2026_highlights 140 s and front_vegas_race, x assumed"
+    },
+    "track": {
+     "value": {
+      "out": [
+       -96,
+       588,
+       330
+      ],
+      "in": [
+       [
+        -100,
+        148,
+        372
+       ]
+      ],
+      "chord": 52,
+      "thick": 18
+     },
+     "tag": "estimated"
+    }
+   }
+  },
+  "rear": {
+   "type": {
+    "value": "push",
+    "tag": "estimated",
+    "note": "press only; hidden in every photo found"
+   }
+  }
+ },
+ "wheels": {
+  "cover": {
+   "r_in": {
+    "value": 181,
+    "tag": "scaled",
+    "photos": [
+     "side_left_vegas_thu",
+     "overhead_vegas_race",
+     "front34_right_vegas_start",
+     "front34_right_vegas_race",
+     "front34_left_vegas_race",
+     "rear34_right_vegas_quali"
+    ],
+    "err_mm": 5,
+    "note": "solved together for all wheels; no separate error computed, 5 is a judgement"
+   },
+   "r_out": {
+    "value": 219,
+    "tag": "scaled",
+    "photos": [
+     "side_left_vegas_thu",
+     "overhead_vegas_race",
+     "front34_right_vegas_start",
+     "front34_right_vegas_race",
+     "front34_left_vegas_race",
+     "rear34_right_vegas_quali"
+    ],
+    "err_mm": 5,
+    "note": "as r_in"
+   },
+   "dish": {
+    "value": 14,
+    "tag": "estimated"
+   },
+   "style": {
+    "value": "ring",
+    "tag": "estimated"
+   }
+  },
+  "nut_color": {
+   "value": {
+    "L": [
+     0.62,
+     0.92,
+     0.06
+    ],
+    "R": [
+     0.62,
+     0.92,
+     0.06
+    ]
+   },
+   "tag": "estimated",
+   "note": "sampled from photos by eye"
+  }
+ },
+ "cockpit": {
+  "helmet_dx": {
+   "value": [
+    -194,
+    0,
+    732
+   ],
+   "tag": "estimated",
+   "read": "x from overhead_vegas_race, height assumed"
+  },
+  "eye_dx": {
+   "value": [
+    -272,
+    0,
+    740
+   ],
+   "tag": "estimated"
+  }
+ },
+ "details": {
+  "tcam": {
+   "x_dx": {
+    "value": 195,
+    "tag": "estimated",
+    "read": "housing spans about x 1820-1960 in overhead_vegas_race at z 1094"
+   },
+   "z": {
+    "value": 1094,
+    "tag": "scaled",
+    "photos": [
+     "front34_right_vegas_start",
+     "front34_right_vegas_race",
+     "front34_left_vegas_race",
+     "front_vegas_race"
+    ],
+    "err_mm": 7
+   },
+   "size": {
+    "value": [
+     140,
+     262,
+     30
+    ],
+    "tag": "estimated",
+    "read": "width 262 +-9 from 4 photos; chord and thickness by eye"
+   },
+   "post": {
+    "value": [
+     1018,
+     1080
+    ],
+    "tag": "estimated"
+   }
+  },
+  "pitot": {
+   "value": [
+    [
+     330,
+     0
+    ]
+   ],
+   "tag": "estimated",
+   "read": "near x 356 in overhead_vegas_race"
+  },
+  "antennas": {
+   "value": [
+    [
+     270,
+     14,
+     70
+    ],
+    [
+     575,
+     0,
+     60
+    ]
+   ],
+   "tag": "estimated"
+  },
+  "nose_cams": {
+   "value": {
+    "x": -300,
+    "y": 232,
+    "z": 468,
+    "size": [
+     150,
+     62,
+     40
+    ]
+   },
+   "tag": "estimated",
+   "read": "x and y by eye from overhead_vegas_race"
+  }
+ },
+ "colors": {
+  "primary": "#16278f",
+  "secondary": "#15171b",
+  "accent": "#ffb60a",
+  "halo": "#0c0d10"
+ },
+ "overall": {
+  "length": {
+   "value": 5380,
+   "tag": "estimated",
+   "read": "crash structure end 4147 +-17 to the front wing leading edge -1233 (z assumed); the nose tip is 46 behind it"
+  },
+  "rear_overhang": {
+   "value": 752,
+   "tag": "scaled",
+   "photos": [
+    "side_left_vegas_thu",
+    "overhead_vegas_race",
+    "rear34_right_vegas_quali"
+   ],
+   "err_mm": 17
+  }
+ },
+ "sidepod_shoulder_side": {
+  "value": [
+   [
+    1512,
+    608
+   ],
+   [
+    1671,
+    615
+   ],
+   [
+    1757,
+    600
+   ],
+   [
+    1900,
+    563
+   ],
+   [
+    2052,
+    519
+   ],
+   [
+    2187,
+    433
+   ],
+   [
+    2317,
+    342
+   ],
+   [
+    2465,
+    238
+   ],
+   [
+    2614,
+    118
+   ]
+  ],
+  "tag": "scaled",
+  "photos": [
+   "sidepod_side_baku_vs_spain"
+  ],
+  "err_mm": 25,
+  "note": "x,z with the depth assumed between y 420 and 670"
+ },
+ "never_measured": [
+  "Underfloor, keel, plank, diffuser and fences: hidden in every photo found",
+  "Rear suspension and its push-rod: hidden, press reports only",
+  "Floor plan width: set inside the rule limit, not read",
+  "Undercut depth below the sidepod, and the bodywork behind x 2620 (gearbox cover, exhaust exit)",
+  "Wing chords, angles, thickness and camber, and the second front wing element",
+  "Suspension arm x positions, chords and thickness (only heights and widths of the front arms were read)",
+  "Radiator ducts, cockpit interior, seat and driver position",
+  "Ride height",
+  "Wheel dish: number of blades and their depths, drawn by eye from photos",
+  "Front footplate behind its front edge, and the underside of the nose",
+  "Clear plastic deflectors on both helmets: seen in photos, not built"
+ ],
+ "recognise": [
+  "yellow nose tip",
+  "red bull charging over a blue and yellow engine cover, yellow airbox",
+  "ORACLE sweeping down the sidepod",
+  "large red \"Red Bull\" with a white outline behind it",
+  "outer shoulder that slides down to the floor over a deep undercut",
+  "flip-over rear flap, Gate on top and ORACLE below",
+  "Mobil 1 on blue upper rear endplates",
+  "neon yellow rear light frame",
+  "black wheels, white and blue Gate rings, neon hubs",
+  "wavy front wing with rolled outer footplates"
+ ],
+ "tag_count": {
+  "measured": 1,
+  "scaled": 16,
+  "estimated": 83,
+  "estimated_with_some_points_read": 40
+ }
+}

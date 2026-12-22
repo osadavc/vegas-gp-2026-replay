@@ -1,0 +1,191 @@
+{
+ "bias": {
+  "halo*": {
+   "top": 1.1,
+   "rear": 3.0,
+   "front": 0.9,
+   "side_L": 1.0,
+   "side_R": 1.0
+  }
+ },
+ "base": "#08090B",
+ "default_finish": [
+  0.3,
+  0
+ ],
+ "drivers": {
+  "63": {
+   "code": "RUS"
+  },
+  "12": {
+   "code": "ANT"
+  }
+ },
+ "parts": {
+  "board_*": {
+   "base": "#17181A"
+  },
+  "cover": {
+   "base": "#0d0d0f",
+   "views": []
+  },
+  "fw_footplate_*": {
+   "base": "#17181A"
+  },
+  "fw_diveplane_*": {
+   "base": "#17181A",
+   "views": []
+  },
+  "rw0": {
+   "finish": [
+    0.42,
+    0.05
+   ]
+  },
+  "rear_frame": {
+   "base": "#d9e81c",
+   "views": [
+    "rear"
+   ]
+  },
+  "cockpit_lip": {
+   "base": "#0b0b0d",
+   "views": []
+  },
+  "headrest": {
+   "base": "#08090B",
+   "views": [
+    "front"
+   ]
+  },
+  "tcam_foot": {
+   "base": "#08090B",
+   "views": []
+  },
+  "mirror_*": {
+   "base": "#08090B"
+  },
+  "mirror_glass_*": {
+   "base": "#12b79f"
+  },
+  "nu_stay_*": {
+   "base": "#17181A"
+  },
+  "fin": {
+   "base": "#08090B",
+   "views": []
+  },
+  "rw_tip_*": {
+   "base": "#08090B",
+   "views": []
+  }
+ },
+ "finish": {
+  "#C4C6C8": [
+   0.36,
+   0.45
+  ],
+  "#17181A": [
+   0.4,
+   0.05
+  ],
+  "#08090B": [
+   0.35,
+   1.0
+  ],
+  "#00C29C": [
+   0.27,
+   0.05
+  ]
+ },
+ "decals": [
+  {
+   "file": "decal_g42.svg",
+   "at": [
+    1482,
+    237,
+    689
+   ],
+   "dir": [
+    -0.92,
+    0.12,
+    0.36
+   ],
+   "size": [
+    76,
+    45
+   ],
+   "depth": 110,
+   "parts": [
+    "chassis"
+   ]
+  },
+  {
+   "file": "decal_g42.svg",
+   "at": [
+    1482,
+    -237,
+    689
+   ],
+   "dir": [
+    -0.92,
+    -0.12,
+    0.36
+   ],
+   "size": [
+    76,
+    45
+   ],
+   "depth": 110,
+   "parts": [
+    "chassis"
+   ]
+  },
+  {
+   "file": "decal_crowdstrike_halo.svg",
+   "at": [
+    1180,
+    228,
+    846
+   ],
+   "dir": [
+    -0.72,
+    0.69,
+    0
+   ],
+   "size": [
+    194,
+    38
+   ],
+   "rot": -8,
+   "depth": 90,
+   "parts": [
+    "halo",
+    "halo_in"
+   ]
+  },
+  {
+   "file": "decal_crowdstrike_halo.svg",
+   "at": [
+    1180,
+    -228,
+    846
+   ],
+   "dir": [
+    -0.72,
+    -0.69,
+    0
+   ],
+   "size": [
+    194,
+    38
+   ],
+   "rot": 8,
+   "depth": 90,
+   "parts": [
+    "halo",
+    "halo_in"
+   ]
+  }
+ ]
+}

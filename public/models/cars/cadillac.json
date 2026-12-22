@@ -1,0 +1,67 @@
+{
+ "team": "cadillac",
+ "name": "Cadillac MAC-26",
+ "lods": [
+  {
+   "file": "cadillac_lod0.glb",
+   "maxDistance": 28
+  },
+  {
+   "file": "cadillac_lod1.glb",
+   "maxDistance": 130
+  },
+  {
+   "file": "cadillac_lod2.glb",
+   "maxDistance": 100000
+  }
+ ],
+ "wheelbase": 3.4,
+ "length": 5.465,
+ "width": 1.896,
+ "height": 1.136,
+ "tyreRadiusFront": 0.3525,
+ "tyreRadiusRear": 0.355,
+ "drivers": {
+  "11": {
+   "livery": "cadillac_11_livery.webp",
+   "liverySmall": "cadillac_11_livery_1k.webp",
+   "tcam": "black",
+   "helmet": "cadillac_11_helmet.webp",
+   "suit": "#e8e3d6",
+   "glove": "#131315"
+  },
+  "77": {
+   "livery": "cadillac_77_livery.webp",
+   "liverySmall": "cadillac_77_livery_1k.webp",
+   "tcam": "yellow",
+   "helmet": "cadillac_77_helmet.webp",
+   "suit": "#e8e3d6",
+   "glove": "#131315"
+  }
+ },
+ "colors": {
+  "primary": "#eef0f5",
+  "secondary": "#15171a",
+  "accent": "#e0218a",
+  "halo": "#eef0f5"
+ },
+ "sources": [
+  "Las Vegas 2026 broadcast and photos (research/cars/cadillac/photos/photos.csv)",
+  "Team 1:1 CAD floor mat photo, March 2026",
+  "research/cars/regs/regs2026.json",
+  "FIA car presentation submissions, Las Vegas 2026: no updates"
+ ],
+ "approximations": [
+  "Body heights read from a side photo at speed and corrected for ride height against eleven regulation heights, 6 mm rms",
+  "Never measured: floor underside, floor edge detail, diffuser and brake ducts",
+  "Never measured: inboard suspension points; the rear is modelled as pushrod, sources disagree",
+  "Never measured: wing section thickness and camber, most front wing element heights, open angles of the front and rear flaps (front -20 degrees is an estimate that flattens the elements)",
+  "Never measured: sidepod plan width, inlet depth and undercut depth on the race car (taken from the reveal model and shading)",
+  "Never measured: body cross-section shapes between the side outline and the plan outline; halo widths; the posts under the winglet behind the mirrors are assumed",
+  "Floor edge and floor-board plan come from the launch car, before the season updates; the front wing plan is read from one Las Vegas photo, about 20 mm",
+  "Tyres, cockpit interior, steering wheel and driver are shared by all cars",
+  "Colours picked by eye from photos",
+  "Circuit-board graphic follows the real layout and colours, not every trace",
+  "Some sponsor marks use the closest font; travel stickers on the Bottas helmet are simplified"
+ ]
+}

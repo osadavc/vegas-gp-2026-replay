@@ -1,0 +1,59 @@
+{
+ "team": "williams",
+ "name": "Williams FW48",
+ "lods": [
+  {
+   "file": "williams_lod0.glb",
+   "maxDistance": 28
+  },
+  {
+   "file": "williams_lod1.glb",
+   "maxDistance": 130
+  },
+  {
+   "file": "williams_lod2.glb",
+   "maxDistance": 100000
+  }
+ ],
+ "wheelbase": 3.4,
+ "length": 5.398,
+ "width": 1.896,
+ "height": 1.148,
+ "tyreRadiusFront": 0.3525,
+ "tyreRadiusRear": 0.355,
+ "drivers": {
+  "23": {
+   "livery": "williams_23_livery.webp",
+   "liverySmall": "williams_23_livery_1k.webp",
+   "tcam": "black",
+   "helmet": "williams_23_helmet.webp",
+   "numberColor": "#ffffff"
+  },
+  "55": {
+   "livery": "williams_55_livery.webp",
+   "liverySmall": "williams_55_livery_1k.webp",
+   "tcam": "yellow",
+   "helmet": "williams_55_helmet.webp",
+   "numberColor": "#ffffff"
+  }
+ },
+ "colors": {
+  "primary": "#0a1fa8",
+  "secondary": "#0b0c10",
+  "accent": "#46b4e6",
+  "halo": "#0b0c10"
+ },
+ "sources": [
+  "williamsf1.com Las Vegas 2026 photos and livery release",
+  "Official Las Vegas 2026 race and qualifying video",
+  "FIA 2026 car presentation submissions",
+  "research/cars/williams/dossier.md"
+ ],
+ "approximations": [
+  "Surfaces are measured from photographs, not CAD: outlines to about 10 to 30 mm",
+  "Cross-sections between the visible edges, wing sections and angles are estimated",
+  "Body heights are levelled from the studio car to the common ride height",
+  "Floor underside, diffuser and brake ducts are generic 2026 shapes",
+  "The opening angle of the rear flap is read from one photo, to about 10 degrees"
+ ]
+}

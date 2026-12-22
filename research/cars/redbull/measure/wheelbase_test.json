@@ -1,0 +1,57 @@
+{
+ "free, start 3250": [
+  3414.5,
+  4.7,
+  74.8
+ ],
+ "free, start 3390": [
+  3414.6,
+  4.7,
+  74.8
+ ],
+ "free, start 3500": [
+  3414.7,
+  4.7,
+  74.8
+ ],
+ "free, without side": [
+  3415.0,
+  18.0,
+  70.4
+ ],
+ "free, without over": [
+  3484.4,
+  11.6,
+  63.9
+ ],
+ "free, without start": [
+  3406.5,
+  4.9,
+  65.4
+ ],
+ "free, without front34": [
+  3417.9,
+  11.4,
+  65.9
+ ],
+ "free, without front34L": [
+  3411.7,
+  4.7,
+  62.1
+ ],
+ "free, without rear34": [
+  3413.8,
+  4.8,
+  66.6
+ ],
+ "free, without front": [
+  3417.8,
+  4.8,
+  63.4
+ ],
+ "free, without pit": [
+  3407.7,
+  24.5,
+  55.3
+ ]
+}

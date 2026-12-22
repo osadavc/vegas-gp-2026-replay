@@ -1,0 +1,2085 @@
+{
+ "team": "cadillac",
+ "chassis": "MAC-26",
+ "event": "2026 Las Vegas Grand Prix, 19-21 Nov 2026",
+ "frame": "design frame, mm: x rearward from the front axle, y left of the centreline, z up from the ground. z is set so hub centres sit at 352.5 (front) and 355 (rear).",
+ "accuracy_note": "Precedence where sources differ: Q and G/H (real car) > R (reveal images) > MAT (launch spec). The reveal model is NOT the race car: nose 85 mm shorter, different front suspension, no cooling exit, different fin steps, printed wheel rings, 720 mm tyres.",
+ "ride_height_note": "Heights (z) here are as read from the side photo, where the car squats at speed. The model adds 23.4 mm + 0.002*x to body, wings, airbox, tail, mirrors and cockpit points. The correction was fitted to eleven regulation heights: rms miss 21.7 mm before, 6.3 mm after.",
+ "model_note": "Tyre sections in the model are the shared library ones (340 front, 426 rear), not the values below. The engine-cover section was triangulated from the side photo and both Las Vegas photos, which agree to about 10 mm.",
+ "tag_rule": "measured = regulation or published figure; scaled = read from a named, calibrated photo of the real car; estimated = everything else, including gaps, the reveal model and parts updated since launch. Entries without a tag are descriptions, not dimensions.",
+ "dimensions": {
+  "wheelbase": {
+   "value": 3400,
+   "tag": "scaled",
+   "src": "floor_plan_mat.jpg (real launch car, 1:1 mat, solved plane), +-12 mm (it reads the tyres 12 mm per side too wide)",
+   "note": "mat gives 3401; set to the regulation maximum"
+  },
+  "overall_length": {
+   "value": 5458,
+   "tag": "scaled",
+   "src": "late_season_side_left_21491.jpg (race car, Abu Dhabi, solved camera), +-12 mm",
+   "note": "nose tip -1298 to endplate tail 4160"
+  },
+  "front_overhang": {
+   "value": 1298,
+   "tag": "scaled",
+   "src": "late_season_side_left_21491.jpg (race car, Abu Dhabi, solved camera), +-12 mm",
+   "note": "legal limit is 1300; reveal model shows 1210"
+  },
+  "rear_overhang": {
+   "value": 760,
+   "tag": "scaled",
+   "src": "late_season_side_left_21491.jpg (race car, Abu Dhabi, solved camera), +-12 mm"
+  },
+  "width_over_tyres": {
+   "value": 1900,
+   "tag": "scaled",
+   "src": "floor_plan_mat.jpg (real launch car, 1:1 mat, solved plane), +-12 mm (it reads the tyres 12 mm per side too wide)",
+   "note": "equals the regulation maximum"
+  },
+  "tyre_front": {
+   "value": {
+    "tread_width": 280,
+    "diameter": 705
+   },
+   "tag": "measured",
+   "src": "REG: research/cars/regs/regs2026.json"
+  },
+  "tyre_rear": {
+   "value": {
+    "tread_width": 375,
+    "diameter": 710
+   },
+   "tag": "measured",
+   "src": "REG: research/cars/regs/regs2026.json"
+  },
+  "tyre_section_front": {
+   "value": {
+    "outer_y": 950,
+    "inner_y": 586,
+    "width": 364
+   },
+   "tag": "scaled",
+   "src": "floor_plan_mat.jpg (real launch car, 1:1 mat, solved plane), +-12 mm (it reads the tyres 12 mm per side too wide)",
+   "note": "not used by the model: tyres are shared by all cars"
+  },
+  "tyre_section_rear": {
+   "value": {
+    "outer_y": 951,
+    "inner_y": 515,
+    "width": 437
+   },
+   "tag": "scaled",
+   "src": "floor_plan_mat.jpg (real launch car, 1:1 mat, solved plane), +-12 mm (it reads the tyres 12 mm per side too wide)",
+   "note": "not used by the model: tyres are shared by all cars"
+  },
+  "roll_hoop_top_z": {
+   "value": 982,
+   "tag": "scaled",
+   "src": "late_season_side_left_21491.jpg (race car, Abu Dhabi, solved camera), +-12 mm"
+  },
+  "tcam_top_z": {
+   "value": 1079,
+   "tag": "scaled",
+   "src": "late_season_side_left_21491.jpg (race car, Abu Dhabi, solved camera), +-12 mm",
+   "note": "body of the camera; antennas reach 1117"
+  },
+  "floor_edge_underside_z": {
+   "value": 66,
+   "tag": "scaled",
+   "src": "late_season_side_left_21491.jpg (race car, Abu Dhabi, solved camera), +-12 mm",
+   "note": "side edge at y 740"
+  }
+ },
+ "top_profile": {
+  "nose": {
+   "value": [
+    [
+     -1298,
+     209
+    ],
+    [
+     -1278,
+     243
+    ],
+    [
+     -1224,
+     270
+    ],
+    [
+     -1101,
+     321
+    ],
+    [
+     -962,
+     368
+    ],
+    [
+     -778,
+     413
+    ],
+    [
+     -655,
+     452
+    ],
+    [
+     -502,
+     491
+    ],
+    [
+     -425,
+     513
+    ]
+   ],
+   "tag": "scaled",
+   "src": "late_season_side_left_21491.jpg (race car, Abu Dhabi, solved camera), +-12 mm"
+  },
+  "behind_front_wheel": {
+   "value": [
+    [
+     112,
+     603
+    ],
+    [
+     204,
+     625
+    ]
+   ],
+   "tag": "estimated",
+   "src": "hidden by the front wheel in the side photo; interpolated"
+  },
+  "chassis": {
+   "value": [
+    [
+     311,
+     632
+    ],
+    [
+     571,
+     640
+    ],
+    [
+     742,
+     644
+    ],
+    [
+     945,
+     640
+    ]
+   ],
+   "tag": "scaled",
+   "src": "late_season_side_left_21491.jpg (race car, Abu Dhabi, solved camera), +-12 mm"
+  },
+  "headrest": {
+   "value": [
+    [
+     1700,
+     740
+    ],
+    [
+     1808,
+     800
+    ]
+   ],
+   "tag": "estimated",
+   "src": "judged by eye from photos, no calibration"
+  },
+  "airbox_and_spine": {
+   "value": [
+    [
+     1811,
+     967
+    ],
+    [
+     1823,
+     979
+    ],
+    [
+     2028,
+     982
+    ],
+    [
+     2249,
+     982
+    ],
+    [
+     2328,
+     974
+    ],
+    [
+     2470,
+     940
+    ],
+    [
+     2627,
+     883
+    ],
+    [
+     2785,
+     812
+    ],
+    [
+     2943,
+     747
+    ],
+    [
+     3100,
+     670
+    ]
+   ],
+   "tag": "scaled",
+   "src": "late_season_side_left_21491.jpg (race car, Abu Dhabi, solved camera), +-12 mm"
+  },
+  "behind_rear_wheel": {
+   "value": [
+    [
+     3202,
+     615
+    ],
+    [
+     3350,
+     540
+    ]
+   ],
+   "tag": "estimated",
+   "src": "hidden by the rear wheel in the side photo"
+  }
+ },
+ "bottom_profile": {
+  "nose_tip": {
+   "value": [
+    [
+     -1301,
+     205
+    ],
+    [
+     -1285,
+     179
+    ],
+    [
+     -1239,
+     167
+    ],
+    [
+     -1209,
+     174
+    ],
+    [
+     -1101,
+     205
+    ]
+   ],
+   "tag": "scaled",
+   "src": "late_season_side_left_21491.jpg (race car, Abu Dhabi, solved camera), +-12 mm"
+  },
+  "nose_and_chassis_underside": {
+   "value": [
+    [
+     -993,
+     208
+    ],
+    [
+     -858,
+     261
+    ],
+    [
+     -649,
+     297
+    ],
+    [
+     -437,
+     313
+    ],
+    [
+     -293,
+     307
+    ],
+    [
+     -117,
+     276
+    ],
+    [
+     264,
+     285
+    ],
+    [
+     482,
+     298
+    ],
+    [
+     576,
+     289
+    ]
+   ],
+   "tag": "estimated",
+   "src": "reveal images only: a model that differs from the race car by up to 50 mm; hidden by the endplate and wheel in the side photo"
+  },
+  "floor_centre": {
+   "value": [
+    [
+     650,
+     250
+    ],
+    [
+     750,
+     120
+    ],
+    [
+     900,
+     45
+    ],
+    [
+     1400,
+     42
+    ],
+    [
+     2000,
+     45
+    ],
+    [
+     2600,
+     50
+    ],
+    [
+     2800,
+     52
+    ],
+    [
+     3050,
+     60
+    ],
+    [
+     3300,
+     110
+    ],
+    [
+     3700,
+     220
+    ]
+   ],
+   "tag": "estimated",
+   "src": "never seen; follows the regulation floor"
+  }
+ },
+ "nose_underside_z": {
+  "value": {
+   "at_tip": 179,
+   "lowest": 167,
+   "x_lowest": -1239
+  },
+  "tag": "scaled",
+  "src": "late_season_side_left_21491.jpg (race car, Abu Dhabi, solved camera), +-12 mm"
+ },
+ "plan_half_width": {
+  "nose": {
+   "value": [
+    [
+     -1298,
+     0
+    ],
+    [
+     -1290,
+     45
+    ],
+    [
+     -1270,
+     75
+    ],
+    [
+     -1235,
+     107
+    ],
+    [
+     -1100,
+     119
+    ],
+    [
+     -1000,
+     125
+    ],
+    [
+     -893,
+     130
+    ],
+    [
+     -800,
+     135
+    ],
+    [
+     -500,
+     137
+    ]
+   ],
+   "tag": "estimated",
+   "src": "tip from the reveal model, rest from the launch car; later nose changes are not excluded"
+  },
+  "survival_cell": {
+   "value": [
+    [
+     -300,
+     138
+    ],
+    [
+     -102,
+     140
+    ],
+    [
+     99,
+     156
+    ],
+    [
+     310,
+     176
+    ],
+    [
+     500,
+     196
+    ],
+    [
+     655,
+     216
+    ],
+    [
+     900,
+     240
+    ],
+    [
+     1145,
+     290
+    ]
+   ],
+   "tag": "scaled",
+   "src": "floor_plan_mat.jpg (real launch car, 1:1 mat, solved plane), +-12 mm (it reads the tyres 12 mm per side too wide)",
+   "note": "the survival cell stays the same all season"
+  },
+  "engine_cover": {
+   "value": [
+    [
+     1200,
+     310
+    ],
+    [
+     1300,
+     335
+    ],
+    [
+     1400,
+     350
+    ],
+    [
+     1700,
+     378
+    ],
+    [
+     2000,
+     387
+    ],
+    [
+     2500,
+     375
+    ],
+    [
+     2635,
+     368
+    ],
+    [
+     2800,
+     335
+    ],
+    [
+     2900,
+     315
+    ],
+    [
+     3000,
+     297
+    ],
+    [
+     3100,
+     278
+    ],
+    [
+     3200,
+     245
+    ],
+    [
+     3300,
+     210
+    ],
+    [
+     3350,
+     188
+    ]
+   ],
+   "tag": "estimated",
+   "src": "floor_plan_mat.jpg shows the launch car; this part was updated during the season"
+  }
+ },
+ "sidepod": {
+  "plan_outer": {
+   "value": [
+    [
+     1114,
+     551
+    ],
+    [
+     1164,
+     608
+    ],
+    [
+     1289,
+     658
+    ],
+    [
+     1414,
+     681
+    ],
+    [
+     1615,
+     688
+    ],
+    [
+     2040,
+     625
+    ],
+    [
+     2290,
+     588
+    ],
+    [
+     2415,
+     563
+    ],
+    [
+     2540,
+     513
+    ],
+    [
+     2665,
+     425
+    ],
+    [
+     2790,
+     288
+    ],
+    [
+     2827,
+     243
+    ]
+   ],
+   "tag": "estimated",
+   "src": "reveal images only: a model that differs from the race car by up to 50 mm"
+  },
+  "side_upper_white_edge": {
+   "value": [
+    [
+     1206,
+     590
+    ],
+    [
+     1514,
+     597
+    ],
+    [
+     1733,
+     565
+    ],
+    [
+     1946,
+     512
+    ],
+    [
+     2154,
+     459
+    ],
+    [
+     2356,
+     399
+    ],
+    [
+     2577,
+     350
+    ],
+    [
+     2776,
+     317
+    ],
+    [
+     2892,
+     352
+    ]
+   ],
+   "tag": "scaled",
+   "src": "late_season_side_left_21491.jpg (race car, Abu Dhabi, solved camera), +-12 mm",
+   "note": "border between the white shell and the carbon top deck, assumed at y 650"
+  },
+  "side_lower_white_edge": {
+   "value": [
+    [
+     1099,
+     582
+    ],
+    [
+     1205,
+     553
+    ],
+    [
+     1326,
+     478
+    ],
+    [
+     1424,
+     429
+    ],
+    [
+     1534,
+     366
+    ],
+    [
+     1737,
+     279
+    ],
+    [
+     1950,
+     227
+    ],
+    [
+     2157,
+     201
+    ],
+    [
+     2360,
+     190
+    ],
+    [
+     2580,
+     193
+    ],
+    [
+     2717,
+     233
+    ],
+    [
+     2872,
+     305
+    ]
+   ],
+   "tag": "scaled",
+   "src": "late_season_side_left_21491.jpg (race car, Abu Dhabi, solved camera), +-12 mm",
+   "note": "everything below is the carbon undercut"
+  },
+  "inlet": {
+   "value": {
+    "shape": "wide, flat, forward-leaning slot with a protruding upper lip and rounded outer corner",
+    "upper_lip": [
+     [
+      908,
+      240,
+      590
+     ],
+     [
+      1050,
+      400,
+      573
+     ],
+     [
+      1156,
+      520,
+      567
+     ],
+     [
+      1209,
+      600,
+      532
+     ]
+    ],
+    "width_y": [
+     240,
+     600
+    ],
+    "height": 120
+   },
+   "tag": "estimated",
+   "src": "reveal images only: a model that differs from the race car by up to 50 mm",
+   "note": "points are x,y,z; shape confirmed by eye in race_77_front34.jpg"
+  },
+  "undercut": {
+   "value": {
+    "depth_y_at_x1600": 210,
+    "inner_wall": [
+     [
+      1062,
+      360
+     ],
+     [
+      1252,
+      278
+     ],
+     [
+      1347,
+      230
+     ],
+     [
+      1442,
+      201
+     ],
+     [
+      1632,
+      142
+     ],
+     [
+      1964,
+      144
+     ]
+    ]
+   },
+   "tag": "estimated",
+   "src": "depth read from shading in race_11_left_high.jpg"
+  },
+  "top_deck_louvre_panel": {
+   "value": {
+    "x": [
+     1535,
+     1856
+    ],
+    "y_front": [
+     329,
+     614
+    ],
+    "y_rear": [
+     385,
+     690
+    ],
+    "z": 612
+   },
+   "tag": "scaled",
+   "src": "race_11_left_high.jpg and race_11_rear34_left.jpg (race car, Las Vegas, solved cameras), +-20 mm",
+   "note": "3 flat blanked bays in the Las Vegas trim"
+  },
+  "waterslide": "the carbon top deck forms a shallow falling channel between the white shell and the engine cover, ending ahead of the rear suspension",
+  "tail": {
+   "value": [
+    2892,
+    430,
+    352
+   ],
+   "tag": "scaled",
+   "src": "race_11_left_high.jpg and race_11_rear34_left.jpg (race car, Las Vegas, solved cameras), +-20 mm"
+  }
+ },
+ "engine_cover": {
+  "white_lower_edge_side": {
+   "value": [
+    [
+     1406,
+     611
+    ],
+    [
+     1900,
+     610
+    ],
+    [
+     2057,
+     586
+    ],
+    [
+     2224,
+     542
+    ],
+    [
+     2339,
+     494
+    ],
+    [
+     2561,
+     415
+    ],
+    [
+     2746,
+     341
+    ]
+   ],
+   "tag": "scaled",
+   "src": "late_season_side_left_21491.jpg (race car, Abu Dhabi, solved camera), +-12 mm"
+  },
+  "tail": {
+   "value": {
+    "x": 3363,
+    "z": [
+     560,
+     600
+    ]
+   },
+   "tag": "scaled",
+   "src": "race_11_left_high.jpg and race_11_rear34_left.jpg (race car, Las Vegas, solved cameras), +-20 mm"
+  },
+  "tail_half_width": {
+   "value": 188,
+   "tag": "estimated",
+   "src": "floor_plan_mat.jpg shows the launch car; this part was updated during the season"
+  },
+  "cooling_exit_side_view": {
+   "value": [
+    [
+     2622,
+     723
+    ],
+    [
+     2600,
+     723
+    ],
+    [
+     2572,
+     640
+    ],
+    [
+     2560,
+     520
+    ],
+    [
+     2587,
+     517
+    ]
+   ],
+   "tag": "scaled",
+   "src": "late_season_side_left_21491.jpg (race car, Abu Dhabi, solved camera), +-12 mm",
+   "note": "S-shaped slot, x,z; missing from the reveal images"
+  },
+  "cooling_exit_depth_y": {
+   "value": [
+    [
+     250,
+     720
+    ],
+    [
+     396,
+     520
+    ]
+   ],
+   "tag": "estimated",
+   "src": "y,z of the slot ends; the step behind it is judged from race_11_rear_direct.jpg"
+  },
+  "panel_line": {
+   "value": [
+    [
+     1950,
+     760
+    ],
+    [
+     3000,
+     640
+    ],
+    [
+     3363,
+     560
+    ]
+   ],
+   "tag": "estimated",
+   "src": "judged by eye from photos, no calibration"
+  }
+ },
+ "fin": {
+  "outline_xz": {
+   "value": [
+    [
+     2265,
+     980
+    ],
+    [
+     2474,
+     967
+    ],
+    [
+     2474,
+     951
+    ],
+    [
+     2671,
+     934
+    ],
+    [
+     2671,
+     910
+    ],
+    [
+     2929,
+     893
+    ],
+    [
+     2930,
+     865
+    ],
+    [
+     3244,
+     828
+    ],
+    [
+     3292,
+     674
+    ],
+    [
+     3350,
+     540
+    ]
+   ],
+   "tag": "scaled",
+   "src": "late_season_side_left_21491.jpg (race car, Abu Dhabi, solved camera), +-12 mm",
+   "note": "THREE steps on the race car (reveal model shows five smaller ones)"
+  },
+  "crest_box_xz": {
+   "value": [
+    [
+     2975,
+     831
+    ],
+    [
+     3233,
+     726
+    ]
+   ],
+   "tag": "scaled",
+   "src": "late_season_side_left_21491.jpg (race car, Abu Dhabi, solved camera), +-12 mm"
+  },
+  "thickness": {
+   "value": 16,
+   "tag": "estimated",
+   "src": "judged by eye from photos, no calibration"
+  }
+ },
+ "airbox": {
+  "mouth_x": {
+   "value": 1811,
+   "tag": "scaled",
+   "src": "late_season_side_left_21491.jpg (race car, Abu Dhabi, solved camera), +-12 mm"
+  },
+  "mouth_z": {
+   "value": [
+    825,
+    979
+   ],
+   "tag": "scaled",
+   "src": "late_season_side_left_21491.jpg (race car, Abu Dhabi, solved camera), +-12 mm"
+  },
+  "max_width": {
+   "value": 200,
+   "tag": "estimated",
+   "src": "reveal images only: a model that differs from the race car by up to 50 mm"
+  },
+  "shape": "rounded triangle, wide top, narrow rounded bottom, one central divider; separate carbon oval duct on each side at x 1826-1972, z 738-820; two faired roll-hoop legs"
+ },
+ "t_cam": {
+  "x": {
+   "value": [
+    1867,
+    2047
+   ],
+   "tag": "scaled",
+   "src": "late_season_side_left_21491.jpg (race car, Abu Dhabi, solved camera), +-12 mm"
+  },
+  "z": {
+   "value": [
+    983,
+    1079
+   ],
+   "tag": "scaled",
+   "src": "late_season_side_left_21491.jpg (race car, Abu Dhabi, solved camera), +-12 mm"
+  },
+  "half_width": {
+   "value": 125,
+   "tag": "estimated",
+   "src": "reveal images only: a model that differs from the race car by up to 50 mm"
+  },
+  "antennas": 3,
+  "colour_11": "#0c0c0e black",
+  "colour_77": "#d8ff1a fluorescent yellow centre with black ends"
+ },
+ "cockpit": {
+  "opening_x": {
+   "value": [
+    945,
+    1810
+   ],
+   "tag": "scaled",
+   "src": "floor_plan_mat.jpg (real launch car, 1:1 mat, solved plane), +-12 mm (it reads the tyres 12 mm per side too wide)"
+  },
+  "opening_half_width": {
+   "value": 156,
+   "tag": "scaled",
+   "src": "floor_plan_mat.jpg (real launch car, 1:1 mat, solved plane), +-12 mm (it reads the tyres 12 mm per side too wide)"
+  },
+  "rim_xz": {
+   "value": [
+    [
+     1159,
+     613
+    ],
+    [
+     1369,
+     620
+    ],
+    [
+     1492,
+     648
+    ],
+    [
+     1541,
+     693
+    ],
+    [
+     1553,
+     720
+    ]
+   ],
+   "tag": "estimated",
+   "src": "reveal images only: a model that differs from the race car by up to 50 mm"
+  },
+  "steering_wheel_centre": {
+   "value": [
+    1255,
+    0,
+    632
+   ],
+   "tag": "estimated",
+   "src": "judged by eye from photos, no calibration"
+  },
+  "collar": {
+   "value": {
+    "inner_half_width": 158,
+    "top_z_beside_helmet": [
+     731,
+     745
+    ],
+    "wall_behind_helmet_x": 1737,
+    "name_label_x": [
+     1763,
+     1784
+    ]
+   },
+   "tag": "scaled",
+   "src": "race_11_left_high.jpg (race car, Las Vegas, solved camera); real heights, about 20 mm"
+  }
+ },
+ "halo": {
+  "top_line_xz": {
+   "value": [
+    [
+     742,
+     644
+    ],
+    [
+     800,
+     702
+    ],
+    [
+     937,
+     825
+    ],
+    [
+     1029,
+     861
+    ],
+    [
+     1121,
+     880
+    ],
+    [
+     1319,
+     827
+    ],
+    [
+     1638,
+     757
+    ],
+    [
+     1865,
+     707
+    ]
+   ],
+   "tag": "scaled",
+   "src": "late_season_side_left_21491.jpg (race car, Abu Dhabi, solved camera), +-12 mm"
+  },
+  "under_line_xz": {
+   "value": [
+    [
+     923,
+     650
+    ],
+    [
+     938,
+     704
+    ],
+    [
+     984,
+     757
+    ],
+    [
+     1098,
+     796
+    ]
+   ],
+   "tag": "scaled",
+   "src": "late_season_side_left_21491.jpg (race car, Abu Dhabi, solved camera), +-12 mm"
+  },
+  "half_widths": {
+   "value": {
+    "outer": 318,
+    "inner": 262,
+    "inner_front_x": 1180,
+    "rear_mount": [
+     1865,
+     300,
+     707
+    ]
+   },
+   "tag": "estimated",
+   "src": "reveal images only: a model that differs from the race car by up to 50 mm"
+  },
+  "fairing": "white body; separate black top cover; short grey/carbon foot shroud from x 742 to 830",
+  "marks": {
+   "value": {
+    "3M": [
+     1312,
+     1394
+    ],
+    "FRONTIERAS": [
+     1414,
+     1562
+    ],
+    "JIM_BEAM": [
+     1442,
+     1556
+    ]
+   },
+   "tag": "scaled",
+   "src": "race2026_top10_onboards 221.5 s (Perez T-camera, solved camera tcam11, rms 7 px at 1080p)",
+   "note": "x range of the marks on the top"
+  }
+ },
+ "mirrors": {
+  "housing_front_outline_xy": {
+   "value": [
+    [
+     1050,
+     462
+    ],
+    [
+     1014,
+     476
+    ],
+    [
+     1002,
+     506
+    ],
+    [
+     1009,
+     540
+    ],
+    [
+     1031,
+     595
+    ],
+    [
+     1064,
+     642
+    ],
+    [
+     1104,
+     674
+    ],
+    [
+     1138,
+     684
+    ]
+   ],
+   "tag": "scaled",
+   "src": "race_11_left_high.jpg (race car, Las Vegas, solved camera) and race2026_top10_onboards 221.5 s (Perez T-camera, solved camera tcam11, rms 7 px at 1080p), both rays combined; about 10 mm"
+  },
+  "glass_plane_xy": {
+   "value": [
+    [
+     1072,
+     472
+    ],
+    [
+     1148,
+     678
+    ]
+   ],
+   "tag": "scaled",
+   "src": "race_11_left_high.jpg (race car, Las Vegas, solved camera) and race2026_top10_onboards 221.5 s (Perez T-camera, solved camera tcam11, rms 7 px at 1080p)"
+  },
+  "glass_z": {
+   "value": [
+    703,
+    756
+   ],
+   "tag": "scaled",
+   "src": "race2026_top10_onboards 221.5 s (Perez T-camera, solved camera tcam11, rms 7 px at 1080p)",
+   "note": "real height above the ground, not the side-photo height"
+  },
+  "housing_top_z": {
+   "value": 775,
+   "tag": "scaled",
+   "src": "race2026_top10_onboards 221.5 s (Perez T-camera, solved camera tcam11, rms 7 px at 1080p)",
+   "note": "real height"
+  },
+  "arm": {
+   "value": {
+    "inner_end": [
+     1017,
+     185,
+     690
+    ],
+    "chord": 84
+   },
+   "tag": "scaled",
+   "src": "triangulated from race_11_left_high.jpg (race car, Las Vegas, solved camera) and race2026_top10_onboards 221.5 s (Perez T-camera, solved camera tcam11, rms 7 px at 1080p); rays miss by 11 to 22 mm"
+  },
+  "stay": "none visible in the T-camera view; the reveal strut was removed",
+  "winglet_behind_mirror": {
+   "value": {
+    "inner_edge": [
+     [
+      1143,
+      526,
+      660
+     ],
+     [
+      1200,
+      535,
+      662
+     ],
+     [
+      1300,
+      575,
+      667
+     ],
+     [
+      1400,
+      641,
+      658
+     ],
+     [
+      1446,
+      687,
+      649
+     ]
+    ],
+    "outer_edge": [
+     [
+      1143,
+      611,
+      666
+     ],
+     [
+      1200,
+      616,
+      667
+     ],
+     [
+      1300,
+      649,
+      674
+     ],
+     [
+      1400,
+      680,
+      660
+     ],
+     [
+      1446,
+      693,
+      649
+     ]
+    ]
+   },
+   "tag": "scaled",
+   "src": "race_11_left_high.jpg (race car, Las Vegas, solved camera) and race2026_top10_onboards 221.5 s (Perez T-camera, solved camera tcam11, rms 7 px at 1080p); flat carbon blade about 40 mm above the sidepod shoulder. Its two short posts are assumed"
+  },
+  "colour": "white housing, thin black rim, black IFS mark, slim lamp on the outer front"
+ },
+ "front_wing": {
+  "elements": 3,
+  "span_profiles": {
+   "value": 1350,
+   "tag": "measured",
+   "src": "REG: research/cars/regs/regs2026.json"
+  },
+  "span_footplates": {
+   "value": 1796,
+   "tag": "scaled",
+   "src": "floor_plan_mat.jpg (real launch car, 1:1 mat, solved plane), +-12 mm (it reads the tyres 12 mm per side too wide)",
+   "note": "regulation maximum 1800"
+  },
+  "nose_attachment": {
+   "value": "two short carbon pylons from the nose underside to the mainplane, x -1195..-1060, out to y 147",
+   "tag": "estimated",
+   "src": "reveal images only: a model that differs from the race car by up to 50 mm"
+  },
+  "elements_plan": {
+   "value": {
+    "e1_LE": [
+     [
+      -1218,
+      107
+     ],
+     [
+      -1163,
+      247
+     ],
+     [
+      -1123,
+      344
+     ],
+     [
+      -1078,
+      480
+     ],
+     [
+      -1030,
+      622
+     ]
+    ],
+    "e1_TE": [
+     [
+      -992,
+      155
+     ],
+     [
+      -954,
+      260
+     ],
+     [
+      -903,
+      344
+     ],
+     [
+      -838,
+      563
+     ]
+    ],
+    "e2_LE": [
+     [
+      -971,
+      150
+     ],
+     [
+      -927,
+      291
+     ],
+     [
+      -890,
+      374
+     ],
+     [
+      -770,
+      594
+     ]
+    ],
+    "e2_TE": [
+     [
+      -839,
+      155
+     ],
+     [
+      -778,
+      317
+     ],
+     [
+      -748,
+      366
+     ],
+     [
+      -667,
+      531
+     ]
+    ],
+    "e3_LE": [
+     [
+      -820,
+      150
+     ],
+     [
+      -767,
+      293
+     ],
+     [
+      -728,
+      362
+     ],
+     [
+      -646,
+      539
+     ]
+    ],
+    "e3_TE": [
+     [
+      -739,
+      161
+     ],
+     [
+      -697,
+      244
+     ],
+     [
+      -641,
+      330
+     ],
+     [
+      -574,
+      441
+     ],
+     [
+      -512,
+      516
+     ]
+    ]
+   },
+   "tag": "scaled",
+   "src": "race_11_left_high.jpg (race car, Las Vegas, solved camera): both sides of the car, each line at its own assumed height; about 20 mm"
+  },
+  "elements_z": {
+   "value": {
+    "e1_LE_inner": 112,
+    "e1_LE_at_endplate": 205,
+    "e2_LE": [
+     144,
+     208
+    ],
+    "e3_LE": [
+     184,
+     210
+    ]
+   },
+   "tag": "estimated",
+   "src": "only e1_LE_at_endplate is triangulated (left and right corner in race_11_left_high.jpg (race car, Las Vegas, solved camera), rays miss by 32 mm); the rest from reveal images",
+   "note": "sections (thickness, camber) were never measured"
+  },
+  "endplate_outline_xz": {
+   "value": [
+    [
+     -1040,
+     117
+    ],
+    [
+     -1023,
+     245
+    ],
+    [
+     -829,
+     352
+    ],
+    [
+     -738,
+     371
+    ],
+    [
+     -487,
+     370
+    ],
+    [
+     -426,
+     107
+    ],
+    [
+     -1025,
+     87
+    ]
+   ],
+   "tag": "scaled",
+   "src": "late_season_side_left_21491.jpg (race car, Abu Dhabi, solved camera), +-12 mm"
+  },
+  "endplate_y": {
+   "value": 680,
+   "tag": "estimated",
+   "src": "floor_plan_mat.jpg shows the launch car; this part was updated during the season"
+  },
+  "footplate_side": {
+   "value": {
+    "x": [
+     -997,
+     -360
+    ],
+    "z": [
+     75,
+     105
+    ]
+   },
+   "tag": "scaled",
+   "src": "late_season_side_left_21491.jpg (race car, Abu Dhabi, solved camera), +-12 mm"
+  },
+  "footplate_shape": {
+   "value": "flat plate with a raised outboard tunnel and scalloped rear edge",
+   "tag": "estimated",
+   "src": "floor_plan_mat.jpg shows the launch car; this part was updated during the season"
+  },
+  "diveplane": {
+   "value": {
+    "x": [
+     -859,
+     -740
+    ],
+    "y": [
+     640,
+     900
+    ],
+    "z": 245
+   },
+   "tag": "estimated",
+   "src": "reveal images only: a model that differs from the race car by up to 50 mm"
+  },
+  "flap_motion": {
+   "value": {
+    "moving": "elements 2 and 3 together",
+    "hinge_xz": [
+     -560,
+     340
+    ],
+    "hinge_y": 565,
+    "open_deg": -20,
+    "direction": "trailing edge drops"
+   },
+   "tag": "estimated",
+   "src": "estimate: the angle that flattens elements 2 and 3 of this wing"
+  },
+  "endplate_top_xz": {
+   "value": [
+    [
+     -1018,
+     252
+    ],
+    [
+     -930,
+     289
+    ],
+    [
+     -829,
+     336
+    ],
+    [
+     -738,
+     383
+    ],
+    [
+     -600,
+     392
+    ],
+    [
+     -471,
+     396
+    ]
+   ],
+   "tag": "scaled",
+   "src": "left and right plate in race_11_left_high.jpg (race car, Las Vegas, solved camera), averaged; real heights",
+   "note": "the plate leans inwards by 86 mm towards the top"
+  }
+ },
+ "rear_wing": {
+  "elements": 3,
+  "span": {
+   "value": 1136,
+   "tag": "scaled",
+   "src": "floor_plan_mat.jpg (real launch car, 1:1 mat, solved plane), +-12 mm (it reads the tyres 12 mm per side too wide)",
+   "note": "endplate faces y 568"
+  },
+  "mainplane": {
+   "value": {
+    "LE_x": 3568,
+    "LE_xz_centre": [
+     3568,
+     865
+    ],
+    "TE_x": 3851,
+    "form": "spoon: centre LE about 45 mm lower than the tips"
+   },
+   "tag": "estimated",
+   "src": "reveal images only: a model that differs from the race car by up to 50 mm"
+  },
+  "flap": {
+   "value": {
+    "x": [
+     3851,
+     4018
+    ],
+    "z": [
+     860,
+     908
+    ],
+    "split_x": 3965
+   },
+   "tag": "estimated",
+   "src": "reveal images only: a model that differs from the race car by up to 50 mm"
+  },
+  "top_z": {
+   "value": 908,
+   "tag": "scaled",
+   "src": "late_season_side_left_21491.jpg (race car, Abu Dhabi, solved camera), +-12 mm",
+   "note": "regulation box top 935"
+  },
+  "flap_mechanism": {
+   "value": {
+    "type": "conventional: the flap leading edge lifts, the trailing edge stays",
+    "hinge_xz": [
+     4005,
+     900
+    ],
+    "drive": "one central pod on the mainplane; a link pulls a plate at the flap leading edge",
+    "open_deg": "shared default"
+   },
+   "tag": "estimated",
+   "src": "layout read from the linkage in rear_wing_actuator_bare.jpg; no photo of the open flap found"
+  },
+  "pod_outline_xz": {
+   "value": [
+    [
+     3589,
+     874
+    ],
+    [
+     3633,
+     925
+    ],
+    [
+     3727,
+     965
+    ],
+    [
+     3841,
+     981
+    ],
+    [
+     3821,
+     871
+    ]
+   ],
+   "tag": "scaled",
+   "src": "late_season_side_left_21491.jpg (race car, Abu Dhabi, solved camera), +-12 mm"
+  },
+  "pod_half_width": {
+   "value": 30,
+   "tag": "estimated",
+   "src": "judged by eye from photos, no calibration"
+  },
+  "flap_winglet": {
+   "value": {
+    "x": [
+     4025,
+     4142
+    ],
+    "z": [
+     904,
+     908
+    ]
+   },
+   "tag": "scaled",
+   "src": "late_season_side_left_21491.jpg (race car, Abu Dhabi, solved camera), +-12 mm"
+  },
+  "flap_winglet_width": {
+   "value": 90,
+   "tag": "estimated",
+   "src": "judged by eye from photos, no calibration"
+  },
+  "endplate_outline_xz": {
+   "value": [
+    [
+     3575,
+     870
+    ],
+    [
+     3612,
+     891
+    ],
+    [
+     4120,
+     893
+    ],
+    [
+     4159,
+     929
+    ],
+    [
+     4160,
+     720
+    ],
+    [
+     4121,
+     712
+    ],
+    [
+     4078,
+     572
+    ],
+    [
+     4042,
+     334
+    ],
+    [
+     3763,
+     347
+    ],
+    [
+     3719,
+     530
+    ],
+    [
+     3579,
+     708
+    ]
+   ],
+   "tag": "scaled",
+   "src": "late_season_side_left_21491.jpg (race car, Abu Dhabi, solved camera), +-12 mm"
+  },
+  "endplate_taper": {
+   "value": [
+    [
+     4136,
+     468,
+     620
+    ],
+    [
+     4042,
+     360,
+     334
+    ]
+   ],
+   "tag": "estimated",
+   "src": "race_11_rear_direct.jpg by eye"
+  },
+  "light_strip": {
+   "value": {
+    "x": [
+     4120,
+     4160
+    ],
+    "z": [
+     765,
+     893
+    ]
+   },
+   "tag": "scaled",
+   "src": "late_season_side_left_21491.jpg (race car, Abu Dhabi, solved camera), +-12 mm"
+  },
+  "pylons": {
+   "value": {
+    "type": "twin pylons under the mainplane",
+    "y": [
+     75,
+     105
+    ],
+    "x": [
+     3435,
+     3630
+    ]
+   },
+   "tag": "estimated",
+   "src": "reveal images only: a model that differs from the race car by up to 50 mm"
+  },
+  "beam_wing": "none (regulations)"
+ },
+ "floor": {
+  "edge_plan": {
+   "value": [
+    [
+     1345,
+     742
+    ],
+    [
+     1400,
+     752
+    ],
+    [
+     1500,
+     757
+    ],
+    [
+     1800,
+     750
+    ],
+    [
+     2000,
+     742
+    ],
+    [
+     2500,
+     724
+    ],
+    [
+     3065,
+     705
+    ]
+   ],
+   "tag": "estimated",
+   "src": "floor_plan_mat.jpg shows the launch car; this part was updated during the season"
+  },
+  "edge_slots": {
+   "value": [
+    [
+     [
+      2520,
+      724
+     ],
+     [
+      2780,
+      640
+     ]
+    ],
+    [
+     [
+      2575,
+      722
+     ],
+     [
+      2890,
+      655
+     ]
+    ],
+    [
+     [
+      2750,
+      713
+     ],
+     [
+      3050,
+      705
+     ]
+    ]
+   ],
+   "tag": "estimated",
+   "src": "floor_plan_mat.jpg shows the launch car; this part was updated during the season"
+  },
+  "stay": {
+   "value": [
+    [
+     2842,
+     430,
+     390
+    ],
+    [
+     2790,
+     640,
+     110
+    ]
+   ],
+   "tag": "scaled",
+   "src": "race_11_left_high.jpg and race_11_rear34_left.jpg (race car, Las Vegas, solved cameras), +-20 mm"
+  },
+  "floor_board_outline_xz": {
+   "value": [
+    [
+     642,
+     467
+    ],
+    [
+     1005,
+     468
+    ],
+    [
+     1040,
+     425
+    ],
+    [
+     1108,
+     381
+    ],
+    [
+     1395,
+     240
+    ],
+    [
+     1439,
+     170
+    ],
+    [
+     642,
+     163
+    ]
+   ],
+   "tag": "scaled",
+   "src": "late_season_side_left_21491.jpg (race car, Abu Dhabi, solved camera), +-12 mm"
+  },
+  "floor_board_y": {
+   "value": [
+    868,
+    732
+   ],
+   "tag": "estimated",
+   "src": "floor_plan_mat.jpg shows the launch car; this part was updated during the season"
+  },
+  "diffuser_end_x": {
+   "value": 3700,
+   "tag": "estimated",
+   "src": "floor_plan_mat.jpg shows the launch car; this part was updated during the season"
+  },
+  "crash_structure": {
+   "value": {
+    "x_end": 4148,
+    "z": [
+     221,
+     388
+    ]
+   },
+   "tag": "scaled",
+   "src": "late_season_side_left_21491.jpg (race car, Abu Dhabi, solved camera), +-12 mm"
+  },
+  "rear_light": {
+   "value": "oval ring of LEDs, 60 x 110",
+   "tag": "estimated",
+   "src": "judged by eye from photos, no calibration"
+  }
+ },
+ "suspension": {
+  "front": {
+   "value": {
+    "type": "pullrod",
+    "rod": "outboard top (z about 480, y 540) to inboard low (z about 230, y 200)",
+    "upper_wishbone": "front leg at x -10..77 meets the chassis at z 525; rear leg runs back and down to x 524..650, z 430",
+    "track_rod": "x -100, in line with and ahead of the upper front leg"
+   },
+   "tag": "estimated",
+   "src": "race_77_front34.jpg by eye; The Race (Gary Anderson); PlanetF1",
+   "note": "hidden inboard points were never measured"
+  },
+  "rear": {
+   "value": {
+    "type": "pushrod",
+    "arms": "high, closely stacked faired arms"
+   },
+   "tag": "estimated",
+   "src": "The Race (Gary Anderson)",
+   "note": "PlanetF1 lists pullrod; race stills do not settle it"
+  }
+ },
+ "wheels": {
+  "ring_diameters": {
+   "value": {
+    "outer": 446,
+    "inner": 312
+   },
+   "tag": "scaled",
+   "src": "late_season_side_left_21491.jpg (race car, Abu Dhabi, solved camera), +-12 mm"
+  },
+  "front_ring_mark": {
+   "value": {
+    "diameter": 125,
+    "line": 12
+   },
+   "tag": "estimated",
+   "src": "judged by eye from photos, no calibration"
+  },
+  "look": "plain matte white annulus; front: closed dark carbon dish, thin yellow-green ring, red hub, yellow nut; rear: open centre, dark grey five-spoke rim, red hub ring, yellow nut"
+ },
+ "colours": {
+  "note": "picked by eye from photos under coloured or studio light",
+  "white_base": {
+   "value": {
+    "hex": "#eef0f5",
+    "finish": "pearl satin, clearcoat, faint blue-silver shift"
+   },
+   "tag": "estimated"
+  },
+  "wheel_ring": {
+   "value": {
+    "hex": "#f4f4f4",
+    "finish": "matte"
+   },
+   "tag": "estimated"
+  },
+  "graphic": {
+   "value": {
+    "magenta": "#e0218a",
+    "pink": "#f58fc8",
+    "violet": "#7a3fd0",
+    "blue": "#3a63d8",
+    "cyan": "#5cc6e8",
+    "amber": "#ffb84a",
+    "yellow": "#f3ee5a",
+    "trace": "#ffffff"
+   },
+   "tag": "estimated",
+   "src": "reveal_graphic_detail.jpg"
+  },
+  "carbon": {
+   "value": {
+    "hex": "#15171a",
+    "finish": "2x2 twill, satin; gloss on the undercut"
+   },
+   "tag": "estimated"
+  },
+  "black_marks": {
+   "value": "#0b0b0d",
+   "tag": "estimated"
+  },
+  "tommy_navy": {
+   "value": "#14204a",
+   "tag": "estimated"
+  },
+  "tommy_red": {
+   "value": "#e2131a",
+   "tag": "estimated"
+  },
+  "E_red": {
+   "value": "#d3121f",
+   "tag": "estimated"
+  },
+  "jack_ring": {
+   "value": "#d9f21a",
+   "tag": "estimated"
+  },
+  "nut_yellow": {
+   "value": "#e3ea1e",
+   "tag": "estimated"
+  },
+  "usa_gradient": {
+   "value": [
+    "#d8262c",
+    "#ffffff",
+    "#1c2250"
+   ],
+   "tag": "estimated",
+   "note": "left of the car red, to white, to navy"
+  }
+ },
+ "livery": {
+  "one_off": true,
+  "name": "Las Vegas \"translucent\" livery",
+  "symmetric_left_right": true,
+  "differences": [
+   "halo cover text: JIM BEAM on the right side; 3M and FRONTIERAS on the left",
+   "round battery/ES safety sticker on the left of the chassis top only",
+   "lettering reads correctly on both sides (not mirrored)"
+  ],
+  "graphics": "mirrored across the centreline"
+ },
+ "video_evidence": {
+  "rear_view": "race_11_rear_direct.jpg (lap 19): white tail with the graphic wraps two black channels, one each side of the central keel; single exhaust in a black central opening; endplates taper inwards below the wing; flap rear is red (car left) to white to navy with halftone fades",
+  "t_camera_11": "black on Perez, confirmed in the race",
+  "cockpit": "white cockpit sides carry JIM BEAM on forward faces beside the helmet; carbon dash panel; black gloves with a white print; cream-white race suit with the graphic on legs and inner arms",
+  "halo_from_above": "black top cover over the whole arch, white outer lower edge",
+  "fia_las_vegas_sheet": "No updates for this event",
+  "turn_14_rear": "race2026_tsn_extended 372.7 s: vertical black plate on the flap, two leaning pylons, bent single exhaust above the crash box, oval rear light with a ring of LEDs, two oval cooling exits. The car is damaged and nose-down, so no heights were taken from it."
+ },
+ "drivers": {
+  "11": {
+   "name": "Sergio Perez",
+   "t_cam": "black",
+   "helmet": "helmet_11.svg"
+  },
+  "77": {
+   "name": "Valtteri Bottas",
+   "t_cam": "yellow",
+   "helmet": "helmet_77.svg"
+  }
+ },
+ "recognisable_features": [
+  "white car with a magenta-violet circuit-board glow on the engine cover, sidepods and chassis top",
+  "huge black TWG + diamond across the sidepod",
+  "bare black carbon lower half and a dark falling channel between white sidepod and engine cover",
+  "stepped black fin with the white Cadillac crest",
+  "plain white wheel rings with a dark centre (yellow-green ring at the front)",
+  "long white nose with a vertical stack of black sponsor marks and the red/navy Tommy flag",
+  "rear flap: CADILLAC on the front, USA on red-white-navy at the back",
+  "black floor board with white JIM BEAM",
+  "shark-fin actuator pod on the rear wing",
+  "white halo with a black top cover"
+ ]
+}

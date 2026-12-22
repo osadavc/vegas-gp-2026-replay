@@ -1,0 +1,142 @@
+{
+ "base": "#eef0f5",
+ "bias": {
+  "halo": {
+   "top": 2.4,
+   "front": 0.8
+  }
+ },
+ "drivers": {
+  "11": {
+   "code": "PER",
+   "helmet_base": "#07070a"
+  },
+  "77": {
+   "code": "BOT",
+   "helmet_base": "#d3d6d9"
+  }
+ },
+ "parts": {
+  "halo": {
+   "base": "#eef0f5"
+  },
+  "fin": {
+   "base": "#0e0f12"
+  },
+  "board_*": {
+   "base": "#0c0d10"
+  },
+  "fw*": {
+   "base": "#0e0f12"
+  },
+  "fw_endplate_*": {
+   "base": "#0e0f12"
+  },
+  "fw_footplate_*": {
+   "base": "#111316"
+  },
+  "fw_diveplane_*": {
+   "base": "#0e0f12"
+  },
+  "rw*": {
+   "base": "#0e0f12"
+  },
+  "rw_endplate_*": {
+   "base": "#0e0f12"
+  },
+  "mirror_*": {
+   "base": "#eef0f5"
+  },
+  "cover": {
+   "base": "#ffffff",
+   "finish": [
+    0.55,
+    0.0
+   ]
+  },
+  "jack_ring": {
+   "base": "#d9f21a"
+  },
+  "nut_cap": {
+   "base": "#e3ea1e"
+  },
+  "headrest": {
+   "base": "#eef0f5",
+   "general": true
+  }
+ },
+ "finish": {
+  "#0e0f12": [
+   0.38,
+   0.0
+  ],
+  "#111316": [
+   0.45,
+   0.0
+  ],
+  "#0c0d10": [
+   0.42,
+   0.0
+  ],
+  "#eef0f5": [
+   0.27,
+   0.06
+  ]
+ },
+ "decals": [
+  {
+   "file": "decal_cover_L.svg",
+   "at": [
+    2393.25,
+    203,
+    728.7
+   ],
+   "dir": [
+    0,
+    0.7071,
+    0.7071
+   ],
+   "up": [
+    0,
+    -0.7071,
+    0.7071
+   ],
+   "size": [
+    1633.5,
+    640.656
+   ],
+   "parts": [
+    "body"
+   ],
+   "depth": 190,
+   "min_facing": 0.26
+  },
+  {
+   "file": "decal_cover_R.svg",
+   "at": [
+    2393.25,
+    -203,
+    728.7
+   ],
+   "dir": [
+    0,
+    -0.7071,
+    0.7071
+   ],
+   "up": [
+    0,
+    0.7071,
+    0.7071
+   ],
+   "size": [
+    1633.5,
+    640.656
+   ],
+   "parts": [
+    "body"
+   ],
+   "depth": 190,
+   "min_facing": 0.26
+  }
+ ]
+}

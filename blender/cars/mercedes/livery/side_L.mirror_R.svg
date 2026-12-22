@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="950 -800 300 150" width="300mm" height="150mm">
+<rect x="950" y="-800" width="300" height="150" fill="#08090B" data-finish="gloss"/>
+<g id="petronas_drop" transform="translate(1060 -722) rotate(0) scale(0.4400 0.4400) translate(-42 -50)"><path d="M36 0H90L62 40A36 36 0 1 1 5 46Z" fill="#F1F1EE" stroke="#F1F1EE" stroke-width="7" stroke-linejoin="round"/><path d="M36 0H90L60 42A34 34 0 1 1 6 45Z" fill="#00C29C" data-finish="gloss"/><path d="M42 9H75L57 34Z" fill="#F1F1EE" data-finish="decal-gloss"/><path d="M38 16L58 49A25 25 0 1 1 15 49Z" fill="#F1F1EE" data-finish="decal-gloss"/><circle cx="36.500" cy="66" r="18.500" fill="#00C29C" data-finish="gloss"/></g>
+</svg>

@@ -1,0 +1,510 @@
+{
+ "base": "#0b0c0f",
+ "drivers": {
+  "1": {
+   "code": "NOR"
+  },
+  "81": {
+   "code": "PIA"
+  }
+ },
+ "parts": {
+  "chassis": {
+   "general": true
+  },
+  "headrest": {
+   "base": "#0b0c0f",
+   "views": []
+  },
+  "cover": {
+   "base": "#0b0c0f"
+  },
+  "mirror_blade_*": {
+   "base": "#0b0c0f"
+  },
+  "dash_hood": {
+   "base": "#0b0c0f"
+  },
+  "hub_ring": {
+   "base": "#d3f01e",
+   "views": []
+  },
+  "light_plate": {
+   "base": "#ff7a20"
+  },
+  "rw_actuator": {
+   "base": "#0b0c0f",
+   "views": []
+  },
+  "cockpit_lip": {
+   "base": "#0b0c0f",
+   "views": []
+  },
+  "halo": {
+   "base": "#0b0c0f",
+   "views": []
+  },
+  "halo_plate": {
+   "base": "#0b0c0f",
+   "views": []
+  },
+  "deck_*": {
+   "base": "#0b0c0f",
+   "views": [
+    "top"
+   ]
+  },
+  "board81_red_*": {
+   "base": "#c8161c",
+   "views": []
+  },
+  "board1_*": {
+   "base": "#0b0c0f"
+  },
+  "board81_?": {
+   "base": "#0b0c0f"
+  },
+  "mirror_*": {
+   "base": "#0b0c0f"
+  },
+  "fw_footplate_*": {
+   "base": "#0b0c0f"
+  },
+  "fw_diveplane_*": {
+   "base": "#0b0c0f",
+   "views": []
+  },
+  "board_*": {
+   "base": "#0b0c0f"
+  },
+  "*endplate_*": {
+   "base": "#0b0c0f"
+  },
+  "rw_tip_*": {
+   "base": "#0b0c0f",
+   "views": []
+  },
+  "inlet_lip_*": {
+   "base": "#0b0c0f",
+   "views": []
+  },
+  "rw1": {
+   "base": "#0b0c0f"
+  },
+  "rw2": {
+   "base": "#0b0c0f"
+  }
+ },
+ "finish": {
+  "#0b0c0f": [
+   0.36,
+   0
+  ],
+  "#ff7a20": [
+   0.3,
+   0.08
+  ],
+  "#1a7c9f": [
+   0.3,
+   0.05
+  ],
+  "#1e1168": [
+   0.32,
+   0.05
+  ]
+ },
+ "decals": [
+  {
+   "file": "decal_mc.svg",
+   "size": [
+    118,
+    66
+   ],
+   "parts": [
+    "halo"
+   ],
+   "at": [
+    905,
+    0,
+    858
+   ],
+   "dir": [
+    -0.8,
+    0,
+    0.6
+   ],
+   "up": [
+    0.6,
+    0,
+    0.8
+   ]
+  },
+  {
+   "file": "decal_abbvie_l.svg",
+   "size": [
+    104,
+    36
+   ],
+   "parts": [
+    "halo"
+   ],
+   "at": [
+    1108,
+    216,
+    862
+   ],
+   "dir": [
+    -0.8,
+    0.6,
+    0.1
+   ]
+  },
+  {
+   "file": "decal_okta_l.svg",
+   "size": [
+    124,
+    34
+   ],
+   "parts": [
+    "halo"
+   ],
+   "at": [
+    1552,
+    320,
+    770
+   ],
+   "dir": [
+    0.1,
+    0.85,
+    0.5
+   ],
+   "up": [
+    -0.13,
+    0,
+    1
+   ]
+  },
+  {
+   "file": "decal_iron_l.svg",
+   "size": [
+    160,
+    22
+   ],
+   "parts": [
+    "halo"
+   ],
+   "at": [
+    1327,
+    318,
+    818
+   ],
+   "dir": [
+    0,
+    1,
+    0.2
+   ],
+   "up": [
+    0.18,
+    0,
+    1
+   ]
+  },
+  {
+   "file": "decal_drop_l.svg",
+   "size": [
+    150,
+    44
+   ],
+   "parts": [
+    "rw_actuator"
+   ],
+   "at": [
+    3531,
+    24,
+    968
+   ],
+   "dir": [
+    0,
+    1,
+    0.1
+   ],
+   "up": [
+    -0.12,
+    0,
+    1
+   ],
+   "depth": 26
+  },
+  {
+   "file": "decal_abbvie_r.svg",
+   "size": [
+    104,
+    36
+   ],
+   "parts": [
+    "halo"
+   ],
+   "at": [
+    1108,
+    -216,
+    862
+   ],
+   "dir": [
+    -0.8,
+    -0.6,
+    0.1
+   ]
+  },
+  {
+   "file": "decal_okta_r.svg",
+   "size": [
+    124,
+    34
+   ],
+   "parts": [
+    "halo"
+   ],
+   "at": [
+    1552,
+    -320,
+    770
+   ],
+   "dir": [
+    0.1,
+    -0.85,
+    0.5
+   ],
+   "up": [
+    -0.13,
+    0,
+    1
+   ]
+  },
+  {
+   "file": "decal_iron_r.svg",
+   "size": [
+    160,
+    22
+   ],
+   "parts": [
+    "halo"
+   ],
+   "at": [
+    1327,
+    -318,
+    818
+   ],
+   "dir": [
+    0,
+    -1,
+    0.2
+   ],
+   "up": [
+    0.18,
+    0,
+    1
+   ]
+  },
+  {
+   "file": "decal_drop_r.svg",
+   "size": [
+    150,
+    44
+   ],
+   "parts": [
+    "rw_actuator"
+   ],
+   "at": [
+    3531,
+    -24,
+    968
+   ],
+   "dir": [
+    0,
+    -1,
+    0.1
+   ],
+   "up": [
+    -0.12,
+    0,
+    1
+   ],
+   "depth": 26
+  },
+  {
+   "file": "decal_dpw.svg",
+   "size": [
+    300,
+    150
+   ],
+   "parts": [
+    "halo_plate"
+   ],
+   "at": [
+    1118,
+    151,
+    881
+   ],
+   "dir": [
+    0.2,
+    0,
+    1
+   ],
+   "up": [
+    -0.83,
+    0.557,
+    0
+   ]
+  },
+  {
+   "file": "decal_gemini.svg",
+   "size": [
+    130,
+    34
+   ],
+   "parts": [
+    "halo_plate"
+   ],
+   "at": [
+    1111,
+    -143,
+    884
+   ],
+   "dir": [
+    0.2,
+    0,
+    1
+   ],
+   "up": [
+    -0.82,
+    -0.566,
+    0
+   ]
+  },
+  {
+   "file": "decal_deloitte.svg",
+   "size": [
+    134,
+    32
+   ],
+   "parts": [
+    "halo"
+   ],
+   "at": [
+    1216,
+    224,
+    842
+   ],
+   "dir": [
+    0.48,
+    -0.86,
+    0.18
+   ],
+   "up": [
+    -0.03,
+    0.19,
+    0.98
+   ]
+  },
+  {
+   "file": "decal_airwallex.svg",
+   "size": [
+    150,
+    30
+   ],
+   "parts": [
+    "halo"
+   ],
+   "at": [
+    1348,
+    264,
+    825
+   ],
+   "dir": [
+    0.22,
+    -0.65,
+    0.73
+   ],
+   "up": [
+    -0.04,
+    0.74,
+    0.67
+   ]
+  },
+  {
+   "file": "decal_cisco.svg",
+   "size": [
+    116,
+    32
+   ],
+   "parts": [
+    "halo"
+   ],
+   "at": [
+    1204,
+    -216,
+    839
+   ],
+   "dir": [
+    0.51,
+    0.86,
+    0.07
+   ],
+   "up": [
+    0.07,
+    -0.12,
+    0.99
+   ]
+  },
+  {
+   "file": "decal_ecolab.svg",
+   "size": [
+    126,
+    34
+   ],
+   "parts": [
+    "halo"
+   ],
+   "at": [
+    1336,
+    -258,
+    823
+   ],
+   "dir": [
+    0.21,
+    0.75,
+    0.62
+   ],
+   "up": [
+    -0.1,
+    -0.62,
+    0.78
+   ]
+  },
+  {
+   "file": "decal_velo.svg",
+   "size": [
+    146,
+    22
+   ],
+   "parts": [
+    "halo"
+   ],
+   "at": [
+    1088,
+    7,
+    858
+   ],
+   "dir": [
+    0.98,
+    0,
+    0.2
+   ],
+   "up": [
+    -0.2,
+    0,
+    0.98
+   ]
+  }
+ ]
+}

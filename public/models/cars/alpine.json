@@ -1,0 +1,59 @@
+{
+ "team": "alpine",
+ "name": "Alpine A526",
+ "lods": [
+  {
+   "file": "alpine_lod0.glb",
+   "maxDistance": 28
+  },
+  {
+   "file": "alpine_lod1.glb",
+   "maxDistance": 130
+  },
+  {
+   "file": "alpine_lod2.glb",
+   "maxDistance": 100000
+  }
+ ],
+ "wheelbase": 3.4,
+ "length": 5.437,
+ "width": 1.896,
+ "height": 1.148,
+ "tyreRadiusFront": 0.3525,
+ "tyreRadiusRear": 0.355,
+ "drivers": {
+  "10": {
+   "livery": "alpine_10_livery.webp",
+   "liverySmall": "alpine_10_livery_1k.webp",
+   "tcam": "black",
+   "helmet": "alpine_10_helmet.webp"
+  },
+  "43": {
+   "livery": "alpine_43_livery.webp",
+   "liverySmall": "alpine_43_livery_1k.webp",
+   "tcam": "yellow",
+   "helmet": "alpine_43_helmet.webp"
+  }
+ },
+ "colors": {
+  "primary": "#ee76bd",
+  "secondary": "#0562b4",
+  "accent": "#081c66",
+  "halo": "#ee76bd"
+ },
+ "sources": [
+  "research/cars/alpine/dossier.md",
+  "Las Vegas 2026 photos and broadcast stills listed in research/cars/alpine/photos/photos.csv",
+  "research/cars/regs/regs2026.json"
+ ],
+ "approximations": [
+  "Dimensions scaled from photos with solved cameras, about 10 to 25 mm",
+  "Underfloor, inner ducts and rear suspension pick-up points estimated",
+  "Flap angles in straight mode estimated from one photo",
+  "Front wing heights from one front photo, positions along the car from one overhead photo, about 25 mm",
+  "Plan width of the cockpit surround and of the side boards estimated",
+  "The wide wordmark behind the halo foot and the plate on the halo centre are drawn from unclear photos",
+  "Sides of the helmets that no photo shows are mirrored",
+  "Both drivers wear pink gloves; only Colapinto's are clear in a picture"
+ ]
+}

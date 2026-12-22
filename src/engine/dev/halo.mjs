@@ -1,0 +1,9 @@
+// Where the halo post, wheel display and eye sit on a model: node src/engine/dev/halo.mjs demo
+import { NodeIO } from '@gltf-transform/core'; import { ALL_EXTENSIONS } from '@gltf-transform/extensions'; import { MeshoptDecoder } from 'meshoptimizer';
+await MeshoptDecoder.ready; const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
+const doc = await io.read(`public/models/cars/${process.argv[2] ?? 'demo'}_lod0.glb`); const mul = (m, p) => [m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12], m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13], m[2]*p[0]+m[6]*p[1]+m[10]*p[2]+m[14]];
+const all = []; for (const n of doc.getRoot().listNodes()) { const mesh = n.getMesh(); if (!mesh) continue; const w = n.getWorldMatrix(); for (const pr of mesh.listPrimitives()) { const a = pr.getAttribute('POSITION'), q = [], mat = pr.getMaterial()?.getName(); for (let i = 0; i < a.getCount(); i++) all.push([...mul(w, a.getElement(i, q)), n.getName(), mat]); } }
+const box = (f) => { const p = all.filter(f); if (!p.length) return 'none'; return [0, 1, 2].map((k) => Math.min(...p.map((v) => v[k])).toFixed(3) + '..' + Math.max(...p.map((v) => v[k])).toFixed(3)).join('  ') + `  (${p.length}) ` + [...new Set(p.map((v) => v[3]))].slice(0, 6).join(','); };
+console.log('nodes with halo:', [...new Set(all.map((v) => v[3]))].filter((n) => /halo/i.test(n)).join(',') || '-');
+for (let y = 0.66; y < 0.94; y += 0.03) console.log('centre |x|<.035, z .6..1.3, y', y.toFixed(2), box((v) => Math.abs(v[0]) < 0.035 && v[1] >= y && v[1] < y + 0.03 && v[2] > 0.6 && v[2] < 1.3 && !/steering|display|driver|wheel/.test(v[3])));
+console.log('display', box((v) => v[4] === 'M_Display')); console.log('eye', doc.getRoot().listNodes().find((n) => n.getName() === 'cam_visor').getWorldTranslation());

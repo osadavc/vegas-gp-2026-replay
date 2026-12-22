@@ -1,0 +1,1 @@
+{"name": "paddock", "chunks": [{"file": "paddock_gear.glb", "priority": 0, "receiveShadow": false, "viewDistance": 900}, {"file": "paddock_main.glb", "priority": 0, "receiveShadow": true}, {"file": "trackside_main.glb", "priority": 1, "receiveShadow": false}]}

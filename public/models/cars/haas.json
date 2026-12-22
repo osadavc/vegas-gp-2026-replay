@@ -1,0 +1,61 @@
+{
+ "team": "haas",
+ "name": "TGR Haas F1 Team VF-26",
+ "lods": [
+  {
+   "file": "haas_lod0.glb",
+   "maxDistance": 28
+  },
+  {
+   "file": "haas_lod1.glb",
+   "maxDistance": 130
+  },
+  {
+   "file": "haas_lod2.glb",
+   "maxDistance": 100000
+  }
+ ],
+ "wheelbase": 3.4,
+ "length": 5.447,
+ "width": 1.896,
+ "height": 1.144,
+ "tyreRadiusFront": 0.3525,
+ "tyreRadiusRear": 0.355,
+ "drivers": {
+  "87": {
+   "livery": "haas_87_livery.webp",
+   "liverySmall": "haas_87_livery_1k.webp",
+   "tcam": "yellow",
+   "helmet": "haas_87_helmet.webp"
+  },
+  "51": {
+   "livery": "haas_51_livery.webp",
+   "liverySmall": "haas_51_livery_1k.webp",
+   "tcam": "black",
+   "helmet": "haas_51_helmet.webp"
+  }
+ },
+ "colors": {
+  "primary": "#f4f5f6",
+  "secondary": "#141416",
+  "accent": "#e01a22",
+  "halo": "#f4f5f6"
+ },
+ "sources": [
+  "research/cars/haas/spec.json",
+  "research/cars/haas/dossier.md",
+  "research/cars/haas/photos/photos.csv",
+  "research/cars/regs/regs2026.md"
+ ],
+ "approximations": [
+  "Underfloor, diffuser and the undercut behind the floor boards were never measured",
+  "Wing sections were never measured, only their edges",
+  "Suspension pickup points along the car are assumed; heights come from one front photo",
+  "Opening angles of the wing flaps are assumed",
+  "Stripe ledge on the engine cover: two photo solutions differ by up to 30 mm",
+  "Rear view built from Miami photos and Las Vegas video; the red HAAS on the back of the flaps is scaled down to the lower Las Vegas wing",
+  "Dive plane on the front endplate: position from photos 04 and 20 (car 87); a practice photo of car 51 shows it higher and further forward",
+  "The fairing over the halo legs is shaped by eye from photos 01 and 20",
+  "Bearman's helmet: the fine black ornament and the lower half are simplified; the rear of both helmets was only seen from the T-camera"
+ ]
+}

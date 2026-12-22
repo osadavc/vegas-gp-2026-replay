@@ -1,0 +1,59 @@
+{
+ "team": "astonmartin",
+ "name": "Aston Martin AMR26",
+ "lods": [
+  {
+   "file": "astonmartin_lod0.glb",
+   "maxDistance": 28
+  },
+  {
+   "file": "astonmartin_lod1.glb",
+   "maxDistance": 130
+  },
+  {
+   "file": "astonmartin_lod2.glb",
+   "maxDistance": 100000
+  }
+ ],
+ "wheelbase": 3.4,
+ "length": 5.406,
+ "width": 1.896,
+ "height": 1.136,
+ "tyreRadiusFront": 0.3525,
+ "tyreRadiusRear": 0.355,
+ "drivers": {
+  "14": {
+   "livery": "astonmartin_14_livery.webp",
+   "liverySmall": "astonmartin_14_livery_1k.webp",
+   "tcam": "yellow",
+   "helmet": "astonmartin_14_helmet.webp"
+  },
+  "18": {
+   "livery": "astonmartin_18_livery.webp",
+   "liverySmall": "astonmartin_18_livery_1k.webp",
+   "tcam": "black",
+   "helmet": "astonmartin_18_helmet.webp"
+  }
+ },
+ "colors": {
+  "primary": "#2b7b64",
+  "secondary": "#e8ebec",
+  "accent": "#c9dc28",
+  "halo": "#2b7b64"
+ },
+ "sources": [
+  "research/cars/astonmartin/dossier.md",
+  "research/cars/astonmartin/spec.json",
+  "research/cars/regs/regs2026.json"
+ ],
+ "approximations": [
+  "Underfloor, diffuser tunnels, floor underside and gearbox area are estimated: no usable photo",
+  "Hidden suspension points (inner pickups, push and pull rod ends) are estimated",
+  "Wing sections (camber and thickness) are library sections fitted to the visible edges",
+  "Open flap angles are estimated (front 14, rear 30 degrees): no photo of the open wing was found",
+  "Wheelbase 3400 mm is the rule maximum; a photo solve prefers it within about 10 mm but does not prove it",
+  "Body heights carry a correction of 0 to 13 mm and the rear wing one of 7 to 15 mm, set by the rule heights",
+  "Sponsor marks are traced from photos or set in the closest font; the back of both helmets below the crown was not seen",
+  "One helmet position for both drivers (Alonso sits about 15 mm lower in the video); marks on gloves and sleeves are left out"
+ ]
+}

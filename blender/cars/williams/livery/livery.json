@@ -1,0 +1,707 @@
+{
+ "base": "#131519",
+ "scale": 0.8,
+ "colors": {},
+ "parts": {
+  "fw_tag": {
+   "base": "#e6e21c"
+  },
+  "body": {
+   "base": "#08090c"
+  },
+  "chassis": {
+   "base": "#08090c"
+  },
+  "inlet_lip*": {
+   "base": "#131519"
+  },
+  "airbox": {
+   "base": "#08090c"
+  },
+  "fin": {
+   "base": "#2c22dc"
+  },
+  "headrest": {
+   "base": "#2c22dc"
+  },
+  "halo": {
+   "base": "#08090c"
+  },
+  "halo_in": {
+   "base": "#08090c"
+  },
+  "mirror_*": {
+   "base": "#2c22dc"
+  },
+  "fw0": {
+   "base": "#131519"
+  },
+  "cover": {
+   "base": "#0b0c0f"
+  },
+  "bowl": {
+   "base": "#0b0c0f"
+  },
+  "stay_*": {
+   "base": "#08090c"
+  },
+  "wishbone": {
+   "base": "#131519"
+  }
+ },
+ "default_finish": [
+  0.3,
+  0.0
+ ],
+ "finish": {
+  "#2c22dc": [
+   0.15,
+   0.68
+  ],
+  "#d3d7dd": [
+   0.27,
+   0.6
+  ],
+  "#c9761a": [
+   0.3,
+   0.8
+  ],
+  "#131519": [
+   0.42,
+   0.0
+  ],
+  "#08090c": [
+   0.16,
+   0.0
+  ],
+  "#5ab8f5": [
+   0.26,
+   0.0
+  ]
+ },
+ "bias": {
+  "rw1": {
+   "rear": 3.0
+  },
+  "rw2": {
+   "rear": 3.0
+  },
+  "halo": {
+   "top": 1.15,
+   "side_L": 1.0,
+   "side_R": 1.0
+  },
+  "halo_in": {
+   "top": 3.0
+  }
+ },
+ "decals": [
+  {
+   "file": "decal_cockpit.svg",
+   "at": [
+    1370,
+    0,
+    690
+   ],
+   "dir": "top",
+   "size": [
+    800,
+    480
+   ],
+   "depth": 75,
+   "min_facing": -2,
+   "parts": [
+    "chassis"
+   ]
+  },
+  {
+   "file": "decal_wall_f_L.svg",
+   "at": [
+    1183.0,
+    372,
+    560
+   ],
+   "dir": "left",
+   "size": [
+    286,
+    260
+   ],
+   "depth": 125,
+   "min_facing": 0.3,
+   "parts": [
+    "body",
+    "chassis"
+   ]
+  },
+  {
+   "file": "decal_wall_e_L.svg",
+   "at": [
+    1413.0,
+    388,
+    560
+   ],
+   "dir": "left",
+   "size": [
+    174,
+    260
+   ],
+   "depth": 125,
+   "min_facing": 0.3,
+   "parts": [
+    "body",
+    "chassis"
+   ]
+  },
+  {
+   "file": "decal_wall_a_L.svg",
+   "at": [
+    1805.0,
+    392,
+    560
+   ],
+   "dir": "left",
+   "size": [
+    610,
+    260
+   ],
+   "depth": 140,
+   "min_facing": 0.3,
+   "parts": [
+    "body",
+    "chassis"
+   ]
+  },
+  {
+   "file": "decal_wall_b_L.svg",
+   "at": [
+    2265.0,
+    388,
+    560
+   ],
+   "dir": "left",
+   "size": [
+    310,
+    260
+   ],
+   "depth": 76,
+   "min_facing": 0.3,
+   "parts": [
+    "body",
+    "chassis"
+   ]
+  },
+  {
+   "file": "decal_wall_c_L.svg",
+   "at": [
+    2590.0,
+    345,
+    560
+   ],
+   "dir": "left",
+   "size": [
+    340,
+    260
+   ],
+   "depth": 66,
+   "min_facing": 0.3,
+   "parts": [
+    "body",
+    "chassis"
+   ]
+  },
+  {
+   "file": "decal_wall_d_L.svg",
+   "at": [
+    2840.0,
+    300,
+    560
+   ],
+   "dir": "left",
+   "size": [
+    160,
+    260
+   ],
+   "depth": 62,
+   "min_facing": 0.3,
+   "parts": [
+    "body",
+    "chassis"
+   ]
+  },
+  {
+   "file": "decal_wall_f_R.svg",
+   "at": [
+    1183.0,
+    -372,
+    560
+   ],
+   "dir": "right",
+   "size": [
+    286,
+    260
+   ],
+   "depth": 125,
+   "min_facing": 0.3,
+   "parts": [
+    "body",
+    "chassis"
+   ]
+  },
+  {
+   "file": "decal_wall_e_R.svg",
+   "at": [
+    1413.0,
+    -388,
+    560
+   ],
+   "dir": "right",
+   "size": [
+    174,
+    260
+   ],
+   "depth": 125,
+   "min_facing": 0.3,
+   "parts": [
+    "body",
+    "chassis"
+   ]
+  },
+  {
+   "file": "decal_wall_a_R.svg",
+   "at": [
+    1805.0,
+    -392,
+    560
+   ],
+   "dir": "right",
+   "size": [
+    610,
+    260
+   ],
+   "depth": 140,
+   "min_facing": 0.3,
+   "parts": [
+    "body",
+    "chassis"
+   ]
+  },
+  {
+   "file": "decal_wall_b_R.svg",
+   "at": [
+    2265.0,
+    -388,
+    560
+   ],
+   "dir": "right",
+   "size": [
+    310,
+    260
+   ],
+   "depth": 76,
+   "min_facing": 0.3,
+   "parts": [
+    "body",
+    "chassis"
+   ]
+  },
+  {
+   "file": "decal_wall_c_R.svg",
+   "at": [
+    2590.0,
+    -345,
+    560
+   ],
+   "dir": "right",
+   "size": [
+    340,
+    260
+   ],
+   "depth": 66,
+   "min_facing": 0.3,
+   "parts": [
+    "body",
+    "chassis"
+   ]
+  },
+  {
+   "file": "decal_wall_d_R.svg",
+   "at": [
+    2840.0,
+    -300,
+    560
+   ],
+   "dir": "right",
+   "size": [
+    160,
+    260
+   ],
+   "depth": 62,
+   "min_facing": 0.3,
+   "parts": [
+    "body",
+    "chassis"
+   ]
+  },
+  {
+   "file": "decal_A_L.svg",
+   "at": [
+    2680,
+    190,
+    780
+   ],
+   "dir": [
+    0,
+    1,
+    1
+   ],
+   "size": [
+    440,
+    440
+   ],
+   "depth": 95,
+   "min_facing": 0.1,
+   "parts": [
+    "body",
+    "airbox"
+   ]
+  },
+  {
+   "file": "decal_A_R.svg",
+   "at": [
+    2680,
+    -190,
+    780
+   ],
+   "dir": [
+    0,
+    -1,
+    1
+   ],
+   "size": [
+    440,
+    440
+   ],
+   "depth": 95,
+   "min_facing": 0.1,
+   "parts": [
+    "body",
+    "airbox"
+   ]
+  },
+  {
+   "file": "decal_gulf_L.svg",
+   "at": [
+    2890,
+    318,
+    452
+   ],
+   "dir": [
+    0,
+    1,
+    0.75
+   ],
+   "size": [
+    260,
+    260
+   ],
+   "depth": 110,
+   "min_facing": 0.05,
+   "parts": [
+    "body"
+   ]
+  },
+  {
+   "file": "decal_gulf_R.svg",
+   "at": [
+    2890,
+    -318,
+    452
+   ],
+   "dir": [
+    0,
+    -1,
+    0.75
+   ],
+   "size": [
+    260,
+    260
+   ],
+   "depth": 110,
+   "min_facing": 0.05,
+   "parts": [
+    "body"
+   ]
+  },
+  {
+   "file": "decal_in_betway.svg",
+   "at": [
+    1184,
+    3,
+    872
+   ],
+   "dir": [
+    0.9413,
+    0.1548,
+    0.2999
+   ],
+   "rot": 0,
+   "size": [
+    79,
+    52
+   ],
+   "depth": 34,
+   "min_facing": 0.05,
+   "parts": [
+    "halo",
+    "halo_in"
+   ]
+  },
+  {
+   "file": "decal_in_wilkinson.svg",
+   "at": [
+    1202,
+    103,
+    867
+   ],
+   "dir": [
+    0.9481,
+    0.0172,
+    0.3175
+   ],
+   "rot": 6,
+   "size": [
+    56,
+    52
+   ],
+   "depth": 34,
+   "min_facing": 0.05,
+   "parts": [
+    "halo",
+    "halo_in"
+   ]
+  },
+  {
+   "file": "decal_in_brillio.svg",
+   "at": [
+    1202,
+    -101,
+    867
+   ],
+   "dir": [
+    0.906,
+    0.2952,
+    0.3034
+   ],
+   "rot": -11,
+   "size": [
+    59,
+    52
+   ],
+   "depth": 34,
+   "min_facing": 0.05,
+   "parts": [
+    "halo",
+    "halo_in"
+   ]
+  },
+  {
+   "file": "decal_in_keeper.svg",
+   "at": [
+    1303,
+    220,
+    849
+   ],
+   "dir": [
+    0.9064,
+    -0.1693,
+    0.3871
+   ],
+   "rot": 31,
+   "size": [
+    74,
+    52
+   ],
+   "depth": 34,
+   "min_facing": 0.05,
+   "parts": [
+    "halo",
+    "halo_in"
+   ]
+  },
+  {
+   "file": "decal_in_zoox.svg",
+   "at": [
+    1280,
+    -204,
+    855
+   ],
+   "dir": [
+    0.8284,
+    0.4517,
+    0.3313
+   ],
+   "rot": -22,
+   "size": [
+    94,
+    52
+   ],
+   "depth": 34,
+   "min_facing": 0.05,
+   "parts": [
+    "halo",
+    "halo_in"
+   ]
+  },
+  {
+   "file": "decal_strut.svg",
+   "at": [
+    978,
+    0,
+    853
+   ],
+   "dir": [
+    -1,
+    0,
+    0.06
+   ],
+   "size": [
+    80,
+    80
+   ],
+   "depth": 60,
+   "min_facing": 0.05,
+   "parts": [
+    "halo",
+    "halo_in"
+   ]
+  },
+  {
+   "file": "decal_airia.svg",
+   "at": [
+    1153,
+    171,
+    860
+   ],
+   "dir": [
+    -0.72,
+    0.69,
+    0.1
+   ],
+   "rot": -6,
+   "size": [
+    120,
+    40
+   ],
+   "depth": 45,
+   "min_facing": 0.1,
+   "parts": [
+    "halo"
+   ]
+  },
+  {
+   "file": "decal_airia.svg",
+   "at": [
+    1153,
+    -171,
+    860
+   ],
+   "dir": [
+    -0.72,
+    -0.69,
+    0.1
+   ],
+   "rot": 6,
+   "size": [
+    120,
+    40
+   ],
+   "depth": 45,
+   "min_facing": 0.1,
+   "parts": [
+    "halo"
+   ]
+  },
+  {
+   "file": "decal_face.svg",
+   "at": [
+    1488,
+    207,
+    724
+   ],
+   "dir": "front",
+   "size": [
+    80,
+    60
+   ],
+   "depth": 40,
+   "min_facing": 0.2,
+   "parts": [
+    "chassis",
+    "headrest"
+   ]
+  },
+  {
+   "file": "decal_face.svg",
+   "at": [
+    1488,
+    -207,
+    724
+   ],
+   "dir": "front",
+   "size": [
+    80,
+    60
+   ],
+   "depth": 40,
+   "min_facing": 0.2,
+   "parts": [
+    "chassis",
+    "headrest"
+   ]
+  },
+  {
+   "file": "decal_foot.svg",
+   "at": [
+    2200,
+    560,
+    125
+   ],
+   "dir": "top",
+   "size": [
+    2400,
+    420
+   ],
+   "depth": 70,
+   "min_facing": 0.02,
+   "parts": [
+    "body"
+   ]
+  },
+  {
+   "file": "decal_foot.svg",
+   "at": [
+    2200,
+    -560,
+    125
+   ],
+   "dir": "top",
+   "size": [
+    2400,
+    420
+   ],
+   "depth": 70,
+   "min_facing": 0.02,
+   "parts": [
+    "body"
+   ]
+  }
+ ],
+ "drivers": {
+  "23": {
+   "code": "ALB"
+  },
+  "55": {
+   "code": "SAI"
+  }
+ }
+}

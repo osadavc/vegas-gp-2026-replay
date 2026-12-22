@@ -1,0 +1,205 @@
+{
+ "_frame": "design frame, mm: x rearward from the front axle, y to the car's left, z up from the ground. Shape keys follow blender/lib/f1base/spec.py; each carries a tag",
+ "_method": "cameras of 8 photos solved together (wheel rings, tyre edges, 12 body points), 6.6 mm rms; outlines read from views rectified to a mm grid",
+ "overall": {
+  "length": {
+   "value": 5290,
+   "tag": "scaled",
+   "photo": [
+    "es_side_R_81.jpg",
+    "br_side_R_1_race.jpg",
+    "qa_side_R_1.jpg"
+   ],
+   "error_mm": 15
+  },
+  "front_overhang": {
+   "value": 1291,
+   "tag": "scaled",
+   "photo": [
+    "es_side_R_81.jpg",
+    "br_side_R_1_race.jpg"
+   ],
+   "error_mm": 10
+  },
+  "rear_overhang": {
+   "value": 750,
+   "tag": "scaled",
+   "photo": [
+    "es_side_R_81.jpg",
+    "br_side_R_1_race.jpg"
+   ],
+   "error_mm": 10
+  },
+  "front_width": {
+   "value": 1900,
+   "tag": "measured",
+   "source": "research/cars/regs/regs2026.md (legal maximum; the solve agrees)"
+  },
+  "top_of_tcam": {
+   "value": 1114,
+   "tag": "scaled",
+   "photo": [
+    "br_side_R_1_race.jpg",
+    "qa_side_R_1.jpg"
+   ],
+   "error_mm": 10
+  },
+  "static_ride_gain": {
+   "value": 22,
+   "tag": "scaled",
+   "photo": [
+    "lv_front_grid_1.jpg",
+    "es_side_R_81.jpg"
+   ],
+   "error_mm": 10,
+   "note": "body sits about 22 mm higher over the wheels when parked than at speed"
+  }
+ },
+ "drivers": {
+  "1": {
+   "name": "Lando Norris",
+   "tcam": "yellow",
+   "floor": "new Las Vegas board and rear floor furniture (FP3 on)"
+  },
+  "81": {
+   "name": "Oscar Piastri",
+   "tcam": "black",
+   "floor": "previous board: separate front strip and rear sail with a vertical slot"
+  }
+ },
+ "active_aero": {
+  "front": {
+   "moves": "top (third) element only",
+   "open_deg": {
+    "value": -22,
+    "tag": "estimated"
+   }
+  },
+  "rear": {
+   "moves": "two-part flap flips over",
+   "closed": {
+    "value": {
+     "le": [
+      3766,
+      868
+     ],
+     "te": [
+      3864,
+      932
+     ]
+    },
+    "tag": "scaled",
+    "photo": [
+     "br_side_R_1_race.jpg",
+     "ad_top_81.jpg"
+    ],
+    "error_mm": 12
+   },
+   "open": {
+    "value": {
+     "front_edge": [
+      3800,
+      883
+     ],
+     "rear_edge": [
+      3925,
+      880
+     ]
+    },
+    "tag": "scaled",
+    "photo": [
+     "lv_overhead_race_flaps_open.jpg"
+    ],
+    "error_mm": 12
+   }
+  }
+ },
+ "endplate_split": {
+  "value": {
+   "rear_wing_orange_above": [
+    [
+     3550,
+     572
+    ],
+    [
+     3780,
+     603
+    ],
+    [
+     3800,
+     625
+    ],
+    [
+     3962,
+     650
+    ]
+   ],
+   "light_strip": [
+    3970,
+    3997,
+    770,
+    915
+   ]
+  },
+  "tag": "scaled",
+  "photo": [
+   "es_side_R_81.jpg",
+   "br_side_R_1_race.jpg"
+  ],
+  "error_mm": 10
+ },
+ "wheel": {
+  "ring_front_od": {
+   "value": 407,
+   "tag": "scaled",
+   "photo": [
+    "es_side_R_81.jpg",
+    "br_side_R_1_race.jpg"
+   ],
+   "error_mm": 5
+  },
+  "ring_rear_od": {
+   "value": 395,
+   "tag": "scaled",
+   "photo": [
+    "es_side_R_81.jpg",
+    "br_side_R_1_race.jpg"
+   ],
+   "error_mm": 5
+  },
+  "ring_id_ratio": {
+   "value": 0.78,
+   "tag": "scaled",
+   "photo": [
+    "es_side_R_81.jpg",
+    "br_side_R_1_race.jpg"
+   ],
+   "error_mm": "0.02"
+  },
+  "inner_yellow_ring": {
+   "value": [
+    124,
+    170
+   ],
+   "tag": "scaled",
+   "photo": [
+    "es_side_R_81.jpg",
+    "br_side_R_1_race.jpg"
+   ],
+   "error_mm": 8
+  },
+  "spokes": "black rim, visible inside the ring"
+ },
+ "recognisable": [
+  "papaya nose, chassis and engine-cover diagonals over black",
+  "teal allwyn airbox over a black intake, teal bands beside the cockpit and teal mirrors",
+  "Gemini rainbow gradient wheel rings with a fluorescent yellow centre ring",
+  "rear flap that flips over, ETIHAD facing up on the straights, carbon actuator pod on top",
+  "black wave of the engine cover with GEMINI star and red/yellow Mastercard circles",
+  "Mastercard circles across the front wing flaps",
+  "short car: 3250 wheelbase, wide sidepods running far back to a sharp tail",
+  "orange tail flash at the end of the sidepod",
+  "squared-off orange fin tip",
+  "orange rear endplates with Dropbox over black groq"
+ ]
+}

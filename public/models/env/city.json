@@ -1,0 +1,1 @@
+{"name": "city", "chunks": [{"file": "city_ground.glb", "priority": 0}, {"file": "city_sphere.glb", "priority": 0}, {"file": "city_hero.glb", "priority": 0}, {"file": "city_fabric.glb", "priority": 1}, {"file": "city_street.glb", "priority": 1}, {"file": "city_show.glb", "priority": 1}, {"file": "city_far.glb", "priority": 2}]}

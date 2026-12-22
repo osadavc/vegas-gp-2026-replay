@@ -1,0 +1,50 @@
+{
+ "team": "demo",
+ "name": "Neutral 2026 car",
+ "lods": [
+  {
+   "file": "demo_lod0.glb",
+   "maxDistance": 28
+  },
+  {
+   "file": "demo_lod1.glb",
+   "maxDistance": 130
+  },
+  {
+   "file": "demo_lod2.glb",
+   "maxDistance": 100000
+  }
+ ],
+ "wheelbase": 3.4,
+ "length": 5.393,
+ "width": 1.896,
+ "height": 1.136,
+ "tyreRadiusFront": 0.3525,
+ "tyreRadiusRear": 0.355,
+ "drivers": {
+  "1": {
+   "livery": "demo_1_livery.webp",
+   "liverySmall": "demo_1_livery_1k.webp",
+   "tcam": "black",
+   "helmet": "demo_1_helmet.webp"
+  },
+  "2": {
+   "livery": "demo_2_livery.webp",
+   "liverySmall": "demo_2_livery_1k.webp",
+   "tcam": "yellow",
+   "helmet": "demo_2_helmet.webp"
+  }
+ },
+ "colors": {
+  "primary": "#c9ced6",
+  "secondary": "#23262b",
+  "accent": "#e8472b",
+  "halo": "#23262b"
+ },
+ "sources": [
+  "blender/lib/f1base neutral 2026 car built to research/cars/regs/regs2026.json"
+ ],
+ "approximations": [
+  "Neutral shape and livery: not a real team"
+ ]
+}

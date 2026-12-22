@@ -1,0 +1,405 @@
+[
+ {
+  "id": "main",
+  "name": "Heineken Silver Main Grandstand",
+  "light": "red",
+  "tag": "scaled: 15 sections of 40 seats and 40 rows (2023 seat views); full length to Turn 1 and the gap to the wall from the 2026 helicopter shot",
+  "origin": [
+   172.402,
+   6.871,
+   125.405
+  ],
+  "along": [
+   0.65,
+   -0.76
+  ],
+  "back": [
+   0.76,
+   0.65
+  ],
+  "length": 328.95,
+  "sections": 16,
+  "sectionWidth": 19.434,
+  "aisle": 1.2,
+  "rows": 40,
+  "depth": 0.8,
+  "rise": 0.36,
+  "firstFloor": 7.873,
+  "ground": 6.373,
+  "yaw": -2.2785,
+  "coveredRows": 10,
+  "seats": 24320
+ },
+ {
+  "id": "turn3a",
+  "name": "Turn 3 Grandstand",
+  "light": "red",
+  "tag": "side and position from the 2026 onboard; rows estimated",
+  "origin": [
+   242.919,
+   6.55,
+   -68.149
+  ],
+  "along": [
+   -0.948,
+   0.317
+  ],
+  "back": [
+   0.317,
+   0.948
+  ],
+  "length": 70.46,
+  "sections": 5,
+  "sectionWidth": 13.133,
+  "aisle": 1.2,
+  "rows": 24,
+  "depth": 0.8,
+  "rise": 0.36,
+  "firstFloor": 8.001,
+  "ground": 6.501,
+  "yaw": -2.8189,
+  "coveredRows": 0,
+  "seats": 3120
+ },
+ {
+  "id": "turn3b",
+  "name": "Turn 3 Grandstand",
+  "light": "red",
+  "tag": "side and position from the 2026 onboard; rows estimated",
+  "origin": [
+   133.818,
+   6.444,
+   -42.225
+  ],
+  "along": [
+   -0.92,
+   -0.392
+  ],
+  "back": [
+   -0.392,
+   0.92
+  ],
+  "length": 70.49,
+  "sections": 5,
+  "sectionWidth": 13.138,
+  "aisle": 1.2,
+  "rows": 24,
+  "depth": 0.8,
+  "rise": 0.36,
+  "firstFloor": 7.169,
+  "ground": 5.669,
+  "yaw": 2.7393,
+  "coveredRows": 0,
+  "seats": 3120
+ },
+ {
+  "id": "heineken1",
+  "name": "Heineken Grandstand, Turn 4",
+  "light": "green",
+  "tag": "side and position from the 2026 onboard; rows estimated",
+  "origin": [
+   47.479,
+   4.934,
+   -159.628
+  ],
+  "along": [
+   -0.171,
+   -0.985
+  ],
+  "back": [
+   -0.985,
+   0.171
+  ],
+  "length": 64.22,
+  "sections": 5,
+  "sectionWidth": 11.885,
+  "aisle": 1.2,
+  "rows": 20,
+  "depth": 0.8,
+  "rise": 0.36,
+  "firstFloor": 6.063,
+  "ground": 4.563,
+  "yaw": 1.743,
+  "coveredRows": 0,
+  "seats": 2300
+ },
+ {
+  "id": "heineken2",
+  "name": "Heineken Grandstand, Koval",
+  "light": "green",
+  "tag": "side and position from the 2026 onboard; rows estimated",
+  "origin": [
+   36.909,
+   4.265,
+   -268.396
+  ],
+  "along": [
+   -0.049,
+   -0.999
+  ],
+  "back": [
+   -0.999,
+   0.049
+  ],
+  "length": 156.09,
+  "sections": 11,
+  "sectionWidth": 13.099,
+  "aisle": 1.2,
+  "rows": 20,
+  "depth": 0.8,
+  "rise": 0.36,
+  "firstFloor": 5.765,
+  "ground": 4.265,
+  "yaw": 1.6197,
+  "coveredRows": 0,
+  "seats": 5500
+ },
+ {
+  "id": "tmobile1",
+  "name": "T-Mobile Grandstand, Turns 5-6",
+  "light": "magenta",
+  "tag": "side and shape from drone video (2023), lights on the 2026 onboard; rows estimated",
+  "origin": [
+   101.906,
+   2.902,
+   -1052.284
+  ],
+  "along": [
+   0.999,
+   -0.049
+  ],
+  "back": [
+   0.049,
+   0.999
+  ],
+  "length": 153.57,
+  "sections": 10,
+  "sectionWidth": 14.277,
+  "aisle": 1.2,
+  "rows": 26,
+  "depth": 0.8,
+  "rise": 0.36,
+  "firstFloor": 3.1,
+  "ground": 1.6,
+  "yaw": -3.0924,
+  "coveredRows": 0,
+  "seats": 7280
+ },
+ {
+  "id": "tmobile2",
+  "name": "T-Mobile Grandstand, Turn 7",
+  "light": "magenta",
+  "tag": "side and shape from drone video (2023), lights on the 2026 onboard; rows estimated",
+  "origin": [
+   337.466,
+   1.372,
+   -1101.106
+  ],
+  "along": [
+   0.635,
+   -0.773
+  ],
+  "back": [
+   0.773,
+   0.635
+  ],
+  "length": 65.58,
+  "sections": 4,
+  "sectionWidth": 15.494,
+  "aisle": 1.2,
+  "rows": 22,
+  "depth": 0.8,
+  "rise": 0.36,
+  "firstFloor": 2.872,
+  "ground": 1.372,
+  "yaw": -2.2583,
+  "coveredRows": 0,
+  "seats": 2640
+ },
+ {
+  "id": "tmobile3",
+  "name": "T-Mobile Grandstand, Turn 7",
+  "light": "magenta",
+  "tag": "side and shape from drone video (2023), lights on the 2026 onboard; rows estimated",
+  "origin": [
+   383.212,
+   1.577,
+   -1159.517
+  ],
+  "along": [
+   0.325,
+   -0.946
+  ],
+  "back": [
+   0.946,
+   0.325
+  ],
+  "length": 71.5,
+  "sections": 4,
+  "sectionWidth": 16.975,
+  "aisle": 1.2,
+  "rows": 22,
+  "depth": 0.8,
+  "rise": 0.36,
+  "firstFloor": 2.747,
+  "ground": 1.247,
+  "yaw": -1.9021,
+  "coveredRows": 0,
+  "seats": 2904
+ },
+ {
+  "id": "tmobile4",
+  "name": "T-Mobile Grandstand, Turns 8-9",
+  "light": "magenta",
+  "tag": "estimated from lights on the 2026 onboard",
+  "origin": [
+   329.777,
+   1.085,
+   -1250.324
+  ],
+  "along": [
+   -0.201,
+   -0.98
+  ],
+  "back": [
+   -0.98,
+   0.201
+  ],
+  "length": 102.76,
+  "sections": 8,
+  "sectionWidth": 11.796,
+  "aisle": 1.2,
+  "rows": 20,
+  "depth": 0.8,
+  "rise": 0.36,
+  "firstFloor": 2.3,
+  "ground": 0.8,
+  "yaw": 1.7736,
+  "coveredRows": 0,
+  "seats": 3680
+ },
+ {
+  "id": "bellagio1",
+  "name": "Bellagio Grandstand",
+  "light": "white",
+  "tag": "shape from the 2023 track walk, 2026 use not confirmed",
+  "origin": [
+   -787.125,
+   13.735,
+   -804.298
+  ],
+  "along": [
+   0.027,
+   1.0
+  ],
+  "back": [
+   -1.0,
+   0.027
+  ],
+  "length": 56.32,
+  "sections": 2,
+  "sectionWidth": 26.659,
+  "aisle": 3.0,
+  "rows": 26,
+  "depth": 0.8,
+  "rise": 0.38,
+  "firstFloor": 15.735,
+  "ground": 13.735,
+  "yaw": 1.5976,
+  "coveredRows": 0,
+  "seats": 2756
+ },
+ {
+  "id": "bellagio2",
+  "name": "Bellagio Grandstand",
+  "light": "white",
+  "tag": "shape from the 2023 track walk, 2026 use not confirmed",
+  "origin": [
+   -781.647,
+   14.125,
+   -610.377
+  ],
+  "along": [
+   -0.007,
+   1.0
+  ],
+  "back": [
+   -1.0,
+   -0.007
+  ],
+  "length": 83.2,
+  "sections": 4,
+  "sectionWidth": 19.901,
+  "aisle": 1.2,
+  "rows": 30,
+  "depth": 0.8,
+  "rise": 0.38,
+  "firstFloor": 16.085,
+  "ground": 14.085,
+  "yaw": 1.5643,
+  "coveredRows": 0,
+  "seats": 4680
+ },
+ {
+  "id": "harmon1",
+  "name": "West Harmon Grandstand",
+  "light": "purple",
+  "tag": "side and position from the 2026 onboard; setback from the track walk; rows estimated",
+  "origin": [
+   -256.78,
+   13.305,
+   147.358
+  ],
+  "along": [
+   1.0,
+   -0.002
+  ],
+  "back": [
+   -0.002,
+   -1.0
+  ],
+  "length": 104.56,
+  "sections": 7,
+  "sectionWidth": 13.908,
+  "aisle": 1.2,
+  "rows": 24,
+  "depth": 0.8,
+  "rise": 0.36,
+  "firstFloor": 13.514,
+  "ground": 12.014,
+  "yaw": 0.0025,
+  "coveredRows": 0,
+  "seats": 4536
+ },
+ {
+  "id": "harmon3",
+  "name": "Lewis Hamilton Grandstand, Turn 17",
+  "light": "purple",
+  "tag": "zone from the ticket shop; exact position estimated",
+  "origin": [
+   -142.556,
+   11.901,
+   145.793
+  ],
+  "along": [
+   0.998,
+   -0.061
+  ],
+  "back": [
+   -0.061,
+   -0.998
+  ],
+  "length": 93.4,
+  "sections": 6,
+  "sectionWidth": 14.567,
+  "aisle": 1.2,
+  "rows": 24,
+  "depth": 0.8,
+  "rise": 0.36,
+  "firstFloor": 12.48,
+  "ground": 10.98,
+  "yaw": 0.0613,
+  "coveredRows": 0,
+  "seats": 4032
+ }
+]

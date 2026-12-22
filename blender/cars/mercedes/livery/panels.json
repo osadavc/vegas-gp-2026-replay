@@ -1,0 +1,28 @@
+{
+ "colours": {
+  "black": "#08090B",
+  "carbon": "#17181A",
+  "silver": "#C4C6C8",
+  "teal": "#00C29C",
+  "white": "#F1F1EE",
+  "ink": "#0B0B0D",
+  "red": "#E4382B",
+  "yellow": "#E4F01E",
+  "grey": "#6E7073",
+  "ms_r": "#F25022",
+  "ms_g": "#7FBA00",
+  "ms_b": "#00A4EF",
+  "ms_y": "#FFB900"
+ },
+ "finishes": {
+  "black": "gloss",
+  "carbon": "satin-carbon",
+  "silver": "metallic-satin",
+  "teal": "gloss",
+  "white": "decal-gloss",
+  "ink": "decal-gloss",
+  "red": "decal-gloss",
+  "yellow": "fluorescent",
+  "grey": "decal-gloss"
+ }
+}

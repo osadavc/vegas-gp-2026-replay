@@ -1,0 +1,88 @@
+{
+ "note": "Shelved, not live. For the road of data/geo/pending/track_t17.json: remove '\"weight\": 0.25' from corner T17 in data/scripts/race/corner_line.json (the readings then fit the new road; pole-lap points met within 0.5 m from s 6040 to 6162, 1.2 m at 6103), use grid_t17.json for the starting grid, and add the lap 50 entries below to seen.json. A test build on this road had 0 cars through walls and 0 touching. Then run build.py with RACE_TRACK and RACE_OUT set.",
+ "lap50_across": [
+  {
+   "car": "RUS",
+   "source": "t 864-868.5, his own camera: from the height of the wall on the right",
+   "keys": [
+    [
+     5268.1,
+     -4.0
+    ],
+    [
+     5269.1,
+     -4.6
+    ],
+    [
+     5269.6,
+     -5.0
+    ],
+    [
+     5269.9,
+     -5.0
+    ],
+    [
+     5270.4,
+     -3.6
+    ],
+    [
+     5271.1,
+     -4.8
+    ],
+    [
+     5271.6,
+     -7.2
+    ],
+    [
+     5272.1,
+     -7.8
+    ],
+    [
+     5272.6,
+     -4.8
+    ]
+   ]
+  },
+  {
+   "car": "HAM",
+   "source": "t 864-868, Russell's camera: places next to him",
+   "keys": [
+    [
+     5268.6,
+     -3.2
+    ],
+    [
+     5269.1,
+     -2.4
+    ],
+    [
+     5269.6,
+     -2.6
+    ],
+    [
+     5269.9,
+     -2.6
+    ],
+    [
+     5270.4,
+     -2.8
+    ],
+    [
+     5271.1,
+     -4.2
+    ],
+    [
+     5271.6,
+     -6.6
+    ]
+   ]
+  }
+ ],
+ "lap50_along": {
+  "car": "RUS",
+  "t": 5270.0,
+  "m": -0.9,
+  "w": 2.4,
+  "source": "t 864.5-868.5 (Russell's camera; race second = video second + 4404.1): the middle of Hamilton's car is 12, 8.7, 7.2, 6.9, 7.8, 11.7, 16 and 21 m ahead, so he closes up to his rear wheels and is never beside him"
+ }
+}

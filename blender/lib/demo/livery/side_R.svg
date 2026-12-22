@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4400 -1200 5700 1200">
+<rect x="-4400" y="-1200" width="8800" height="1200" fill="#eef1f5"/>
+<polygon points="1300,0 1300,-205 600,-300 -300,-380 -980,-395 -1500,-300 -2050,-330 -2600,-520 -3500,-640 -4400,-640 -4400,0" fill="#15181d"/>
+<polygon points="1300,-205 600,-300 -300,-380 -980,-395 -1500,-300 -2050,-330 -2600,-520 -3500,-640 -3500,-700 -2560,-575 -2020,-382 -1500,-350 -980,-440 -300,-418 600,-330 1300,-228" fill="#ff5a2c"/>
+<polygon points="-2380,-1200 -2620,-1200 -3080,-600 -2900,-560" fill="#2a6df4"/>
+<polygon points="-2680,-1200 -2760,-1200 -3190,-620 -3120,-600" fill="#ff5a2c"/>
+<text x="-1720" y="-455" font-size="120" fill="#15181d" text-anchor="middle" font-family="Arial Black, Arial" font-weight="900" >DEMO 26</text>
+<text x="-540" y="-500" font-size="96" fill="#15181d" text-anchor="middle" font-family="Arial Black, Arial" font-weight="900" >{code}</text>
+<text x="-1890" y="-195" font-size="74" fill="#eef1f5" text-anchor="middle" font-family="Arial Black, Arial" font-weight="900" letter-spacing="8">LAS VEGAS</text>
+</svg>

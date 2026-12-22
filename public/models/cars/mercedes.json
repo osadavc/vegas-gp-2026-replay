@@ -1,0 +1,61 @@
+{
+ "team": "mercedes",
+ "name": "Mercedes-AMG F1 W17 E Performance",
+ "lods": [
+  {
+   "file": "mercedes_lod0.glb",
+   "maxDistance": 28
+  },
+  {
+   "file": "mercedes_lod1.glb",
+   "maxDistance": 130
+  },
+  {
+   "file": "mercedes_lod2.glb",
+   "maxDistance": 100000
+  }
+ ],
+ "wheelbase": 3.4,
+ "length": 5.406,
+ "width": 1.896,
+ "height": 1.128,
+ "tyreRadiusFront": 0.3525,
+ "tyreRadiusRear": 0.355,
+ "drivers": {
+  "63": {
+   "livery": "mercedes_63_livery.webp",
+   "liverySmall": "mercedes_63_livery_1k.webp",
+   "tcam": "black",
+   "suit": "#00a19b",
+   "glove": "#e9eaea",
+   "helmet": "mercedes_63_helmet.webp"
+  },
+  "12": {
+   "livery": "mercedes_12_livery.webp",
+   "liverySmall": "mercedes_12_livery_1k.webp",
+   "tcam": "yellow",
+   "suit": "#dcdedd",
+   "glove": "#0f1013",
+   "helmet": "mercedes_12_helmet.webp"
+  }
+ },
+ "colors": {
+  "primary": "#08090b",
+  "secondary": "#c4c6c8",
+  "accent": "#00c29c",
+  "halo": "#08090b"
+ },
+ "sources": [
+  "research/cars/mercedes/spec.json",
+  "research/cars/mercedes/dossier.md",
+  "research/cars/mercedes/photos/photos.csv",
+  "research/cars/regs/regs2026.md"
+ ],
+ "approximations": [
+  "Lengths and side outlines were read from photographs and video with fitted cameras, assuming a 3400 mm wheelbase: about 8 mm along the car, 5 mm in height, 15 mm in plan",
+  "Not measured: underfloor, diffuser, hidden suspension points, wing section thickness and camber, inside of the sidepod inlets, brake ducts",
+  "Rear flap hinge line and both flap angles are estimated from pictures",
+  "Paint colours are matched by eye to night video and photographs",
+  "Backs of both helmets and small print are approximate"
+ ]
+}

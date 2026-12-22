@@ -1,0 +1,340 @@
+{
+ "base": "#16161a",
+ "quality": 92,
+ "drivers": {
+  "10": {
+   "code": "GAS",
+   "helmet_base": "#2bbbd9"
+  },
+  "43": {
+   "code": "COL",
+   "helmet_base": "#f3f3f1"
+  }
+ },
+ "parts": {
+  "body": {
+   "base": "#16161a"
+  },
+  "airbox": {
+   "base": "#0562b4",
+   "views": [
+    "side_L",
+    "side_R",
+    "front"
+   ]
+  },
+  "fin": {
+   "base": "#16161a"
+  },
+  "chassis": {
+   "base": "#0562b4"
+  },
+  "fw*": {
+   "base": "#16161a"
+  },
+  "rw[0-9]*": {
+   "base": "#16161a"
+  },
+  "rw_endplate_*": {
+   "base": "#16161a"
+  },
+  "rw_tip_*": {
+   "base": "#16161a",
+   "views": []
+  },
+  "board_*": {
+   "base": "#16161a"
+  },
+  "cover": {
+   "base": "#101014"
+  },
+  "cover_r": {
+   "base": "#101014"
+  },
+  "halo": {
+   "base": "#16161a"
+  },
+  "mirror_*": {
+   "base": "#16161a"
+  },
+  "headrest": {
+   "base": "#0562b4"
+  },
+  "fairing_L": {
+   "base": "#0562b4",
+   "views": [
+    "side_L"
+   ]
+  },
+  "fairing_R": {
+   "base": "#0562b4",
+   "views": [
+    "side_R"
+   ]
+  },
+  "fairing_in_*": {
+   "base": "#16161a",
+   "views": [
+    "top"
+   ]
+  },
+  "halo_shoe": {
+   "base": "#ee76bd",
+   "views": []
+  },
+  "light_plate": {
+   "base": "#5d5c50",
+   "views": []
+  },
+  "tie_loop_*": {
+   "base": "#c3d022",
+   "views": []
+  },
+  "dash_hood": {
+   "base": "#050505",
+   "views": [
+    "top"
+   ]
+  },
+  "stalk_label_*": {
+   "base": "#16161a",
+   "views": [
+    "top",
+    "front"
+   ]
+  },
+  "rw_corner_*": {
+   "base": "#16161a",
+   "views": [
+    "front"
+   ]
+  },
+  "arm_label_*": {
+   "base": "#16161a",
+   "views": [
+    "top"
+   ]
+  },
+  "edge_label_L": {
+   "base": "#16161a",
+   "views": [
+    "side_L"
+   ]
+  },
+  "edge_label_R": {
+   "base": "#16161a",
+   "views": [
+    "side_R"
+   ]
+  },
+  "tail_label_L": {
+   "base": "#16161a",
+   "views": [
+    "side_L"
+   ]
+  },
+  "tail_label_R": {
+   "base": "#16161a",
+   "views": [
+    "side_R"
+   ]
+  },
+  "fw_footplate_*": {
+   "base": "#16161a",
+   "views": []
+  },
+  "fw_diveplane_*": {
+   "base": "#16161a",
+   "views": []
+  }
+ },
+ "bias": {
+  "airbox": {
+   "front": 0.55
+  },
+  "fw_endplate_L": {
+   "front": 0.45
+  },
+  "fw_endplate_R": {
+   "front": 0.45
+  },
+  "halo": {
+   "top": 1.15,
+   "front": 1.0,
+   "side_L": 0.55,
+   "side_R": 0.55
+  },
+  "chassis": {
+   "side_L": 1.05,
+   "side_R": 1.05,
+   "front": 0.8,
+   "top": 1.0
+  }
+ },
+ "finish": {
+  "#ee76bd": [
+   0.27,
+   0.0
+  ],
+  "#0562b4": [
+   0.24,
+   0.6
+  ],
+  "#081c66": [
+   0.3,
+   0
+  ],
+  "#f1f4f5": [
+   0.35,
+   0
+  ],
+  "#16161a": [
+   0.42,
+   0.0
+  ],
+  "#121215": [
+   0.36,
+   0
+  ],
+  "#202024": [
+   0.36,
+   0
+  ],
+  "#1b1b1f": [
+   0.36,
+   0
+  ],
+  "#0d0d10": [
+   0.42,
+   0
+  ],
+  "#101014": [
+   0.4,
+   0.1
+  ],
+  "#050505": [
+   0.85,
+   0
+  ]
+ },
+ "decals": [
+  {
+   "file": "decal_halo_in_L.svg",
+   "at": [
+    1545,
+    290,
+    780
+   ],
+   "dir": "right",
+   "size": [
+    710,
+    250
+   ],
+   "depth": 125,
+   "min_facing": 0.42,
+   "parts": [
+    "halo"
+   ]
+  },
+  {
+   "file": "decal_halo_in_R.svg",
+   "at": [
+    1545,
+    -290,
+    780
+   ],
+   "dir": "left",
+   "size": [
+    710,
+    250
+   ],
+   "depth": 125,
+   "min_facing": 0.42,
+   "parts": [
+    "halo"
+   ]
+  },
+  {
+   "file": "decal_castore.svg",
+   "at": [
+    1083,
+    245,
+    652
+   ],
+   "dir": [
+    0.869,
+    -0.1482,
+    0.4721
+   ],
+   "size": [
+    63.86,
+    31.93
+   ],
+   "depth": 70,
+   "min_facing": 0.08,
+   "parts": [
+    "chassis",
+    "body"
+   ]
+  },
+  {
+   "file": "decal_castore.svg",
+   "at": [
+    1083,
+    -246,
+    654
+   ],
+   "dir": [
+    0.8233,
+    0.352,
+    0.4453
+   ],
+   "size": [
+    68.2,
+    34.1
+   ],
+   "depth": 70,
+   "min_facing": 0.08,
+   "parts": [
+    "chassis",
+    "body"
+   ]
+  },
+  {
+   "file": "decal_mouth_L.svg",
+   "at": [
+    1150,
+    440,
+    450
+   ],
+   "dir": "front",
+   "size": [
+    440,
+    460
+   ],
+   "depth": 52,
+   "min_facing": 0.2,
+   "parts": [
+    "body"
+   ]
+  },
+  {
+   "file": "decal_mouth_R.svg",
+   "at": [
+    1150,
+    -440,
+    450
+   ],
+   "dir": "front",
+   "size": [
+    440,
+    460
+   ],
+   "depth": 52,
+   "min_facing": 0.2,
+   "parts": [
+    "body"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "note": "Turn 8 infield, world metres (x, z). Joint fit of nine pole-lap frames, about +-2 m. TR/TL: ends of the TAG Heuer wall; A, B, E: front-left, rear-left, rear-right corner of the painted panel; s: where the wall leaves and rejoins track.json.",
+ "s": [
+  2046.0,
+  2149.0
+ ],
+ "TR": [
+  390.7,
+  -1312.6
+ ],
+ "TL": [
+  353.0,
+  -1322.4
+ ],
+ "A": [
+  351.3,
+  -1292.6
+ ],
+ "B": [
+  346.0,
+  -1301.4
+ ],
+ "E": [
+  372.5,
+  -1307.5
+ ]
+}

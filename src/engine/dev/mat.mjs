@@ -1,0 +1,7 @@
+// Everything about one material on a model: node src/engine/dev/mat.mjs demo M_ShiftLight
+import { NodeIO } from '@gltf-transform/core'; import { ALL_EXTENSIONS } from '@gltf-transform/extensions'; import { MeshoptDecoder } from 'meshoptimizer';
+await MeshoptDecoder.ready; const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
+const doc = await io.read(`public/models/cars/${process.argv[2]}_lod0.glb`), name = process.argv[3];
+for (const m of doc.getRoot().listMaterials()) if (m.getName() === name) console.log(name, 'base', m.getBaseColorFactor(), 'emissive', m.getEmissiveFactor(), 'strength', m.getExtension('KHR_materials_emissive_strength')?.getEmissiveStrength(), 'maps', !!m.getBaseColorTexture(), !!m.getEmissiveTexture());
+for (const n of doc.getRoot().listNodes()) for (const pr of n.getMesh()?.listPrimitives() ?? []) if (pr.getMaterial()?.getName() === name) { const p = pr.getAttribute('POSITION'), c = pr.getAttribute('COLOR_0'), q = [], seen = new Map(); for (let i = 0; i < p.getCount(); i++) { p.getElement(i, q); const k = q[0].toFixed(3); if (!seen.has(k)) seen.set(k, c ? c.getElement(i, []).map((v) => v.toFixed(2)).join(' ') : '-'); }
+  console.log(n.getName(), 'node at', n.getTranslation(), 'scale', n.getScale(), 'parent', n.getParentNode?.()?.getName(), p.getCount(), 'verts', pr.listSemantics().join(',')); console.log([...seen].sort((a, b) => a[0] - b[0]).map(([k, v]) => `${k}: ${v}`).join('\n').slice(0, 1500)); }

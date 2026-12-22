@@ -1,0 +1,100 @@
+@import 'tailwindcss';
+
+/* Saira (OFL): the closest open lettering to the television graphics, set a little wide. */
+@font-face {
+  font-family: 'Vegas'; font-weight: 100 900; font-stretch: 50% 125%; font-display: swap; font-style: normal;
+  src: url('/ui/fonts/saira.woff2') format('woff2');
+}
+
+@theme {
+  --font-sans: 'Vegas', system-ui, sans-serif;
+  --color-night: var(--night);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-wash: var(--wash);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-caution: var(--caution);
+  --radius-panel: 0rem;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+:root {
+  color-scheme: dark;
+  /* The near-black navy of the television graphics, with their red for first place. */
+  --night: #0c0d15;
+  --panel: #171923;
+  --raised: #2a2d3b;
+  --wash: rgb(226 232 255 / 0.09);
+  --line: rgb(226 232 255 / 0.14);
+  --ink: #f7f8fc;
+  --soft: #c3c8d6;
+  --faint: #9298aa;
+  --accent: #ff4d43;
+  --on-accent: #1c0302;
+  --lead: #d8200f;
+  --up: #0f8a4c;
+  --down: #a3281f;
+  --caution: #ffcf3f;
+  --fastest: #a02be0;
+  --best: #c98bff;
+  --good: #57d98a;
+  --bad: #ff6b6b;
+  --tyre-soft: #ff4d57;
+  --tyre-medium: #ffcf3f;
+  --tyre-hard: #f4f1ee;
+  --tyre-inter: #4ccf74;
+  --tyre-wet: #4c9bff;
+  /* Everything is sized in rem, so the whole interface grows gently from a laptop to a 4K wall. */
+  font-size: clamp(0.84rem, min(0.1rem + 1.5vh, 0.2rem + 1.1vw), 2.2rem);
+}
+@media (max-width: 759px) { :root { font-size: 1rem; } }
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0; overflow: hidden; background: var(--night); color: var(--ink);
+  font-family: var(--font-sans); font-size: 0.875rem; line-height: 1.4; font-stretch: 108%;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+button { cursor: pointer; }
+.num { font-variant-numeric: tabular-nums; }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@layer components {
+  /* Rows share whatever height is left once the header, the small picture and the footer have theirs. */
+  .tower-room { container-type: size; width: 17.25rem; }
+  .tower { --slim: 13rem; --wide: 17.25rem; --row: round(down, clamp(1.1rem, calc((100cqh - 8.1rem - var(--strip) - var(--shot)) / var(--rows)), 1.9rem), 1px); }
+  .tower > header { filter: drop-shadow(0 0.25rem 0.75rem rgb(4 5 12 / 0.35)); }
+  .panel { background: var(--panel); border-radius: var(--radius-panel); box-shadow: 0 0.5rem 1.75rem rgb(4 5 12 / 0.4); }
+  /* Solid chrome: a blur over a moving WebGL canvas costs frames, and text stays readable on any neon. */
+  .press { transition: transform 140ms var(--ease-out), background-color 140ms ease, color 140ms ease; }
+  .press:active { transform: scale(0.96); }
+  @media (hover: hover) and (pointer: fine) { .hover-wash:hover { background: var(--wash); } }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; height: 2.25rem; min-width: 2.25rem; padding-inline: 0.75rem; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .btn-icon { padding-inline: 0; width: 2.25rem; }
+  .scroller { overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+}
+
+/* A line that joins the tower opens like the television's own. */
+.graphic-in { animation: graphic-in 320ms var(--ease-out) backwards; }
+@keyframes graphic-in { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+/* The finish flag. */
+.chequers { background: conic-gradient(#0c0d15 25%, #fff 0 50%, #0c0d15 0 75%, #fff 0) 0 0 / 0.75rem 0.75rem; }
+
+/* Name tags in the scene, in the lettering of the tower. */
+.vegas-tags div:has(> span) { border-radius: 0 !important; background: rgb(23 25 35 / 0.88) !important; font-size: 0.6875rem !important; font-weight: 700 !important; letter-spacing: 0.02em; text-transform: uppercase; }
+.vegas-tags div > span:first-child { width: 3px !important; height: 11px !important; border-radius: 0 !important; }
+
+@media (pointer: coarse) { .btn { height: 2.75rem; min-width: 2.75rem; } .btn-icon { width: 2.75rem; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; }
+}
+@media (prefers-contrast: more) { :root { --soft: #e4dfea; --faint: #c9c2d3; --line: rgb(255 246 240 / 0.35); } .panel { outline: 1px solid var(--line); } }

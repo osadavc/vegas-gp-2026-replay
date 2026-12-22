@@ -1,0 +1,59 @@
+{
+ "team": "racingbulls",
+ "name": "Racing Bulls VCARB 03",
+ "lods": [
+  {
+   "file": "racingbulls_lod0.glb",
+   "maxDistance": 28
+  },
+  {
+   "file": "racingbulls_lod1.glb",
+   "maxDistance": 130
+  },
+  {
+   "file": "racingbulls_lod2.glb",
+   "maxDistance": 100000
+  }
+ ],
+ "wheelbase": 3.4,
+ "length": 5.439,
+ "width": 1.896,
+ "height": 1.145,
+ "tyreRadiusFront": 0.3525,
+ "tyreRadiusRear": 0.355,
+ "drivers": {
+  "30": {
+   "livery": "racingbulls_30_livery.webp",
+   "liverySmall": "racingbulls_30_livery_1k.webp",
+   "tcam": "yellow",
+   "suit": "#dfe3ec",
+   "glove": "#e6e4df",
+   "helmet": "racingbulls_30_helmet.webp"
+  },
+  "41": {
+   "livery": "racingbulls_41_livery.webp",
+   "liverySmall": "racingbulls_41_livery_1k.webp",
+   "tcam": "black",
+   "suit": "#dfe3ec",
+   "glove": "#e6e4df",
+   "helmet": "racingbulls_41_helmet.webp"
+  }
+ },
+ "colors": {
+  "primary": "#f4f5f8",
+  "secondary": "#11155f",
+  "accent": "#ffbd14",
+  "halo": "#131418"
+ },
+ "sources": [
+  "research/cars/racingbulls/dossier.md",
+  "research/cars/racingbulls/spec.json",
+  "research/cars/regs/regs2026.md"
+ ],
+ "approximations": [
+  "Floor underside, brake ducts and rear suspension links are regulation-shaped estimates",
+  "Rear flap opening angle (132 deg) is solved from qualifying video, not from a drawing",
+  "Floor edge, footplate arch, padding ramp, mirror arms and nose camera pods are shaped by eye from photos; only their positions come from fitted cameras",
+  "Sponsor marks are redrawn; small text and the RB crest use similar typefaces, not the original artwork"
+ ]
+}

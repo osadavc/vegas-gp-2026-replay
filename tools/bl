@@ -1,0 +1,4 @@
+#!/bin/bash
+# Headless Blender, at most 3 at once on this machine: tools/bl script.py [-- args]
+here="$(cd "$(dirname "$0")" && pwd)"; script="$1"; shift
+exec python3 -I "$here/slot.py" blender 3 /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python-exit-code 1 -P "$script" "$@"
