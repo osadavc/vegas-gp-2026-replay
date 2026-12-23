@@ -1,33 +1,47 @@
 # The sound of the race
 
-**Rule:** measure, don't invent. No recording of an F1 car is in the site. The engines are built live from the race data and from levels measured in real 2026 recordings.
+Each of the 21 starters has a separate engine in `src/audio/vegas.worklet.js`. The audio clock drives the cars between picture updates. A click or key press enables audio. The volume, crowd and radio options live in the player bar. M mutes the replay.
 
-## Engines (`src/audio/vegas.worklet.js`, tables in `public/audio/engine.json`)
-| What | From |
-|---|---|
-| Revs, gear and every gear change of all 21 cars | the race's own telemetry, cleaned in `data/scripts/audio/drive.py` (0 s delay fits the onboards best) |
-| Level of engine lines 1 to 96 at each rev range, on and off the throttle, per team | ten official onboard clips of this race, matched to car and second (`align.py`, `orders.py`, `tables.py`) |
-| Sound from outside | trackside recordings of 2026 cars at Spa, Shanghai and Bahrain (`outside.py`) |
-| Gear changes | measured: a clean step in revs, about 1 dB of level, no bang |
-| Start | telemetry: about 4,000 rpm, up to about 12,000 for 8 to 10 s, down to 5,000 to 7,000 at the launch |
+## Engine recordings and race timing
 
-**Estimated:** Aston Martin (Honda) has no clip of its own and gets the average car. Williams borrows from the other Mercedes engines, Cadillac from the Ferrari ones, Racing Bulls (too little material) from Red Bull. How sound spreads round a car, tyre and plank scraping, and the level of other cars heard from a cockpit are set by hand.
+The replay uses the [Las Vegas onboards](https://www.youtube.com/watch?v=AEPr1TWEKhw), [Bahrain practice starts](https://www.youtube.com/watch?v=LJ7YwlN15gs) and [Spa trackside recordings](https://www.youtube.com/watch?v=CBNo1GQA8JI) already in the local research folder. No video soundtrack runs under the replay.
 
-## 3D
-Each car writes into its own line of air; each ear reads it where the sound had left the car. Falling pitch, delay and ground reflection follow from that. Head model: time and level difference between the ears. Ears are at the camera; aboard they use the onboard tables; helicopter and map listen from above the road behind the car. A slow fader evens out part of the loudness, as on TV.
+1. `track_rpm.py` finds the revs heard in each source. `align.py` matches the Vegas sections to a car and race time. `orders.py` measures how the engine changes with throttle and RPM.
+2. `bank.py` resamples short sections by crank angle. It aligns the firing harmonics, retains variation around them and reconstructs diffuse noise with fresh phases. Overlapping 32-cycle windows form a circular texture covering 128 firing cycles. Each engine has separate coast and drive textures at several rev ranges. The worklet interpolates between them at a common crank angle.
+3. `drive.py` estimates gear ratios from steady parts of each car's feed. It bridges gear changes with road speed and measured slip. During braking, a stale gear reading can be corrected when the revs and road speed fit a lower gear. The shift timing includes a 70 ms correction measured against the onboards. Pedals and wheel speed are stored at 10 Hz, gear changes at individual timestamps. The original visual telemetry is unchanged.
+4. The motor reads its texture at the resulting RPM. Wind, road rumble and transmission noise follow road speed. Intake cuts and throttle blips follow upshifts and downshifts. Sparks, smoke and lockups trigger separate metal and tyre sounds from the replay's effect list.
 
-## Everything else (`src/audio/scene.ts`)
-| Sound | Recording, all public domain on archive.org | Changes |
+**Limits.** These are resynthesized sounds. The index of exterior recordings by engine family is an estimate. Seven teams have their own onboard material. Williams uses the Mercedes mic, Cadillac uses Ferrari and Racing Bulls uses Red Bull. Aston Martin uses Alpine as a substitute because there is no clean Honda source here. Low revs have less reference material than the straights. Shift timing between feed samples, the strength of the surface sounds and the mix are estimates.
+
+## Listening positions
+
+The audio thread keeps separate rolling exhaust and air buffers for each car. For each listener it estimates where the car was when the sound left it, reads the delayed signal and applies distance filtering, direction, ground reflection and differences in arrival time and level between ears. Early stereo reflections and a diffuse tail approximate the street walls. Small picture timing corrections are spread over time to avoid pitch jumps.
+
+TV crossfades between trackside microphones with a quiet feed from the featured car. Chase blends the exhaust with that car's onboard mic. Helmet, nose and rear positions change the filtering or wind level. Helicopter and map use a virtual mic behind and above the featured car. Engine audio fades down at 4×. The race is quiet at 8× and 16×. Radio plays up to 1× and one-shot effects up to 2×.
+
+## Other sounds
+
+| Sound | Source | Treatment |
 |---|---|---|
-| Cheering | `aporee_56023_64048`, Roman Kurochkin, Dinamo stadium, Tbilisi | looped, rain drops lowered, treble raised |
-| Talking crowd | `CrowdTalkingLoudlyD.D.TeoliJr.`, D. D. Teoli Jr. | looped |
-| Wheel guns | `aporee_18693_21699`, Maciej Janasik, tyre shop, Poznan | cut, 24 to 49 % faster |
-| Fireworks | `aporee_51753_59116`, New Year 2021, Lisbon | cut |
-| Car off its jacks | made in code | |
-| Team radio | 16 real messages, played from Formula 1's own server (`public/audio/radio.json`), so they need internet | |
+| Cheering | Roman Kurochkin, Tbilisi stadium, archive.org `aporee_56023_64048` | Loop, rain reduced, treble lifted |
+| Talking crowd | D. D. Teoli Jr., archive.org `CrowdTalkingLoudlyD.D.TeoliJr.` | Loop |
+| Wheel guns | Maciej Janasik, Poznan tyre shop, archive.org `aporee_18693_21699` | Cut, played faster and timed to the animated crew |
+| Fireworks | New Year in Lisbon, archive.org `aporee_51753_59116` | Cut and delayed by distance |
+| Bodywork and barrier | Generated impact effects from OpenAI Sound | Trimmed, filtered and placed at the two collisions and Russell's wall impact in `incidents.py` |
+| Car off the jacks | Synthesized suspension thud | Timed to the pit crew |
+| Radio | 16 Formula 1 messages in `public/audio/radio.json` | Streamed from Formula 1, requires internet |
 
-Cuts are made by `data/scripts/audio/sounds.py`. Wheel guns follow the crew's timing in the picture; inside a stop that timing is estimated.
+## Rebuild and listen
 
-## Checks
-`uv run --with numpy --with scipy python data/scripts/audio/compare.py` renders our sound for all 24 onboard clips and measures both the same way. 2026-12-23, middle values: revs 82 rpm apart, engine lines 1.2 dB, spectrum 1.4 dB. These are the clips the tables were measured from, so this shows a faithful rebuild, not a test on unseen cars.
-`bun data/scripts/audio/render.ts out.wav <second> <length> inside:<car>|beside:<car>:<metres>` plays any moment without a browser.
+The generated files are in `public/audio`. A normal build needs no raw recordings, Python or downloading. To regenerate from the local research files, run these commands from the project root.
+
+```sh
+uv run --with numpy python data/scripts/audio/drive.py
+uv run --with numpy --with scipy python data/scripts/audio/bank.py
+```
+
+The first command uses the ignored OpenF1 feeds in `data/raw` and the tracked revs. The second also needs the local 48 kHz stereo WAVs named `race_onboards`, `pstart_bahrain26` and `track_spa26b` under `research/audio/wav`. The binary layout is in `motors.json` and `src/audio/race.ts`. Each row in `motors.bin` contains 128 × 256 little-endian signed 16-bit samples with a scale of 4096. `tables.py` supplies the wind and exhaust noise spectra in `engine.json`. `sounds.py` trims the crowd, wheel guns and fireworks.
+
+- Run `node data/scripts/audio/check.mjs` with the local server running. The test meters the actual Chrome mix through launch, mute, seeks, pause, fast-forward and finish. It disables external radio.
+- Run `bun data/scripts/audio/render.ts /tmp/seat.wav 20 12 inside:3` for an offline engine render, or `bun data/scripts/audio/render.ts /tmp/pass.wav 475 9 beside:3:12` for a trackside pass. Add `solo` to isolate the selected car.
+- Run `uv run --with numpy --with scipy python data/scripts/audio/compare.py` with the local WAVs to compare 24 sections of real onboards to the same driver and race time. These recordings also inform the engine bank. The comparison checks timing and spectral balance on known clips.

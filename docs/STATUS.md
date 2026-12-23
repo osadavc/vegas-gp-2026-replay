@@ -50,4 +50,5 @@ Open, only if the user asks: Haas improved version (`blender/cars/haas/out` unfi
 
 
 ## Sound (2026-12-23)
-Built: engines of all 21 cars from telemetry and measured levels, 3D hearing, crowd, wheel guns, fireworks, team radio, controls in the player bar (M). How it works, sources and checks: `docs/SOUND.md`. Costs at most a few frames per second. Not judged by ear yet.
+
+The 21 starters now use multi-cycle engine sounds rebuilt from onboards and trackside recordings. Gear changes follow cleaned telemetry. TV, chase and onboard views have separate mixes. The replay includes spatial crowd, wheel guns, contact effects, fireworks and streaming radio. M toggles sound. See `docs/SOUND.md` for sources, estimates and listening checks.
