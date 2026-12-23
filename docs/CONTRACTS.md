@@ -2,7 +2,7 @@
 
 A three.js + React site that rebuilds the whole 2026 Las Vegas Grand Prix (night race, 50 laps, 22 cars) from OpenF1 data
 (session 11420). The user wants: cars and track as exact and photorealistic as possible, cheering crowds, an extremely clean and
-cheerful UI, a scrubbable timeline, and views from every car including inside the cockpit. No audio for now.
+cheerful UI, a scrubbable timeline, and views from every car including inside the cockpit. Sound: `docs/SOUND.md`.
 
 Read this whole file first. Everything here is fixed unless the lead changes it; if something cannot work, message `main`.
 

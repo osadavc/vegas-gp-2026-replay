@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useSound } from '../audio/settings';
 import { clock, useReplay } from '../store';
 import { cameraByKey, CAMERAS } from './cameras';
 import type { Facts } from './facts';
@@ -17,6 +18,7 @@ export const SHORTCUTS: [keys: string[], what: string][] = [
   [['D'], 'Race data'],
   [['N'], 'Names above the cars'],
   [['O'], 'Small onboard picture'],
+  [['M'], 'Sound on or off'],
   [['H'], 'Hide everything'],
   [['F'], 'Full screen'],
 ];
@@ -56,6 +58,7 @@ export function useShortcuts(facts: Facts | null) {
         '-': () => faster(-1), '+': () => faster(1), '=': () => faster(1),
         c: () => app.setCamera(CAMERAS[(CAMERAS.findIndex((x) => x.mode === app.camera) + 1) % CAMERAS.length].mode),
         d: () => ui.set({ drawer: !ui.drawer }), n: () => app.set({ labels: !app.labels }), o: () => ui.set({ onboard: !ui.onboard }),
+        m: () => useSound.getState().set({ on: !useSound.getState().on }),
         h: () => app.set({ uiHidden: !app.uiHidden }), f: toggleFullscreen, '?': () => ui.set({ help: true }),
         Home: () => app.seek(0), End: () => app.seek(facts.winnerFinish),
         Escape: () => (app.uiHidden ? app.set({ uiHidden: false }) : ui.set({ drawer: false })),

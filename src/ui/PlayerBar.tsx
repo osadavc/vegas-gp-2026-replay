@@ -1,3 +1,4 @@
+import { useSound } from '../audio/settings';
 import { useReplay } from '../store';
 import { IconButton, Popover } from './bits';
 import { CAMERAS } from './cameras';
@@ -21,6 +22,7 @@ export function PlayerBar() {
       {!phone && <Elapsed />}
       <div className="mr-4 ml-3 min-w-0 flex-1 max-[759px]:order-first max-[759px]:mx-1 max-[759px]:mb-1 max-[759px]:basis-full"><Timeline /></div>
       {phone && <span className="flex-1" />}
+      <SoundControl />
       <CameraPicker />
       <button type="button" aria-expanded={drawer} aria-label="Race data" title="Race data (D)" onClick={() => set({ drawer: !drawer })} className="btn press hover-wash aria-expanded:bg-wash"><Icon name="data" /><span className="max-[999px]:hidden">Race data</span></button>
       {!phone && <IconButton icon="help" label="Help and shortcuts" keys="?" onClick={() => set({ help: true })} />}
@@ -42,6 +44,32 @@ function Speed() {
         <div className="flex gap-0.5">
           {RATES.map((r) => <button key={r} type="button" aria-pressed={r === rate} onClick={() => { setRate(r); close(); }} className={`press num h-9 min-w-11 font-semibold ${r === rate ? 'bg-ink text-night' : 'hover-wash'}`}>{rateText(r)}</button>)}
         </div>
+      )}
+    </Popover>
+  );
+}
+
+const Switch = ({ on, icon, children, onClick }: { on: boolean; icon: 'radio' | 'crowd'; children: string; onClick: () => void }) => (
+  <button type="button" role="switch" aria-checked={on} onClick={onClick} className="press hover-wash flex h-10 w-full items-center gap-2.5 px-2.5 font-semibold">
+    <Icon name={icon} size="1.25rem" className="text-soft" />{children}<span className="flex-1" />
+    <span className={`h-5 w-9 p-0.5 transition-colors duration-150 ${on ? 'bg-(--up)' : 'bg-wash'}`}><span className={`block size-4 bg-ink transition-transform duration-150 ease-(--ease-out) ${on ? 'translate-x-4' : ''}`} /></span>
+  </button>
+);
+
+function SoundControl() {
+  const { on, volume, radio, crowd, set } = useSound(), heard = on && volume > 0;
+  return (
+    <Popover label={heard ? 'Sound' : 'Sound, muted'} className="w-[17rem]" trigger="btn btn-icon press" button={() => <Icon name={heard ? 'sound' : 'mute'} />}>
+      {() => (
+        <>
+          <div className="flex h-11 items-center gap-1 pr-3">
+            <button type="button" aria-label={heard ? 'Mute' : 'Turn the sound on'} title={`${heard ? 'Mute' : 'Turn the sound on'} (M)`} onClick={() => set(heard ? { on: false } : { on: true, volume: volume || 0.8 })} className="btn btn-icon press hover-wash"><Icon name={heard ? 'sound' : 'mute'} /></button>
+            <input type="range" min={0} max={100} value={Math.round((on ? volume : 0) * 100)} aria-label="Volume" onChange={(e) => set({ on: true, volume: Number(e.target.value) / 100 })} className="volume min-w-0 flex-1" style={{ '--v': `${(on ? volume : 0) * 100}%` } as React.CSSProperties} />
+          </div>
+          <Switch on={radio} icon="radio" onClick={() => set({ radio: !radio })}>Team radio</Switch>
+          <Switch on={crowd} icon="crowd" onClick={() => set({ crowd: !crowd })}>Crowd</Switch>
+          <p className="px-2.5 pt-1 pb-1.5 text-xs text-soft">Best with headphones: every car sounds from where it is.</p>
+        </>
       )}
     </Popover>
   );

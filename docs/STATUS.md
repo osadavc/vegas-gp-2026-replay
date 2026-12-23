@@ -47,3 +47,7 @@ Fixed in the check:
 
 Open, only if the user asks: Haas improved version (`blender/cars/haas/out` unfinished, do not publish), Racing Bulls round, Turn 17 exit (`data/geo/pending/SWAP_T17.md`), sides of passes the video does not show, small signs, sound. The user's open Blender scene holds the car versions from before this pass.
 
+
+
+## Sound (2026-12-23)
+Built: engines of all 21 cars from telemetry and measured levels, 3D hearing, crowd, wheel guns, fireworks, team radio, controls in the player bar (M). How it works, sources and checks: `docs/SOUND.md`. Costs at most a few frames per second. Not judged by ear yet.

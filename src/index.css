@@ -98,3 +98,10 @@ button { cursor: pointer; }
   *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; }
 }
 @media (prefers-contrast: more) { :root { --soft: #e4dfea; --faint: #c9c2d3; --line: rgb(255 246 240 / 0.35); } .panel { outline: 1px solid var(--line); } }
+
+/* Volume */
+.volume { appearance: none; height: 1.75rem; background: none; cursor: pointer; }
+.volume::-webkit-slider-runnable-track { height: 4px; background: linear-gradient(to right, var(--color-ink) var(--v), var(--color-wash) var(--v)); }
+.volume::-moz-range-track { height: 4px; background: linear-gradient(to right, var(--color-ink) var(--v), var(--color-wash) var(--v)); }
+.volume::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; margin-top: -5px; background: var(--color-ink); border: 0; }
+.volume::-moz-range-thumb { width: 14px; height: 14px; border-radius: 0; background: var(--color-ink); border: 0; }

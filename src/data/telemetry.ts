@@ -121,6 +121,9 @@ async function readBuffer(r: Response, expected: number, onFraction: (f: number)
   return out.buffer;
 }
 
+/** The bytes as they arrived, for the sound engine. */
+export const raw: { telemetry: ArrayBuffer | null } = { telemetry: null };
+
 export async function loadRace(onProgress: (fraction: number, label: string) => void): Promise<{ race: RaceMeta; track: TrackData; telemetry: Telemetry }> {
   const base = `${import.meta.env.BASE_URL}data/`;
   onProgress(0, 'Loading the race');
@@ -130,6 +133,7 @@ export async function loadRace(onProgress: (fraction: number, label: string) => 
   const expected = Math.max(...race.channels.map((c) => c.offset + c.stride * race.drivers.length));
   const buffer = await readBuffer(await fetchOk(`${base}telemetry.bin`), expected, (f) => onProgress(0.05 + 0.95 * f, 'Loading every car'));
   if (buffer.byteLength < expected) throw new Error('telemetry.bin does not match race.json; rebuild with data/scripts/race/build.py');
+  raw.telemetry = buffer;
   const telemetry = createTelemetry(race, buffer);
   onProgress(1, 'Cars ready');
   return { race, track, telemetry };

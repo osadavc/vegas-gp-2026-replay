@@ -21,6 +21,7 @@ import { Labels } from './labels';
 import { Mirrors } from './render/mirrors';
 import { MOVERS, Pipeline } from './render/pipeline';
 import { Smoke } from './render/smoke';
+import { RaceSound } from '../audio';
 import { makeAmbientMap, ReflectionProbe } from './render/probe';
 import { film, makeGrainTexture, shared, TAILS } from './render/shading';
 
@@ -44,6 +45,7 @@ declare global {
   interface Window {
     __READY__?: boolean;
     __replay?: Record<string, unknown>;
+    __sound?: RaceSound;
     __stats?: { fps: number; calls: number; triangles: number; ms: number; scale: number; tier: string };
   }
 }
@@ -74,7 +76,7 @@ export class Engine {
   readonly root = new THREE.Group();
   readonly labels: Labels;
   private pipeline: Pipeline; private probe!: ReflectionProbe; private lights: Floodlights; private sky: Sky; private mirrors: Mirrors;
-  private field: CarField; private env!: Environment; private director: Director; private sampler: CarSampler; private panels: LightPanels; private showLights = new ShowLights(); private fireworks = new Fireworks(5258.7); private screens: THREE.MeshStandardMaterial[] = []; private smoke!: Smoke; private shutterTime = SHUTTER;
+  private field: CarField; private env!: Environment; private director: Director; private sampler: CarSampler; private panels: LightPanels; private showLights = new ShowLights(); private fireworks = new Fireworks(5258.7); readonly sound = new RaceSound(() => this.fireworks.bangs()); private screens: THREE.MeshStandardMaterial[] = []; private smoke!: Smoke; private shutterTime = SHUTTER;
   private now = makeShot(); private from = makeShot(); private prev = makeShot(); private mix = makeShot();
   private mode: CameraMode; private focus: number; private old: { mode: CameraMode; focus: number } | null = null; private blend = 1;
   private lastT = 0; private first = true; private running = false; private disposed = false;
@@ -114,7 +116,7 @@ export class Engine {
     shared.uGrain.value = makeGrainTexture(this.quality.anisotropy);
     this.controls();
     const s = useReplay.getState();
-    window.__replay = { seek: s.seek, setCamera: s.setCamera, setFocus: s.setFocus, setRate: s.setRate, play: s.play, pause: s.pause };
+    window.__sound = this.sound; window.__replay = { seek: s.seek, setCamera: s.setCamera, setFocus: s.setFocus, setRate: s.setRate, play: s.play, pause: s.pause };
   }
 
   private indexOf(n: number) { const i = useReplay.getState().race!.drivers.findIndex((d) => d.number === n); return i < 0 ? 0 : i; }
@@ -272,6 +274,7 @@ export class Engine {
 
     this.shutterTime = (this.as === 'tv' || this.as === 'heli' ? SHUTTER_TV : SHUTTER) * this.blurOn; film.shutter = this.quality.motionBlur && !this.pose ? this.shutterTime : 0;
     this.field.update(t, c, this.who, this.old ? 'chase' : this.as);
+    this.sound.frame(dt, { camera: c, as: this.pose ? 'tv' : this.as, who: this.who, cut: this.now.cut, flying: this.blend < 1, jumped, cars: this.field.states });
     this.tails(c); this.hotAir(t, c);
     const map = this.mode === 'map' && this.blend >= 1; this.line.visible = map; shared.uHaze.value = map ? 0 : 1;
     const f = this.field.states[this.who];
@@ -451,5 +454,5 @@ export class Engine {
     }
   }
 
-  dispose() { bigPicture.onboard = null; this.disposed = true; this.running = false; this.cleanup.forEach((f) => f()); this.labels.root.remove(); this.scene.remove(this.root); }
+  dispose() { this.sound.dispose(); bigPicture.onboard = null; this.disposed = true; this.running = false; this.cleanup.forEach((f) => f()); this.labels.root.remove(); this.scene.remove(this.root); }
 }

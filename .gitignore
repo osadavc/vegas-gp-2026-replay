@@ -29,3 +29,6 @@ data/geo/pending/circuit/restore_live_*
 *.log
 blender/cars/for_blender
 blender/**/compare_*.jpg
+research/audio/src
+research/audio/wav
+research/audio/free

@@ -21,13 +21,15 @@ export class Fireworks {
   readonly mesh = new THREE.Points(new THREE.BufferGeometry(), new THREE.ShaderMaterial());
   readonly light = new THREE.Color(0, 0, 0);
   private u = { uT: { value: 0 }, uHalf: { value: 450 } };
-  private bursts: { t: number; colour: V3; power: number }[] = [];
+  private bursts: { t: number; colour: V3; power: number; at: V3 }[] = [];
   private built = false;
 
   constructor(private start = 5258.7) { this.mesh.name = 'fireworks'; this.mesh.visible = false; this.mesh.frustumCulled = false; this.mesh.matrixAutoUpdate = false; this.mesh.renderOrder = 3; }
 
   /** Fills the buffers (about 50 ms): call it once while the page is still streaming, so nothing stutters at the flag. */
   prepare() { if (!this.built) this.build(); return this.mesh; }
+  /** When (race time), where and how big: for the sound. */
+  bangs() { this.prepare(); return this.bursts.map((b) => ({ t: this.start + b.t, x: b.at[0], y: b.at[1], z: b.at[2], power: b.power })); }
   update(t: number) {
     const now = t - this.start; this.light.setRGB(0, 0, 0);
     if (now < 0 || now > LENGTH + 30) { this.mesh.visible = false; return; }
@@ -51,7 +53,7 @@ export class Fireworks {
         if (kind < 0.45) for (let i = 0; i < 130; i++) { const d = ball(), v = size * 1.7 * spread(0.9, 1.06); star(q, [d[0] * v, d[1] * v, d[2] * v], boom, spread(1.9, 2.7), 1.7, 0, c, 60, 5, 0.06); }
         else if (kind < 0.75) for (let i = 0; i < 26; i++) { const d = ball(), v = size * 1.05 * spread(0.8, 1.15); star(q, [d[0] * v, Math.abs(d[1]) * v * 0.9 + 6, d[2] * v], boom, spread(2.8, 3.8), 0.75, 1, GOLD, 40, 9, 0.075); }
         else for (let i = 0; i < 80; i++) { const d = ball(), v = size * 1.5 * spread(0.35, 1); star(q, [d[0] * v, d[1] * v, d[2] * v], boom, spread(1.9, 3), 1.5, 2, i % 3 ? c : GREEN, 34, 1, 0.05); }
-        this.bursts.push({ t: boom, colour: c, power: size / 60 });
+        this.bursts.push({ t: boom, colour: c, power: size / 60, at: q });
         smoke(q, boom + 0.2, c, 0.16); smoke([q[0] + 9, q[1] - 22, q[2] - 7], boom + 0.5, c, 0.14); smoke([p[0], p[1] + up * 0.35, p[2]], boom, RED, 0.10);
       }
       // Mines from the roof itself: a row of red flares, and smoke that stays red while they burn
