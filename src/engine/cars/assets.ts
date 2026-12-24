@@ -43,11 +43,14 @@ const frame = () => new Promise<void>((r) => { let done = false; const go = () =
  * Sends a big picture to the graphics card in strips, one per frame. A 4096 livery in one piece stops the replay for an eighth of a second,
  * and cars come close, and need theirs, in the middle of a shot.
  */
-export async function uploadInStrips(renderer: THREE.WebGLRenderer, texture: THREE.Texture, strips = 16): Promise<void> {
+export async function uploadInStrips(renderer: THREE.WebGLRenderer, texture: THREE.Texture): Promise<void> {
   const bitmap = texture.image as ImageBitmap;
-  if (!(bitmap instanceof ImageBitmap) || bitmap.height < 2048) { renderer.initTexture(texture); return; }
+  if (!(bitmap instanceof ImageBitmap) || bitmap.width * bitmap.height <= 1024 * 1024 || texture.flipY || !texture.generateMipmaps) {
+    renderer.initTexture(texture); return;
+  }
+  const strips = Math.ceil(bitmap.width * bitmap.height / (1024 * 1024)), release = texture.onUpdate;
   const { width, height } = bitmap, step = Math.ceil(height / strips), at = new THREE.Vector2();
-  texture.onUpdate = null as never; texture.source = new THREE.Source({ width, height } as unknown as HTMLImageElement);
+  texture.onUpdate = null; texture.source = new THREE.Source({ width, height } as unknown as HTMLImageElement);
   texture.source.dataReady = false; texture.needsUpdate = true; renderer.initTexture(texture);   // only the room for it
   texture.generateMipmaps = false;
   for (let y = 0; y < height; y += step) {
@@ -57,7 +60,8 @@ export async function uploadInStrips(renderer: THREE.WebGLRenderer, texture: THR
     if (y + h >= height) texture.generateMipmaps = true;   // the smaller sizes are made once, after the last strip
     renderer.copyTextureToTexture(part, texture, null, at.set(0, y)); (part.image as unknown as ImageBitmap).close(); part.dispose();
   }
-  bitmap.close();
+  // A glTF image can back several textures. Only its owner may close it.
+  release?.(texture);
 }
 
 const models = new Map<string, Promise<THREE.Group | null>>(), baked = new Map<string, THREE.Group>();

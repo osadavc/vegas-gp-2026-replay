@@ -20,6 +20,8 @@ export { pitStopState } from './pit';
 export type { PitStopState } from './pit';
 
 export interface CrowdProps {
+  /** The main scene may skip a refresh on fast displays. */
+  draw?: React.RefObject<boolean>;
   /** Most people on the whole circuit. */
   limit?: number;
   /** Fill plausible test stands when crowd_zones.json is missing. */
@@ -27,7 +29,7 @@ export interface CrowdProps {
   onReady?: (system: CrowdSystem) => void;
 }
 
-export function Crowd({ limit = 80000, fallback = true, onReady }: CrowdProps) {
+export function Crowd({ limit = 80000, fallback = true, onReady, draw }: CrowdProps) {
   const gl = useThree((s) => s.gl); const track = useReplay((s) => s.track), race = useReplay((s) => s.race);
   const telemetry = useReplay((s) => s.telemetry); const [assets, setAssets] = useState<CrowdAssets | null>(null), [pit, setPit] = useState<PitSystem | null>(null), [staff, setStaff] = useState<Zone[]>([]);
   const [system, setSystem] = useState<CrowdSystem | null>(null); const ready = useRef(onReady); ready.current = onReady;
@@ -44,6 +46,12 @@ export function Crowd({ limit = 80000, fallback = true, onReady }: CrowdProps) {
     try { made = new PitSystem(assets, system.shared, track, race, telemetry, staff, system.mood.cars); setPit(made); } catch (e) { console.error('Pit crews could not load', e); }
     return () => { made?.dispose(); setPit(null); };
   }, [system, assets, track, race, telemetry, staff]);
-  useFrame(({ camera }) => { if (system) { const { telemetry, race: r } = useReplay.getState(), busy = pit ? pit.stats.mid * 1.7 : 0; if (Math.abs(busy - system.share) > 45) system.share = busy; system.update(clock.t, camera as PerspectiveCamera, telemetry, r); pit?.update(clock.t, camera as PerspectiveCamera); } });
+  useFrame(({ camera }) => {
+    if (!system || draw?.current === false) return;
+    const { telemetry, race: r } = useReplay.getState(), busy = pit ? pit.stats.mid * 1.7 : 0;
+    if (Math.abs(busy - system.share) > 45) system.share = busy;
+    system.update(clock.t, camera as PerspectiveCamera, telemetry, r);
+    pit?.update(clock.t, camera as PerspectiveCamera);
+  });
   return system ? <><primitive object={system.group} dispose={null} />{pit && <primitive object={pit.group} dispose={null} />}</> : null;
 }

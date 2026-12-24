@@ -89,27 +89,33 @@ export class CarField {
     if (this.quality.heroCars >= 3) for (const car of queue.slice(0, this.keepHeroes)) if (car.team.manifest) { while (this.pendingHeroes() > 0) await rest(); await this.fetch(car.index, 0); await this.turn(); }
   }
 
-  update(t: number, camera: THREE.PerspectiveCamera, focusIndex: number, mode: string) {
+  private moreWheels = false;
+  get settling() { return this.moreWheels || this.pendingHeroes() > 0; }
+
+  update(t: number, camera: THREE.PerspectiveCamera, focusIndex: number, mode: string, preview = false) {
     this.frame++;
     const zoom = Math.tan((camera.fov * Math.PI) / 360) / Math.tan((25 * Math.PI) / 180), eye = camera.position;
     for (let i = 0; i < this.cars.length; i++) this.sampler.read(i, t, this.states[i]);
     for (const o of this.order) { const s = this.states[o.i]; o.d = Math.hypot(s.x - eye.x, s.y - eye.y, s.z - eye.z) * zoom; }
     this.order.sort((a, b) => a.d - b.d);
-    let heroes = 0, blurred = false; this.wanting = 0;
+    let heroes = 0, blurred = false; this.wanting = 0; this.moreWheels = false;
     for (const { i, d } of this.order) {
       const car = this.cars[i], s = this.states[i], focus = i === focusIndex;
       const near = Math.max(9, car.team.limit(0) ?? 20), mid = Math.max(45, car.team.limit(1) ?? 90), slack = car.active === 0 ? 1.15 : 1;
       let level = d < mid ? 1 : 2;
       if (mode !== 'map' && s.visible && ((focus && d < Math.max(near, 40)) || (d < near * slack && heroes < this.quality.heroCars))) {
         heroes++; level = 0; this.heroUse.set(i, this.frame);
-        if (!car.ready(0)) { this.wanting++; void this.fetch(i, focus ? 1 : 0); }
+        if (!preview && !car.ready(0)) { this.wanting++; void this.fetch(i, focus ? 1 : 0); }
       }
       car.hideHelmet = focus && (mode === 'cockpit' || mode === 'visor');
       car.hideHousing = focus && mode === 'tcam';
       car.show(level, s.visible);
       const crew = this.sampler.crewState(i, t);
       car.setCompound(crew ? (crew.wheels.includes('new') ? crew.after : crew.before) : this.sampler.compound(car.driver.number, t));
-      if (!blurred && car.active >= 0 && car.active < 2 && d < 60 && car.wantsBlur(car.active)) { car.makeBlur(car.active); blurred = true; }
+      if (!preview && car.active >= 0 && car.active < 2 && d < 60 && car.wantsBlur(car.active)) {
+        if (blurred) this.moreWheels = true;
+        else { car.makeBlur(car.active); blurred = true; }
+      }
       if (s.visible) car.apply(s, this.sampler.spin(s.dist, car.team.radiusFront), this.sampler.spin(s.dist, car.team.radiusRear));
       this.shadows.set(i, s);
     }

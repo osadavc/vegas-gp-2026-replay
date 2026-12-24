@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { advanceClock, clock, useReplay } from '../store';
 import type { CameraMode } from '../types';
 import { copyShot, Director, makeShot, type Shot } from './camera/director';
+import { uploadInStrips } from './cars/assets';
 import { CarField } from './cars/field';
 import { CarSampler } from './cars/state';
 import { clamp, smooth } from './core/math';
@@ -87,12 +88,16 @@ export class Engine {
   private tick = 0;
   private cleanup: (() => void)[] = [];
 
-  constructor(private renderer: THREE.WebGLRenderer, private scene: THREE.Scene, private camera: THREE.PerspectiveCamera, private element: HTMLElement) {
+  constructor(private renderer: THREE.WebGLRenderer, private scene: THREE.Scene, private camera: THREE.PerspectiveCamera, private element: HTMLElement, private invalidate: () => void) {
     const { race, track, telemetry, focus, camera: mode } = useReplay.getState();
     const gl = renderer.getContext(), info = gl.getExtension('WEBGL_debug_renderer_info');
     skipRepeatedArrays(gl as WebGL2RenderingContext);
     const picked = pickQuality(info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '');
-    this.quality = picked.quality; this.fixed = !/[?&]auto=1/.test(location.search) && (picked.forced || navigator.webdriver);
+    this.fixed = !/[?&]auto=1/.test(location.search) && (picked.forced || navigator.webdriver);
+    // Leave some GPU time for input and compositing even on fast laptops. Keep the full preset for explicit quality and capture tools.
+    this.quality = !this.fixed && picked.quality.tier === 'high'
+      ? { ...picked.quality, maxDpr: 1.25, shadow: 1536, probeSize: 128, ease: 1 }
+      : picked.quality;
     this.track = new TrackMath(track!); this.sampler = new CarSampler(race!, telemetry!, this.track);
     this.mode = mode; this.focus = this.indexOf(focus);
     renderer.info.autoReset = false; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
@@ -132,7 +137,15 @@ export class Engine {
     // Upload every picture now, one per frame once the race runs; otherwise each would stop the first frame that shows it.
     const list = new Set<THREE.Texture>();
     o.traverse((x) => { const m = (x as THREE.Mesh).material; if (m) for (const one of Array.isArray(m) ? m : [m]) for (const v of Object.values(one)) if (v instanceof THREE.Texture && !(v as THREE.CubeTexture).isCubeTexture && !v.isRenderTargetTexture && !this.uploaded.has(v)) list.add(v); });
-    for (const x of list) { this.uploaded.add(x); if (x.image) this.renderer.initTexture(x); if (this.running) await new Promise((r) => requestAnimationFrame(r)); }
+    for (const x of list) {
+      if (!x.image || this.uploaded.has(x)) continue;
+      this.uploaded.add(x);
+      if (this.running) {
+        await new Promise((r) => requestAnimationFrame(r));
+        await uploadInStrips(this.renderer, x);
+      } else this.renderer.initTexture(x);
+    }
+    if (this.running && !this.disposed) this.invalidate();
   }
   private uploaded = new WeakSet<THREE.Texture>();
 
@@ -164,8 +177,9 @@ export class Engine {
     this.env.group.add(this.lights.faces(), this.lights.glare(), this.panels.group);
     this.root.add(this.env.group);
     say(0.93, 'Warming up the tyres');
+    this.sound.prepare();
     await Promise.all([this.compile(this.root), this.pipeline.warm()]);
-    this.running = true;
+    this.running = true; this.invalidate();
     // Open the curtain only when frames really run: three quick ones in a row.
     const until = performance.now() + 12000;
     for (let quick = 0, last = performance.now(); quick < 3 && performance.now() < until && !this.disposed;) {
@@ -181,7 +195,7 @@ export class Engine {
     if (lamps) { await this.compile(lamps); this.env.group.add(lamps); }
     show.visible = true; await this.compile(show); show.visible = false; this.env.group.add(show);
     this.env.group.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined; if (m?.name === 'M_LedLive' && !this.screens.includes(m)) this.screens.push(m); });
-    this.streamed = true;
+    this.streamed = true; this.jumped ||= !clock.playing; this.invalidate();
   }
 
   /** Whose camera the very first picture looks through. */
@@ -195,9 +209,10 @@ export class Engine {
       if (e.pointerId !== id) return; const dx = e.clientX - x, dy = e.clientY - y; x = e.clientX; y = e.clientY; const d = this.director;
       if (this.mode === 'orbit') { d.orbit.yaw -= dx * 0.0055; d.orbit.pitch = clamp(d.orbit.pitch + dy * 0.004, 0.015, 1.45); }
       else { d.peek.yaw = clamp(d.peek.yaw - dx * 0.0032, -2.6, 2.6); d.peek.pitch = clamp(d.peek.pitch - dy * 0.0024, -0.6, 0.6); }
+      this.invalidate();
     };
-    const up = (e: PointerEvent) => { if (e.pointerId === id) id = -1; };
-    const wheel = (e: WheelEvent) => { if (this.mode !== 'orbit') return; e.preventDefault(); this.director.orbit.dist = clamp(this.director.orbit.dist * Math.exp(e.deltaY * 0.0011), 1.7, 34); };
+    const up = (e: PointerEvent) => { if (e.pointerId === id) { id = -1; this.invalidate(); } };
+    const wheel = (e: WheelEvent) => { if (this.mode !== 'orbit') return; e.preventDefault(); this.director.orbit.dist = clamp(this.director.orbit.dist * Math.exp(e.deltaY * 0.0011), 1.7, 34); this.invalidate(); };
     el.addEventListener('pointerdown', down); el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('wheel', wheel, { passive: false });
     this.dragging = () => id !== -1;
     this.cleanup.push(() => { el.removeEventListener('pointerdown', down); el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); el.removeEventListener('wheel', wheel); });
@@ -219,8 +234,9 @@ export class Engine {
   private soon = new Map<number, number>();
   /** The director is a function of time, so the next cuts are known: their cars are fetched before they are needed and kept until then. One look ahead every third frame. */
   private ahead(t: number, jumped: boolean) {
-    if (jumped || this.mode !== 'tv') this.soon.clear(); if (this.mode !== 'tv') return;
-    if (clock.playing && this.tick % 3 === 0) {
+    if (jumped || this.mode !== 'tv' || !clock.playing) this.soon.clear();
+    if (this.mode !== 'tv' || !clock.playing) return;
+    if (this.tick % 3 === 0) {
       const at = t + (1 + (this.tick / 3) % 10) * clock.rate, n = this.next; this.director.shot('tv', this.focus, at, this.carOf(this.focus), n);
       if (n.attached && ON_CAR_MODE.test(n.as)) this.soon.set(n.who, Math.max(at + clock.rate, this.soon.get(n.who) ?? 0));
     }
@@ -232,12 +248,32 @@ export class Engine {
   private get who() { const w = (this.now as { who?: number }).who; return this.now.attached && w !== undefined ? w : this.focus; }
   private carOf(i: number) { return this.field.cars[i] ?? null; }
 
+  get automatic() { return !this.fixed; }
+
+  /** Keep the canvas and all HDR passes within the same pixel budget. The HTML controls stay native resolution. */
+  pixelRatio(width: number, height: number) {
+    const max = this.automatic ? Math.sqrt((1920 * 1080) / (width * height)) : 1.5;
+    return Math.min(this.quality.maxDpr, window.devicePixelRatio || 1, max);
+  }
+
+  private preview = false;
+  /** Paused pictures can sleep once the camera, shutter and newly loaded cars have settled. */
+  get needsFrame() {
+    if (!this.running) return false;
+    const { yaw, pitch } = this.director.peek;
+    return clock.playing || !useReplay.getState().ready || this.blend < 1 || this.pipeline.dissolving ||
+      (!this.dragging() && (yaw !== 0 || pitch !== 0)) ||
+      Math.abs(this.blurOn - (this.mode === 'orbit' ? 0 : 1)) > 0.001 ||
+      (!this.preview && (this.lacking >= 0 || this.field.wanting > 0 || this.field.settling));
+  }
+
   /** Step 1 of a frame: time, camera, cars. */
   update(dt: number) {
     if (!this.running) { advanceClock(0); return; }
     dt = Math.min(dt, 0.1); advanceClock(dt);
     const t = clock.t, state = useReplay.getState(), wantMode = state.camera, wantFocus = this.indexOf(state.focus);
-    const jumped = this.first || Math.abs(t - this.lastT - clock.dt) > 0.6, d = this.director, c = this.camera;
+    const jumped = this.first || (this.preview && !state.scrubbing) || Math.abs(t - this.lastT - clock.dt) > 0.6, d = this.director, c = this.camera;
+    this.preview = state.scrubbing;
     d.aspect = c.aspect;
     if (wantMode !== this.mode || wantFocus !== this.focus) {
       const was = { mode: this.mode, focus: this.focus }; this.mode = wantMode; this.focus = wantFocus; d.peek.yaw = d.peek.pitch = 0;
@@ -250,7 +286,7 @@ export class Engine {
     if (jumped) { this.old = null; this.blend = 1; }
     if (!this.dragging()) { const k = Math.exp(-dt * 5); d.peek.yaw = Math.abs(d.peek.yaw) < 0.001 ? 0 : d.peek.yaw * k; d.peek.pitch = Math.abs(d.peek.pitch) < 0.001 ? 0 : d.peek.pitch * k; }
     const lens = this.aim(this.mode, this.focus, t, this.now), held = this.field.held; held.clear(); held.add(this.focus).add(this.who); if (this.old) held.add(this.old.focus);
-    if (lens >= 0 && !this.pose) { held.add(lens); void this.field.fetch(lens, 2); }
+    if (lens >= 0 && !this.pose && !this.preview) { held.add(lens); void this.field.fetch(lens, 2); }
     this.ahead(t, jumped);
     // The full car is there: television cuts to its camera, a camera the viewer picked glides in from behind the car.
     if (this.lacking >= 0 && lens < 0 && !jumped && this.mode !== 'tv' && this.now.attached && ON_CAR_MODE.test(this.as)) { this.old = { mode: 'chase', focus: this.focus }; this.blend = 0; }
@@ -273,7 +309,7 @@ export class Engine {
     this.blurOn = this.first ? still : this.blurOn + (still - this.blurOn) * Math.min(1, dt * 6);
 
     this.shutterTime = (this.as === 'tv' || this.as === 'heli' ? SHUTTER_TV : SHUTTER) * this.blurOn; film.shutter = this.quality.motionBlur && !this.pose ? this.shutterTime : 0;
-    this.field.update(t, c, this.who, this.old ? 'chase' : this.as);
+    this.field.update(t, c, this.who, this.old ? 'chase' : this.as, this.preview);
     this.sound.frame(dt, { camera: c, as: this.pose ? 'tv' : this.as, who: this.who, cut: this.now.cut, flying: this.blend < 1, jumped, cars: this.field.states });
     this.tails(c); this.hotAir(t, c);
     const map = this.mode === 'map' && this.blend >= 1; this.line.visible = map; shared.uHaze.value = map ? 0 : 1;
@@ -287,7 +323,7 @@ export class Engine {
     // Shutter: the same camera a moment earlier, exact because cameras are functions of time.
     this.pipeline.movers.length = 0;
     const travel = this.shutterTime * f.v;
-    this.shutter = this.blend >= 1 && this.blurOn > 0.02 && this.quality.motionBlur && this.mode !== 'map' && !this.pose;
+    this.shutter = !this.preview && this.blend >= 1 && this.blurOn > 0.02 && this.quality.motionBlur && this.mode !== 'map' && !this.pose;
     shared.uRoadMotion.value.set(0, 0);
     if (this.shutter) {
       this.aim(this.mode, this.focus, t - this.shutterTime, this.prev);
@@ -304,7 +340,7 @@ export class Engine {
     const x = this.pipeline.exposed; x.shutter = this.shutter ? this.shutterTime : 1 / 160; x.before.copy(this.shutter ? this.a.matrixWorldInverse : c.matrixWorldInverse); x.keep = this.now.attached ? 3.2 : 0.5;
     this.jumped ||= jumped; this.lastT = t; this.first = false; (window as unknown as { __STREAMED__?: boolean }).__STREAMED__ = this.complete;
     this.lens(c, f);
-    if (this.pipeline.spend.smoke) this.smoke.update(t, c, this.field.states, this.now.attached ? this.who : -1); else this.smoke.count = 0;
+    if (!this.preview && this.pipeline.spend.smoke) this.smoke.update(t, c, this.field.states, this.now.attached ? this.who : -1); else this.smoke.count = 0;
   }
 
   /** Focus and film: long broadcast zooms trackside, small sensors with everything sharp on the car. */
@@ -365,12 +401,12 @@ export class Engine {
     // Heavy side jobs take turns, so no single frame carries two: one frame in three filters the reflections, the others may draw a mirror.
     // One side of the reflections every second frame, on the frames without the small picture.
     const turn = this.tick % 3, n = this.tick++, every = EASE[this.eased].probe;
-    if (this.jumped || n % every === 0) this.probe.update(this.scene, f.x, f.y + 0.75, f.z, this.jumped, n % (every === 1 ? 3 : every * 2) === 0);
+    if (!this.preview && (this.jumped || n % every === 0)) this.probe.update(this.scene, f.x, f.y + 0.75, f.z, this.jumped, n % (every === 1 ? 3 : every * 2) === 0);
     // In the driver's view each mirror is redrawn every third frame; from outside they are a few pixels wide, so every sixth is enough.
     const seat = this.as === 'cockpit' || this.as === 'visor';
-    if (car && this.as !== 'nose' && this.as !== 'rear' && (this.jumped || (Math.floor(this.tick / 3) % EASE[this.eased].mirrors === 0 && (turn === 1 || (seat && turn === 2)))) && this.camera.position.distanceTo(car.root.position) < 9) this.mirrors.update(this.scene, car, this.jumped);
+    if (!this.preview && car && this.as !== 'nose' && this.as !== 'rear' && (this.jumped || (Math.floor(this.tick / 3) % EASE[this.eased].mirrors === 0 && (turn === 1 || (seat && turn === 2)))) && this.camera.position.distanceTo(car.root.position) < 9) this.mirrors.update(this.scene, car, this.jumped);
     const jumped = this.jumped; this.jumped = false;
-    this.drawSmall(states[this.focus].visible, jumped);
+    if (!this.preview) this.drawSmall(states[this.focus].visible, jumped);
     const onCar = /tcam|nose|rear|visor|cockpit/.test(this.as);
     bigPicture.onboard = onCar && this.now.attached && !this.pose ? this.who : null;
     this.mood(onCar); shared.uAerial.value.x = this.mode === 'map' ? 0 : THREE.MathUtils.smoothstep(this.camera.position.y - f.y, 4, 60);
@@ -383,7 +419,7 @@ export class Engine {
     this.pipeline.finish(this.camera, this.shutter ? this.toPrev : null, dt, (this.lastT * 61.7) % 97);
     const place = (i: number) => (i === this.focus ? -1 : this.sampler.telemetry.value(i, 'position', this.lastT));
     this.labels.update(useReplay.getState().labels, states, this.camera, width, height, this.focus, this.mode, states.map((_, i) => i).sort((a, b) => place(a) - place(b)));
-    this.measure(dt, performance.now() - started);
+    this.measure(jumped ? 0 : dt, performance.now() - started);
   }
 
   /** Matched to the race video: onboard cameras see more city colour on the road and darker fences than the long lenses beside the track. */
@@ -404,7 +440,7 @@ export class Engine {
     const own = this.now.attached && this.who === this.focus && /tcam|nose|rear|visor|cockpit/.test(this.as), car = this.carOf(this.focus);
     // A car whose full model is still loading is shown from behind until its cockpit is there; one that has retired leaves the television view of the place.
     let view: 'tcam' | 'tv' | 'chase' = !visible ? 'tv' : own ? (this.mode === 'tv' ? 'chase' : 'tv') : car?.has(0) ? 'tcam' : 'chase';
-    const w = Math.min(640, Math.round(out.clientWidth * Math.min(2, window.devicePixelRatio || 1))), h = Math.round(w / SMALL_ASPECT); if (w < 40) return;
+    const w = Math.min(640, Math.round(smallPicture.width * Math.min(2, window.devicePixelRatio || 1))), h = Math.round(w / SMALL_ASPECT); if (w < 40) return;
     const fresh = this.smallOut !== out || out.width !== this.smallTarget.width, key = `${this.mode} ${this.focus} ${this.now.cut} ${view} ${clock.playing} ${w}`;
     if (!jumped && !fresh && key === this.smallKey && this.tick % EASE[this.eased].small) return;
     this.smallKey = key; this.smallOut = out;
@@ -427,16 +463,18 @@ export class Engine {
   private smallOut: HTMLCanvasElement | null = null;
 
   /** True after a step back up: if frames are late again soon, that step stays off for good. */
-  private back = false; private stuck = false; private fpsAtFull = 0; private eased = 0; private least = 0; private since = 0;
+  private back = false; private eased = 0; private least = 0; private since = 0;
   private ease(level: number) { this.eased = level; this.since = performance.now(); const e = EASE[level], s = this.pipeline.spend; s.samples = e.samples; s.ao = e.ao; s.focus = e.focus; s.smoke = e.smoke; }
 
   private measure(dt: number, ms: number) {
+    // Pauses, seeks and the first frame after waking aren't samples of sustained playback.
+    if (!clock.playing || !dt) { this.acc = this.frames = this.cpu = 0; this.good = 0; }
     this.acc += dt; this.frames++; this.cpu += ms;
-    if (this.acc < 0.5) return;
-    const fps = this.frames / this.acc;
+    if (clock.playing && this.acc < 0.5) return;
+    const fps = clock.playing ? this.frames / this.acc : 0;
     window.__stats = { fps: Math.round(fps * 10) / 10, calls: this.renderer.info.render.calls, triangles: this.renderer.info.render.triangles, ms: Math.round((this.cpu / this.frames) * 100) / 100, scale: Math.round(this.scale * 100) / 100, tier: `${this.quality.tier}${this.eased ? ` -${this.eased}` : ''}` };
     this.acc = this.frames = this.cpu = 0;
-    if (this.fixed || document.hidden || !useReplay.getState().ready) return;
+    if (!clock.playing || this.fixed || document.hidden || !useReplay.getState().ready) return;
     // While models still arrive a late frame says nothing about the machine, unless it is really slow.
     if (!this.streamed && fps > 38) return;
     // Hold 60: costly effects go first, then the picture's resolution, both quickly when frames are late; back up slowly, resolution first.
@@ -444,11 +482,7 @@ export class Engine {
     if (fps < 55) {
       this.good = 0;
       if (this.eased < top) { if (performance.now() - this.since < 12000 && this.back) this.least = this.eased + 1; this.back = false; this.ease(this.eased + 1); }
-      else if (!this.stuck) {
-        // Fewer pixels only help a slow graphics card. If they do not, the processor is the brake: give the sharp picture back.
-        if (this.scale === 1) this.fpsAtFull = fps;
-        if (this.scale < 0.76 && fps < this.fpsAtFull * 1.08) { this.stuck = true; this.scale = 1; } else this.scale = Math.max(0.55, this.scale * (fps < 45 ? 0.86 : 0.94));
-      }
+      else this.scale = Math.max(0.55, this.scale * (fps < 45 ? 0.86 : 0.94));
     } else if (fps > 58.5 && ++this.good > 10) {
       this.good = 0; if (this.scale < 1) this.scale = Math.min(1, this.scale * 1.05); else if (this.eased > Math.max(this.least, this.quality.ease) && performance.now() - this.since > 25000) { this.back = true; this.ease(this.eased - 1); }
     }

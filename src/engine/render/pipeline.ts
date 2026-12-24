@@ -36,6 +36,7 @@ export class Pipeline {
   private camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   private width = 1; private height = 1;
   private dissolve = 0;
+  get dissolving() { return this.dissolve > 0; }
   exposure = 1;
   /** How far the camera opens up the shadows (0 on the car, more trackside). */
   shadows = 0;

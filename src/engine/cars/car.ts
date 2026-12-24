@@ -14,6 +14,7 @@ export type AnchorName = keyof typeof ANCHORS;
 
 interface Lod {
   group: THREE.Group; sprung: THREE.Group;
+  owned: THREE.Material[];
   steer: THREE.Object3D[]; front: THREE.Object3D[]; rear: THREE.Object3D[]; all: THREE.Object3D[];
   flaps: THREE.Object3D[]; flapPose: { closed: THREE.Object3D | null; open: THREE.Object3D | null };
   steeringWheel: THREE.Object3D | null; helmet: THREE.Object3D | null; display: THREE.Mesh | null; strip: THREE.Mesh | null; mirrors: THREE.Mesh[];
@@ -33,6 +34,7 @@ export class Car {
   private lods: (Lod | null)[] = [null, null, null];
   private pending = new Set<number>();
   private compound: Compound | null = null;
+  private liverySmall: THREE.Texture | null = null;
   private liveryBig: THREE.Texture | null = null;
   private helmetBig: THREE.Texture | null = null;
   active = -1;
@@ -67,8 +69,10 @@ export class Car {
       // A picture that is missing or broken is replaced by the team's main colour, never by white.
       const first = async (files: (string | undefined)[], size: number, aniso: number) => { for (const f of files) { const x = f ? await loadTexture(resolve(f), size, aniso) : null; if (x) return x; } return null; };
       const coat = (m: THREE.MeshStandardMaterial, map: THREE.Texture | null) => { m.map = map; m.color.set(map ? '#ffffff' : this.team.color); m.needsUpdate = true; };
+      // The two permanent models use the same paint. Only the close-up model owns a separate texture.
+      const sharedPaint = i > 0 && !stand ? this.liverySmall : null;
       const [paint, helmet] = await Promise.all([
-        stand || !info ? null : first(i === 0 ? [info.livery, info.liverySmall] : [info.liverySmall, info.livery], i === 0 ? 4096 : 1024, this.shared.anisotropy),
+        stand || !info ? null : sharedPaint ?? first(i === 0 ? [info.livery, info.liverySmall] : [info.liverySmall, info.livery], i === 0 ? 4096 : 1024, this.shared.anisotropy),
         info?.helmet && i < 2 ? first([info.helmet], i === 0 ? 2048 : 256, 4) : null]);
       // Teams without their own model drive the shared car in plain team colour with their race number.
       const plain = stand === 'demo' || !info; const skin = paint ?? (plain && stand !== 'boxes' ? numberPlate(this.driver, this.team.color) : null);
@@ -82,7 +86,8 @@ export class Car {
         if (m?.name === 'M_TCam') m.color.set((info ? info.tcam === 'yellow' : YELLOW_TCAM.has(this.driver.number)) ? '#e6f000' : '#0b0b0c');
       });
       // Upload now, not in the middle of the first picture that shows them.
-      for (const x of [skin, helmet]) if (x) await uploadInStrips(this.shared.renderer, x);
+      for (const x of [skin, helmet]) if (x && x !== sharedPaint) await uploadInStrips(this.shared.renderer, x);
+      if (i > 0 && paint) this.liverySmall = paint;
       if (compile) await compile(lod.group);
       this.root.add(lod.group);
       this.lods[i] = lod;
@@ -96,7 +101,8 @@ export class Car {
     const lod = this.lods[0];
     if (!lod) return;
     this.root.remove(lod.group);
-    for (const m of [...lod.brake, ...lod.rain, ...lod.wall, ...lod.livery]) m.dispose();
+    for (const m of lod.owned) m.dispose();
+    for (const b of lod.blur) (b.material as THREE.Material).dispose();
     this.liveryBig?.dispose(); this.liveryBig = null; this.helmetBig?.dispose(); this.helmetBig = null;
     this.lods[0] = null; this.lastMask = '';
   }
@@ -104,7 +110,7 @@ export class Car {
   private build(source: THREE.Group, index: number): Lod {
     const group = source.clone(true);
     const own = new Map<THREE.Material, THREE.Material>();
-    const lod: Lod = { group, sprung: new THREE.Group(), steer: [], front: [], rear: [], all: [], flaps: [], flapPose: { closed: null, open: null }, steeringWheel: null, helmet: null, display: null, strip: null, mirrors: [], brake: [], rain: [], wall: [], livery: [], housing: [], discs: [], blur: [], base: new Map(), mask: -1, blurFor: null, boxes: false };
+    const lod: Lod = { group, sprung: new THREE.Group(), owned: [], steer: [], front: [], rear: [], all: [], flaps: [], flapPose: { closed: null, open: null }, steeringWheel: null, helmet: null, display: null, strip: null, mirrors: [], brake: [], rain: [], wall: [], livery: [], housing: [], discs: [], blur: [], base: new Map(), mask: -1, blurFor: null, boxes: false };
     group.updateMatrixWorld(true);
     group.traverse((o) => {
       const mesh = o as THREE.Mesh;
@@ -159,6 +165,7 @@ export class Car {
     };
     if (!perDriver) { if (std && !base.userData.vegas) { base.userData.vegas = true; setup(base); } return source; }
     const m = source.clone() as THREE.MeshPhysicalMaterial;
+    lod.owned.push(m);
     m.userData = {};
     if (std) setup(m);
     if (name.startsWith('M_Livery')) lod.livery.push(m);
@@ -186,7 +193,7 @@ export class Car {
   wantsBlur(level: number) { const lod = this.lods[level]; return !!lod && lod.front.length > 0 && !!this.compound && lod.blurFor !== this.compound; }
   makeBlur(level: number) {
     const lod = this.lods[level], c = this.compound; if (!lod || !c) return;
-    for (const b of lod.blur) b.removeFromParent();
+    for (const b of lod.blur) { b.removeFromParent(); (b.material as THREE.Material).dispose(); }
     lod.blur = []; lod.blurFor = c; const wheels = [...lod.front, ...lod.rear];
     const made = buildWheelBlur(this.shared.renderer, `${this.team.team}|${c}|${level}`, wheels, this.shared.envMap);
     made.forEach((b, i) => { b.layers.mask = lod.mask < 0 ? 1 : lod.mask; wheels[i].add(b); }); lod.blur = made;

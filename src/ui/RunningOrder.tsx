@@ -119,7 +119,16 @@ function SmallPicture({ slot, name }: { slot: number; name: string }) {
   const camera = useReplay((s) => s.camera), setCamera = useReplay((s) => s.setCamera), set = useUi((s) => s.set);
   const canvas = useRef<HTMLCanvasElement>(null);
   const inside = CAMERAS.find((c) => c.mode === camera)?.group === 'On board';
-  useEffect(() => { smallPicture.canvas = canvas.current; return () => { smallPicture.canvas = null; }; }, []);
+  useEffect(() => {
+    const out = canvas.current!;
+    smallPicture.canvas = out;
+    const observer = new ResizeObserver(([entry]) => {
+      smallPicture.width = entry.contentRect.width;
+      smallPicture.invalidate?.();
+    });
+    observer.observe(out);
+    return () => { observer.disconnect(); smallPicture.canvas = null; smallPicture.width = 0; };
+  }, []);
   return (
     <li className="group absolute inset-x-0 top-0 z-3 bg-black transition-transform duration-500 ease-(--ease-in-out)" style={{ height: 'var(--shot)', transform: `translateY(calc(var(--row) * ${slot}))` }}>
       <button type="button" onClick={() => setCamera(inside ? 'tv' : 'tcam')} aria-label={inside ? 'Switch the big picture to the TV cameras' : `Switch the big picture to ${name}'s car`} title={inside ? 'Click for the TV cameras' : 'Click to ride along'} className="block h-full w-full -outline-offset-2!">

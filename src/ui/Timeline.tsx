@@ -19,7 +19,7 @@ export function Timeline() {
   const box = useRef<HTMLDivElement>(null), head = useRef<HTMLDivElement>(null), veil = useRef<HTMLDivElement>(null);
   const [{ width, rem }, setSize] = useState({ width: 1200, rem: 16 });
   const [hover, setHover] = useState<Hover | null>(null);
-  const [dragging, setDragging] = useState(false);
+  const dragging = useReplay((s) => s.scrubbing);
   const span = race.tEnd - race.tStart;
   const at = (t: number) => ((Math.min(race.tEnd, Math.max(race.tStart, t)) - race.tStart) / span) * 100;
 
@@ -73,11 +73,17 @@ export function Timeline() {
     return { x, t: Math.min(race.tEnd, Math.max(race.tStart, t)), moment: near };
   };
   useEffect(() => {
-    if (!dragging) return;
-    const end = () => { if (drag.current?.resume) useReplay.getState().play(); drag.current = null; setDragging(false); setHover(null); };
+    const end = (e?: PointerEvent) => {
+      const d = drag.current;
+      if (!d || (e && d.id !== e.pointerId)) return;
+      drag.current = null;
+      seek(d.t);
+      if (d.resume) useReplay.getState().play();
+      if (e) setHover(null);
+    };
     addEventListener('pointerup', end); addEventListener('pointercancel', end);
-    return () => { removeEventListener('pointerup', end); removeEventListener('pointercancel', end); };
-  }, [dragging]);
+    return () => { removeEventListener('pointerup', end); removeEventListener('pointercancel', end); end(); };
+  }, [seek]);
 
   const ticks = useMemo(() => race.leaderLapStart.map((t, i) => ({ t, lap: i + 1 })), [race]);
   const every = width < 32 * rem ? 10 : 5;
@@ -91,7 +97,7 @@ export function Timeline() {
           e.currentTarget.setPointerCapture(e.pointerId);
           const mark = (e.target as HTMLElement).closest<HTMLElement>('[data-mark]'), t = mark ? Number(mark.dataset.mark) - LEAD_IN : timeAt(e.clientX);
           drag.current = { id: e.pointerId, x: e.clientX, t, resume: clock.playing };
-          useReplay.getState().pause(); seek(t); setDragging(true); setHover(point(e.clientX, t));
+          useReplay.getState().pause(); seek(t, true); setHover(point(e.clientX, t));
         }}
         onPointerMove={(e) => {
           const d = drag.current;
@@ -100,7 +106,7 @@ export function Timeline() {
           const r = box.current!.getBoundingClientRect(), away = Math.max(0, r.top - e.clientY - 40, e.clientY - r.bottom - 40);
           d.t = away ? d.t + ((e.clientX - d.x) / r.width) * span / (1 + away / 30) : timeAt(e.clientX);
           d.t = Math.min(race.tEnd, Math.max(race.tStart, d.t)); d.x = e.clientX;
-          seek(d.t); setHover({ ...point(e.clientX, d.t), x: (at(d.t) / 100) * r.width });
+          seek(d.t, true); setHover({ ...point(e.clientX, d.t), x: (at(d.t) / 100) * r.width });
         }}
         onPointerLeave={() => { if (!drag.current) setHover(null); }}>
 

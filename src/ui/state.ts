@@ -1,8 +1,8 @@
-import { createContext, use, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { createContext, use, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { flushSync } from 'react-dom';
 import { create } from 'zustand';
 import { bigPicture } from '../onboard';
-import { clock, useReplay } from '../store';
+import { clock, onPicture, useReplay } from '../store';
 import type { Facts } from './facts';
 
 export type Tab = 'moments' | 'positions' | 'compare' | 'laps' | 'tyres' | 'track' | 'result';
@@ -32,27 +32,35 @@ export const useNow = () => useReplay((s) => s.uiTime);
 /** The car whose onboard camera fills the big picture, or null. The name goes in the same frame as the picture, and comes once two frames agree, so it never blinks or stands on the wrong car. */
 export function useOnboard() {
   const [shown, setShown] = useState<number | null>(null);
-  useEffect(() => {
-    let last: number | null = null, set: number | null = null;
-    let id = requestAnimationFrame(function look() {
-      const seen = bigPicture.onboard, next = seen === last ? seen : null; last = seen;
-      if (next !== set) flushSync(() => setShown((set = next)));
-      id = requestAnimationFrame(look);
-    });
-    return () => cancelAnimationFrame(id);
+  useLayoutEffect(() => {
+    let last: number | null = null, id = 0;
+    const look = () => {
+      const seen = bigPicture.onboard;
+      if (seen === last) return;
+      cancelAnimationFrame(id);
+      if (last !== null) flushSync(() => setShown(null));
+      last = seen;
+      if (seen !== null) id = requestAnimationFrame(() => {
+        if (bigPicture.onboard === seen) flushSync(() => setShown(seen));
+      });
+    };
+    look();
+    const off = onPicture(look);
+    return () => { off(); cancelAnimationFrame(id); };
   }, []);
   return shown;
 }
 
-/** Runs on every display frame while mounted, but only when the clock moved or `deps` changed. */
+/** Draw once per new race time, or when the instrument changes. */
 export function useClockFrame(draw: (t: number) => void, deps: unknown[] = []) {
   const latest = useRef(draw);
   latest.current = draw;
-  useEffect(() => {
-    let id = 0, last = NaN;
-    const loop = () => { id = requestAnimationFrame(loop); if (clock.t !== last) { last = clock.t; latest.current(clock.t); } };
-    loop();
-    return () => cancelAnimationFrame(id);
+  useLayoutEffect(() => {
+    let last = clock.t;
+    latest.current(last);
+    return onPicture(() => {
+      if (last !== clock.t) { last = clock.t; latest.current(last); }
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
 }

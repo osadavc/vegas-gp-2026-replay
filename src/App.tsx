@@ -1,7 +1,7 @@
 import { AnimatePresence } from 'motion/react';
 import { Component, lazy, Suspense, useEffect, useMemo, useState, type ComponentType, type ReactNode } from 'react';
 import { loadRace } from './data';
-import { advanceClock, useReplay } from './store';
+import { advanceClock, pictureReady, useReplay } from './store';
 import { CAMERAS } from './ui/cameras';
 import { makeFacts } from './ui/facts';
 import { Overlay } from './ui/Overlay';
@@ -35,7 +35,8 @@ function applyLink() {
 let started = false;
 
 export function App() {
-  const { race, track, telemetry, set } = useReplay();
+  const race = useReplay((s) => s.race), track = useReplay((s) => s.track);
+  const telemetry = useReplay((s) => s.telemetry), set = useReplay((s) => s.set);
   const [error, setError] = useState<string | null>(null);
   const intro = useUi((s) => s.intro);
   const facts = useMemo(() => (race && track && telemetry ? makeFacts(race, track, telemetry) : null), [race, track, telemetry]);
@@ -68,7 +69,7 @@ function StillPicture() {
     useReplay.getState().set({ ready: true, loadProgress: 1 });
     Object.assign(window, { __READY__: true });
     let id = 0, last = performance.now();
-    const loop = (now: number) => { advanceClock(Math.min(0.1, (now - last) / 1000)); last = now; id = requestAnimationFrame(loop); };
+    const loop = (now: number) => { advanceClock(Math.min(0.1, (now - last) / 1000)); pictureReady(); last = now; id = requestAnimationFrame(loop); };
     id = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(id);
   }, [loaded]);
