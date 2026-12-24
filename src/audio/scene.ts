@@ -9,6 +9,7 @@ export interface Listener {
   y: number;
   z: number;
   /** sitting in a car */ aboard: boolean;
+  visor: boolean;
 }
 interface Stand {
   a: number[];
@@ -31,6 +32,8 @@ interface Shot {
   sound: string;
   gain: number;
   pitch: number;
+  /** End of the tool action, in race seconds. */
+  end?: number;
 }
 interface Mood {
   t: number;
@@ -80,14 +83,15 @@ export class SoundScene {
   }
 
   async load(bangs: { t: number; x: number; y: number; z: number; power: number }[]) {
-    const names = ['cheer', 'talk', 'roar', 'contact', 'barrier', 'gun1', 'gun2', 'gun3', 'boom1', 'boom2', 'boom3'];
+    const aac = ['cheer', 'talk', 'roar', 'reaction', 'contact', 'barrier', 'gun1', 'gun2', 'gun3', 'boom1', 'boom2', 'boom3'];
+    const pcm = ['latch', 'wheel', 'hub', 'release', 'drop', 'shell1', 'shell2'];
     const [zones, radio] = await Promise.all([
       fetch(`${import.meta.env.BASE_URL}data/crowd_zones.json`).then((r) => r.json()),
       fetch(`${base}radio.json`).then((r) => r.json()),
-      ...names.map(async (n) => {
+      ...[...aac, ...pcm].map(async (n) => {
         // A missing effect or unsupported AAC decoder should not silence the race.
         try {
-          const file = await fetch(`${base}${n}.m4a`);
+          const file = await fetch(`${base}${n}.${pcm.includes(n) ? 'wav' : 'm4a'}`);
           if (!file.ok) throw new Error(file.statusText);
           this.buffers.set(n, await this.ctx.decodeAudioData(await file.arrayBuffer()));
         } catch (error) {
@@ -96,7 +100,6 @@ export class SoundScene {
       }),
     ]);
     this.radio = radio;
-    this.buffers.set('drop', this.thud());
     for (const z of zones.zones) {
       if (z.rows?.length > 20) {
         const r = z.rows,
@@ -115,46 +118,42 @@ export class SoundScene {
     this.plan(bangs);
   }
 
-  /** A car coming down off its jacks: tyres and suspension, no ring. */
-  private thud() {
-    const sr = this.ctx.sampleRate,
-      b = this.ctx.createBuffer(1, sr * 0.3, sr),
-      d = b.getChannelData(0);
-    let lp = 0;
-    for (let i = 0; i < d.length; i++) {
-      const t = i / sr;
-      lp += (Math.random() * 2 - 1 - lp) * 0.09;
-      d[i] = Math.sin(2 * Math.PI * (62 * t + 1.1 * (1 - Math.exp(-t * 22)))) * Math.exp(-t * 19) * 0.7 + lp * Math.exp(-t * 34) * 1.6;
-    }
-    return b;
-  }
-
   private plan(bangs: { t: number; x: number; y: number; z: number; power: number }[]) {
     const S = this.shots,
       { race, telemetry } = this,
       pose = { x: 0, y: 0, z: 0, yaw: 0, speed: 0, steer: 0, flags: 0 };
     // Wheel guns: same moments as the crew on the picture. Every stop has four guns, never quite together.
     for (const s of buildStops(race, telemetry)) {
+      const sin = Math.sin(s.frame.yaw), cos = Math.cos(s.frame.yaw);
+      const at = (f: number, l: number, h: number) => ({
+        x: s.frame.x + sin * f + cos * l,
+        y: s.frame.y + h,
+        z: s.frame.z + cos * f - sin * l,
+      });
+      S.push(
+        { t: s.up[0] - 0.055, ...at(2.4, 0, 0.15), sound: 'latch', gain: 0.34, pitch: 1.08 },
+        { t: s.up[0] + 0.014, ...at(-2.1, 0, 0.18), sound: 'latch', gain: 0.25, pitch: 0.92 },
+        { t: s.down[0], ...at(2.4, 0, 0.22), sound: 'release', gain: 0.29, pitch: 1.29 },
+        { t: s.down[1] - 0.041, ...at(-1.7, 0, 0.15), sound: 'drop', gain: 0.54, pitch: 0.88 },
+        { t: s.down[1] - 0.013, ...at(1.7, 0, 0.15), sound: 'drop', gain: 0.43, pitch: 1.06 },
+      );
       s.corners.forEach((c, i) => {
-        const f = i < 2 ? 1.7 : -1.7,
-          l = i % 2 ? -0.9 : 0.9,
-          sin = Math.sin(s.frame.yaw),
-          cos = Math.cos(s.frame.yaw),
-          x = s.frame.x + sin * f + cos * l,
-          z = s.frame.z + cos * f - sin * l,
-          y = s.frame.y + 0.4,
-          one = 1 + ((s.index * 3 + i) % 3);
+        const f = i < 2 ? 1.7 : -1.7, side = i % 2 ? -1 : 1;
+        const hub = at(f, side * 0.9, 0.36);
+        const one = 1 + ((s.index + i) % 3), variation = ((s.index * 7 + i * 3) % 11) / 10;
         S.push(
-          { t: c.off - 0.3, x, y, z, sound: `gun${one}`, gain: 0.57, pitch: 1.34 + 0.05 * i },
-          { t: c.on + 0.02, x, y, z, sound: `gun${1 + (one % 3)}`, gain: 0.64, pitch: 1.24 + 0.05 * i },
+          { t: Math.max(s.work, c.off - 0.32), end: c.off, ...hub, sound: `gun${one}`, gain: 0.43, pitch: 1.50 + 0.19 * variation },
+          { t: c.off + 0.1, ...at(f, side * 1.65, 0.3), sound: 'wheel', gain: 0.35, pitch: 0.86 + variation * 0.22 },
+          { t: c.on - 0.03, ...hub, sound: 'hub', gain: 0.27, pitch: 1.05 + variation * 0.24 },
+          { t: c.on + 0.02, end: c.done, ...hub, sound: `gun${1 + (one % 3)}`, gain: 0.50, pitch: 1.31 + 0.17 * variation },
         );
       });
-      S.push({ t: s.down[1], x: s.frame.x, y: s.frame.y, z: s.frame.z, sound: 'drop', gain: 0.52, pitch: 1 });
     }
     // Follow the contacts in data/scripts/race/incidents.py. Race control
     // and the ticker sometimes report an incident after the visible impact.
     for (const [t, driver, sound, gain, pitch] of [
       [1793.6, 11, 'contact', 0.85, 1.18],
+      [1797.1, 11, 'barrier', 0.57, 1.18],
       [4037.7, 44, 'contact', 0.74, 1.46],
       [4997.0, 63, 'barrier', 1.02, 1.04],
     ] as const) {
@@ -163,16 +162,30 @@ export class SoundScene {
       telemetry.pose(index, t, pose);
       S.push({ t, x: pose.x, y: pose.y + 0.45, z: pose.z, sound, gain, pitch });
     }
-    bangs.forEach((b, i) =>
-      S.push({ t: b.t, x: b.x, y: b.y, z: b.z, sound: `boom${1 + (i % 3)}`, gain: 8 * b.power, pitch: 0.9 + (0.22 * ((i * 7) % 5)) / 4 }),
-    );
-    S.sort((a, b) => a.t - b.t);
+    bangs.forEach((b, i) => {
+      const pitch = clamp(1.16 - b.power * 0.2 + ((i * 7) % 5) * 0.022, 0.8, 1.22);
+      // Every shell gets its own short report. Only large ones carry a long rolling tail.
+      S.push({ ...b, sound: `shell${1 + (i % 2)}`, gain: 11 * b.power, pitch });
+      if (b.power > 0.8) S.push({ ...b, t: b.t + 0.055, sound: `boom${1 + (i % 3)}`, gain: 5.8 * b.power, pitch });
+    });
     for (const e of race.events) {
       const k = { start: 1, finish: 1.25, lead: 0.75, overtake: 0.34, incident: 0.7, retirement: 0.3, safetyCar: 0.25 }[e.kind as string];
       if (!k) continue;
       const i = race.drivers.findIndex((d) => d.number === e.drivers?.[0]);
       if (i >= 0) telemetry.pose(i, e.t, pose);
       const big = e.kind === 'start' || e.kind === 'finish';
+      if (i >= 0 && (e.kind === 'lead' || e.kind === 'incident')) {
+        // Place the reaction in the nearest actual grandstand, behind the fence.
+        let nearest = 250, stand: number[] | undefined;
+        for (const s of this.stands) {
+          for (const p of [s.a, s.b]) {
+            const d = Math.hypot(p[0] - pose.x, p[2] - pose.z);
+            if (d < nearest) { nearest = d; stand = p; }
+          }
+        }
+        if (stand) S.push({ t: e.t + 0.36, x: stand[0], y: stand[1], z: stand[2],
+          sound: 'reaction', gain: 1.8 * k, pitch: 0.94 + (i % 5) * 0.03 });
+      }
       this.moods.push({
         t: e.t - (e.kind === 'start' ? 4 : 0),
         k,
@@ -182,6 +195,7 @@ export class SoundScene {
         hold: e.kind === 'finish' ? 45 : big ? 14 : 3.5,
       });
     }
+    S.sort((a, b) => a.t - b.t);
   }
 
   /** How loud this stand cheers at race time t. People need a moment to react. */
@@ -260,7 +274,7 @@ export class SoundScene {
         const source = new AudioBufferSourceNode(ctx, { buffer: roar });
         const room = new BiquadFilterNode(ctx, { type: 'lowpass', frequency: 3200, Q: 0.45 });
         const swell = new GainNode(ctx, { gain: 0 });
-        swell.gain.setTargetAtTime(0.78 * event.k, now, 0.24);
+        swell.gain.setTargetAtTime((ear.aboard ? 0.38 : 0.78) * event.k, now, 0.24);
         source.connect(room).connect(swell).connect(this.crowd);
         source.start(now, age);
         this.roarAt = event.t;
@@ -303,7 +317,7 @@ export class SoundScene {
         if (!v) this.voices.push((v = this.open(q.i)));
         const s = this.stands[q.i],
           near = (s.size * 24) / (q.d + 24),
-          e = this.excitement(s, t),
+          e = this.excitement(s, t - q.d / SOUND),
           k = fresh ? 0.02 : 0.08;
         v.pan.positionX.setTargetAtTime(q.x, now, k);
         v.pan.positionY.setTargetAtTime(q.y, now, k);
@@ -312,13 +326,13 @@ export class SoundScene {
         v.talk.gain.setTargetAtTime(near * 0.32, now, 0.25);
         v.cheer.gain.setTargetAtTime(near * e * 1.12, now, 0.3);
       }
-      this.crowd.gain.setTargetAtTime(set.crowd ? (ear.aboard ? 0.03 : 0.2) : 0, now, 0.12);
     }
+    if (live) this.crowd.gain.setTargetAtTime(set.crowd ? (ear.visor ? 0.018 : ear.aboard ? 0.043 : 0.24) : 0, now, 0.12);
     // --- Moments: fixed to the race clock, heard when the sound has covered the distance
     if (live) {
       while (this.next < this.shots.length && this.shots[this.next].t < t + 0.09 * rate) {
         const shot = this.shots[this.next++];
-        if (rate <= 2) this.fire(shot, now, Math.max(0, (shot.t - t) / rate), ear);
+        if (rate <= 2) this.fire(shot, now, (shot.t - t) / rate, rate, ear);
       }
     }
     this.talkback(t, rate, playing, jumped, set.on && set.radio && set.volume > 0, set.volume);
@@ -326,15 +340,23 @@ export class SoundScene {
     this.duck += (want - this.duck) * Math.min(1, dt * 4);
   }
 
-  private fire(s: Shot, now: number, wait: number, ear: Listener) {
+  private fire(s: Shot, now: number, wait: number, rate: number, ear: Listener) {
     const { ctx } = this,
       d = Math.hypot(s.x - ear.x, s.y - ear.y, s.z - ear.z);
-    const boom = s.sound.startsWith('boom'),
+    const boom = s.sound.startsWith('boom') || s.sound.startsWith('shell'),
+      reaction = s.sound === 'reaction',
       hit = s.sound === 'contact' || s.sound === 'barrier';
-    if (!this.buffers.has(s.sound) || d > (boom ? 1800 : hit ? 250 : 140)) return;
-    const g = (hit ? 19 / (d + 20) : 10 / (d + 8)) * s.gain * (ear.aboard ? (boom ? 0.33 : hit ? 0.8 : 0.42) : 1),
-      src = new AudioBufferSourceNode(ctx, { buffer: this.buffers.get(s.sound)!, playbackRate: s.pitch }),
+    const buffer = this.buffers.get(s.sound);
+    if (!buffer || d > (boom ? 1800 : reaction ? 420 : hit ? 250 : 140)) return;
+    const start = now + Math.max(0, wait + d / SOUND),
+      g = (hit ? 19 / (d + 20) : reaction ? 75 / (d + 65) : 10 / (d + 8)) * s.gain *
+        (ear.aboard && !reaction ? (boom ? 0.33 : hit ? 0.8 : 0.48) : 1),
+      src = new AudioBufferSourceNode(ctx, { buffer, playbackRate: s.pitch }),
       gain = new GainNode(ctx, { gain: Math.min(1.2, g) }),
+      tone = new BiquadFilterNode(ctx, {
+        type: 'lowpass', Q: 0.52,
+        frequency: Math.min(ear.visor ? 2600 : 15500, 14500 / (1 + d / (boom ? 170 : 65))),
+      }),
       pan = new PannerNode(ctx, {
         panningModel: 'HRTF',
         distanceModel: 'linear',
@@ -343,8 +365,14 @@ export class SoundScene {
         positionY: s.y,
         positionZ: s.z,
       });
-    src.connect(gain).connect(pan).connect(this.fx);
-    src.start(now + wait + d / SOUND);
+    if (s.end !== undefined) {
+      // A wheel gun stops at the crew's release, even at a different replay rate.
+      const duration = Math.max(0.03, Math.min(buffer.duration / s.pitch, (s.end - s.t) / rate));
+      gain.gain.setValueAtTime(Math.min(1.2, g), start + duration - 0.024);
+      gain.gain.linearRampToValueAtTime(0, start + duration);
+    }
+    src.connect(gain).connect(tone).connect(pan).connect(reaction ? this.crowd : this.fx);
+    src.start(start);
     this.busy.add(src);
     src.onended = () => {
       this.busy.delete(src);

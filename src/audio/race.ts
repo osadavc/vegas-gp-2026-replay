@@ -1,5 +1,5 @@
 /** Everything the audio thread needs to know about the race, in one message. No browser objects here: the offline renderer (data/scripts/audio/render.ts) uses it too. */
-import type { ChannelName, RaceMeta, TeamId } from '../types';
+import type { ChannelName, RaceMeta, TeamId, TrackData } from '../types';
 import { noise, type EngineSpec, type MotorBank } from './tables';
 
 export interface DriveInfo {
@@ -32,6 +32,21 @@ const EXTERIOR: Record<TeamId, number> = {
   astonmartin: 4,
 };
 
+// Signed distance from the centre line to each kerb. Zero means plain asphalt.
+// Keep this per track sample, not per car or per audio block.
+function trackAcoustics(track: TrackData) {
+  const edge = new Float32Array(track.count);
+  for (const k of track.kerbs) {
+    for (let i = Math.ceil(k.from / track.step); i * track.step <= k.to && i < edge.length; i++) {
+      edge[i] = k.side === 'L' ? track.widthLeft[i] : -track.widthRight[i];
+    }
+  }
+  return {
+    edge, length: track.length, step: track.step,
+    left: Float32Array.from(track.wallLeft), right: Float32Array.from(track.wallRight),
+  };
+}
+
 export function raceMessage(
   race: RaceMeta,
   telemetry: ArrayBuffer,
@@ -41,6 +56,8 @@ export function raceMessage(
   rate: number,
   bank: MotorBank,
   motors: ArrayBuffer,
+  beds = raceNoise(spec, rate),
+  track?: TrackData,
 ) {
   const stride = bank.size * bank.cycles;
   const firstExterior = bank.teams.length * bank.inside.length * 2;
@@ -80,21 +97,25 @@ export function raceMessage(
   const per = race.drivers.map((d) => drive.perCar[d.number]),
     changeT = per.map((p) => Float64Array.from({ length: p.changes.length / 2 }, (_, i) => p.changes[i * 2])),
     changeG = per.map((p) => Uint8Array.from({ length: p.changes.length / 2 }, (_, i) => p.changes[i * 2 + 1]));
-  // Metal on the road and sliding tyres, from the moments found in the video and the data: start, end, strength. Negative marks a sliding tyre, positive a skid block.
-  const effects = race.drivers.map((d) =>
+  // Independent lists so dust or sparks can never mask a simultaneous lock-up.
+  const events = (kind: 'sparks' | 'dust' | 'slide') => race.drivers.map((d) =>
     (race.effects ?? [])
-      .filter((e) => e.driver === d.number && (e.kind === 'sparks' || e.kind === 'lockup' || e.kind === 'smoke'))
+      .filter((e) => e.driver === d.number && (kind === 'slide' ? e.kind === 'lockup' || e.kind === 'smoke' : e.kind === kind))
       .sort((a, b) => a.t - b.t)
-      .flatMap((e) => [e.t, e.tEnd, (e.strength ?? 0.4) * (e.kind === 'sparks' ? 0.35 : -0.65)]),
+      .flatMap((e) => [e.t, e.tEnd, e.strength ?? 0.4]),
   );
-  const spread = (f: (hz: number) => number) => spec.bands.map(f);
+  const offset = channel('d');
   return {
     kind: 'race',
     tStart: race.tStart,
     hz: X.c.hz,
     count: X.c.count,
     X: X.data,
-    Y: Y.data.map((a) => Float32Array.from(a, (v) => v * Y.c.scale)),
+    Y: Y.data.map((a) => {
+      const y = new Float32Array(a.length);
+      for (let i = 0; i < a.length; i++) y[i] = a[i] * Y.c.scale;
+      return y;
+    }),
     Z: Z.data,
     YAW: YAW.data,
     yawScale: YAW.c.scale,
@@ -113,39 +134,51 @@ export function raceMessage(
     pcm,
     onboard,
     exterior,
-    effects,
-    noise: {
-      exhaust: noise(spec.bands, spec.exhaustNoise, rate, 11),
-      rush: noise(
-        spec.bands,
-        spec.rush.map((v, i) => v + Math.min(8, Math.max(0, 5 * Math.log2(spec.bands[i] / 1500)))),
-        rate,
-        12,
-        true,
-      ),
-      scrape: noise(
-        spec.bands,
-        spread((f) => (f < 700 ? -30 : -6 * Math.abs(Math.log2(f / 3200)))),
-        rate,
-        13,
-        true,
-      ),
-      slide: noise(
-        spec.bands,
-        spread((f) => Math.max(-22 * Math.abs(Math.log2(f / 525)), -7 - 12 * Math.abs(Math.log2(f / 1920)))),
-        rate,
-        17,
-        true,
-      ),
-      rumble: noise(
-        spec.bands,
-        spread((f) => -12 * Math.abs(Math.log2(f / 53))),
-        rate,
-        16,
-        true,
-      ),
-      windLow: noise(spec.bands, spec.wind[0], rate, 14),
-      windHigh: noise(spec.bands, spec.wind[4], rate, 15),
-    },
+    sparks: events('sparks'),
+    slides: events('slide'),
+    dust: events('dust'),
+    track: track && trackAcoustics(track),
+    distance: channel('dist').data,
+    offset: offset.data,
+    offsetScale: offset.c.scale,
+    noise: beds,
+  };
+}
+
+/** The browser prepares these in a worker while the motor recordings load. */
+export function raceNoise(spec: EngineSpec, rate: number) {
+  const spread = (f: (hz: number) => number) => spec.bands.map(f);
+  return {
+    exhaust: noise(spec.bands, spec.exhaustNoise, rate, 11),
+    rush: noise(
+      spec.bands,
+      spec.rush.map((v, i) => v + Math.min(8, Math.max(0, 5 * Math.log2(spec.bands[i] / 1500)))),
+      rate,
+      12,
+      true,
+    ),
+    scrape: noise(
+      spec.bands,
+      spread((f) => (f < 700 ? -30 : -6 * Math.abs(Math.log2(f / 3200)))),
+      rate,
+      13,
+      true,
+    ),
+    slide: noise(
+      spec.bands,
+      spread((f) => Math.max(-22 * Math.abs(Math.log2(f / 525)), -7 - 12 * Math.abs(Math.log2(f / 1920)))),
+      rate,
+      17,
+      true,
+    ),
+    rumble: noise(
+      spec.bands,
+      spread((f) => -12 * Math.abs(Math.log2(f / 53))),
+      rate,
+      16,
+      true,
+    ),
+    windLow: noise(spec.bands, spec.wind[0], rate, 14),
+    windHigh: noise(spec.bands, spec.wind[4], rate, 15),
   };
 }

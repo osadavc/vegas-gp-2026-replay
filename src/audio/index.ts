@@ -3,7 +3,7 @@ import type * as THREE from 'three';
 import { raw } from '../data/telemetry';
 import { clock, useReplay } from '../store';
 import type { CameraMode } from '../types';
-import { raceMessage, type DriveInfo } from './race';
+import { raceMessage, type DriveInfo, type raceNoise } from './race';
 import { SoundScene } from './scene';
 import { useSound } from './settings';
 import type { EngineSpec, MotorBank } from './tables';
@@ -21,6 +21,18 @@ export interface View {
 const ABOARD = /tcam|nose|rear|visor|cockpit/,
   base = `${import.meta.env.BASE_URL}audio/`;
 
+/** The seven long FFTs would otherwise stall the first frames after Play. */
+async function prepareNoise(spec: EngineSpec, rate: number) {
+  const worker = new Worker(new URL('./noise.worker.ts', import.meta.url), { type: 'module' });
+  try {
+    return await new Promise<ReturnType<typeof raceNoise>>((resolve, reject) => {
+      worker.onmessage = (e) => resolve(e.data);
+      worker.onerror = reject;
+      worker.postMessage({ spec, rate });
+    });
+  } finally { worker.terminate(); }
+}
+
 export class RaceSound {
   private ctx: AudioContext | null = null;
   private node: AudioWorkletNode | null = null;
@@ -32,42 +44,74 @@ export class RaceSound {
   private previousTime?: number;
   private last = { playing: false, rate: 1 };
   private starting = false;
+  private idleTimer?: number;
   private off: (() => void)[] = [];
   /** For tests. */
   stats: Record<string, number> = {};
 
   constructor(private bangs: () => { t: number; x: number; y: number; z: number; power: number }[]) {
     const wake = () => {
-        void this.start();
-        if (this.ctx?.state === 'suspended' && !document.hidden) void this.ctx.resume();
-      },
-      hide = () => {
-        if (!this.ctx) return;
-        if (document.hidden) {
-          this.scene?.silence();
-          void this.ctx.suspend();
-        } else void this.ctx.resume();
-      };
+      if (document.hidden || !this.audible) return;
+      void this.start();
+      if (this.ctx?.state === 'suspended' && (!this.node || clock.playing)) void this.ctx.resume();
+    };
+    const sync = () => this.syncPlayback();
     for (const e of ['click', 'keydown', 'pointerup'] as const) {
       addEventListener(e, wake);
       this.off.push(() => removeEventListener(e, wake));
     }
-    document.addEventListener('visibilitychange', hide);
-    this.off.push(() => document.removeEventListener('visibilitychange', hide));
-    this.off.push(useSound.subscribe(() => this.level()));
+    document.addEventListener('visibilitychange', sync);
+    this.off.push(() => document.removeEventListener('visibilitychange', sync));
+    this.off.push(useReplay.subscribe((s, prev) => { if (s.playing !== prev.playing) sync(); }));
+    this.off.push(useSound.subscribe(() => { this.level(); sync(); }));
+  }
+
+  private get audible() {
+    const { on, volume } = useSound.getState();
+    return on && volume > 0;
+  }
+
+  /** Opening the audio device can block for several frames. Do it under the loading screen.
+   * A user gesture still starts playback and loads the sound bank. */
+  prepare() {
+    if (this.ctx || !this.audible) return;
+    try {
+      this.ctx = new AudioContext({ latencyHint: 'balanced' });
+      void this.ctx.suspend();
+    } catch { /* Some browsers require a gesture even to create the context. Retry in start(). */ }
+  }
+
+  private syncPlayback() {
+    const ctx = this.ctx;
+    if (!ctx || !this.node) return;
+    clearTimeout(this.idleTimer);
+    if (!document.hidden && clock.playing && this.audible) {
+      if (ctx.state === 'suspended') void ctx.resume();
+      return;
+    }
+    this.scene?.silence();
+    const suspend = () => {
+      this.previousTime = undefined;
+      void ctx.suspend();
+    };
+    // Allow the worklet and gain envelopes to fade. Quick pauses and timeline clicks need no restart.
+    if (document.hidden) suspend();
+    else this.idleTimer = window.setTimeout(suspend, 400);
   }
 
   private level() {
-    if (this.ctx)
-      this.master.gain.setTargetAtTime(useSound.getState().on ? useSound.getState().volume ** 1.6 * 1.25 : 0, this.ctx.currentTime, 0.04);
+    if (!this.ctx || !this.master) return;
+    const { on, volume } = useSound.getState();
+    const target = on ? volume ** 1.6 * 1.25 : 0;
+    this.master.gain.setTargetAtTime(target, this.ctx.currentTime, target ? 0.04 : 0.012);
   }
 
   async start() {
     if (this.starting || !raw.telemetry) return;
     this.starting = true;
     try {
-      const ctx = (this.ctx = new AudioContext({ latencyHint: 'balanced' })),
-        { race, telemetry } = useReplay.getState();
+      const ctx = (this.ctx ??= new AudioContext({ latencyHint: 'balanced' })),
+        { race, telemetry, track } = useReplay.getState();
       this.master = new GainNode(ctx, { gain: 0 });
       this.engines = new GainNode(ctx, { gain: 1 });
       this.limiter = new DynamicsCompressorNode(ctx, { threshold: -9, knee: 7, ratio: 12, attack: 0.002, release: 0.18 });
@@ -80,13 +124,15 @@ export class RaceSound {
           if (!r.ok) throw new Error(`Could not load ${name} (${r.status})`);
           return r.arrayBuffer();
         });
-      const [, spec, drive, bytes, bank, motors] = await Promise.all([
+      const engine = json('engine.json') as Promise<EngineSpec>;
+      const [, spec, drive, bytes, bank, motors, beds] = await Promise.all([
         ctx.audioWorklet.addModule(workletUrl),
-        json('engine.json') as Promise<EngineSpec>,
+        engine,
         json('drive.json') as Promise<DriveInfo>,
         binary('drive.bin'),
         json('motors.json') as Promise<MotorBank>,
         binary('motors.bin'),
+        engine.then((spec) => prepareNoise(spec, ctx.sampleRate)).catch(() => undefined),
         scene.load(this.bangs()),
       ]);
       if (this.ctx !== ctx) return;
@@ -94,8 +140,8 @@ export class RaceSound {
       node.port.onmessage = (e) => {
         this.stats = e.data;
       };
-      const data = raceMessage(race!, raw.telemetry!, spec, drive, bytes, ctx.sampleRate, bank, motors);
-      node.port.postMessage(data, [data.pcm.buffer, bytes]);
+      const data = raceMessage(race!, raw.telemetry!, spec, drive, bytes, ctx.sampleRate, bank, motors, beds, track ?? undefined);
+      node.port.postMessage(data, [data.pcm.buffer, bytes, ...data.Y.map((y) => y.buffer), ...Object.values(data.noise).map((b) => b.buffer)]);
       node.connect(this.engines);
       this.node = node;
       this.scene = scene;
@@ -189,7 +235,7 @@ export class RaceSound {
       L.setPosition(x, y, z);
       L.setOrientation(fx, 0, fz, 0, 1, 0);
     }
-    scene.frame(t, dt, rate, playing, jumped, { x, y, z, aboard });
+    scene.frame(t, dt, rate, playing, jumped, { x, y, z, aboard, visor: v.as === 'visor' });
     this.engines.gain.setTargetAtTime(1 - 0.62 * scene.duck, now, 0.05);
   }
 
@@ -200,6 +246,7 @@ export class RaceSound {
     return d.stream;
   }
   dispose() {
+    clearTimeout(this.idleTimer);
     this.off.forEach((f) => f());
     this.scene?.silence();
     void this.ctx?.close();

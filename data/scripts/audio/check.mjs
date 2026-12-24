@@ -26,7 +26,14 @@ try {
     window.meter = s.ctx.createAnalyser();
     window.meter.fftSize = 2048;
     s.limiter.connect(window.meter);
+    window.effectsMeter = s.ctx.createAnalyser();
+    window.effectsMeter.fftSize = 4096;
+    s.scene.fx.connect(window.effectsMeter);
   });
+  const loaded = await page.evaluate(() => [...window.__sound.scene.buffers.keys()]);
+  for (const name of ['latch', 'wheel', 'hub', 'release', 'drop', 'reaction', 'shell1', 'shell2']) {
+    assert.ok(loaded.includes(name), 'Missing effect ' + name);
+  }
 
   const check = async (label, audible) => {
     await page.waitForTimeout(700);
@@ -54,6 +61,26 @@ try {
   await check('mute', false);
   await page.keyboard.press('m');
   await check('unmute', true);
+  // Lawson stops at 1878.98. Measure the effects bus separately so an
+  // audible engine cannot disguise a silent wheel change.
+  await page.evaluate(() => {
+    const r = window.__replay;
+    r.setCamera('cockpit');
+    r.setFocus(30);
+    r.seek(1878.45);
+  });
+  const pitPeak = await page.evaluate(async () => {
+    const samples = new Float32Array(window.effectsMeter.fftSize);
+    let peak = 0;
+    const until = performance.now() + 3100;
+    do {
+      window.effectsMeter.getFloatTimeDomainData(samples);
+      for (const v of samples) peak = Math.max(peak, Math.abs(v));
+      await new Promise((resolve) => setTimeout(resolve, 40));
+    } while (performance.now() < until);
+    return peak;
+  });
+  assert.ok(pitPeak > 0.01 && Number.isFinite(pitPeak), 'pit crew effects missing');
   await page.evaluate(() => {
     const r = window.__replay;
     r.setCamera('cockpit');

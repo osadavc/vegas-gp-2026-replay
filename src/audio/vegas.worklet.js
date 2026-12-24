@@ -18,6 +18,15 @@ const sample = (data, offset, x, y, t) => {
   const a = data[offset + x];
   return a + (data[offset + y] - a) * t;
 };
+// Read a sorted list of [start, end, strength] triples. Only sparks have
+// more than a handful of entries per car, so cache that cursor across blocks.
+function strength(events, t, i = 0) {
+  let level = 0;
+  for (; i < events.length && events[i] <= t; i += 3) {
+    if (events[i + 1] >= t) level = Math.max(level, events[i + 2]);
+  }
+  return level;
+}
 class Vegas extends AudioWorkletProcessor {
   constructor() {
     super();
@@ -60,6 +69,9 @@ class Vegas extends AudioWorkletProcessor {
         amp: 0,
         rush: 0,
         scrape: 0,
+        slide: 0,
+        grain: 0,
+        kerb: 0,
         jitter: 0,
         on: false,
         exh: new Float32Array(RING),
@@ -148,6 +160,27 @@ class Vegas extends AudioWorkletProcessor {
     const g = clamp((t - d.tStart) * d.speedHz, 0, d.SPEED[k].length - 1.001),
       j = g | 0;
     c.v = (d.SPEED[k][j] + (d.SPEED[k][j + 1] - d.SPEED[k][j]) * (g - j)) * d.speedScale;
+    // The central difference straddles the sample so a +/-pi wrap doesn't
+    // sound like a lock-up. Estimate cornering load in g from speed and yaw.
+    const yaw = d.YAW[k],
+      turn = (yaw[i + 1] - yaw[Math.max(0, i - 1)]) * d.yawScale;
+    c.corner = Math.abs(turn - TAU * Math.round(turn / TAU)) * d.hz * c.v / (2 * 3.6 * 9.81);
+    c.edge = 0;
+    if (d.track) {
+      const { edge, length, step, left, right } = d.track,
+        dist = sample(d.distance[k], 0, i, i + 1, u),
+        s = ((dist % length + length) % length) / step,
+        j = Math.min(s | 0, edge.length - 1), next = (j + 1) % edge.length,
+        side = edge[j],
+        offset = sample(d.offset[k], 0, i, i + 1, u) * d.offsetScale;
+      c.wallL = Math.max(1, sample(left, 0, j, next, s - j) - offset);
+      c.wallR = Math.max(1, sample(right, 0, j, next, s - j) + offset);
+      if (side && c.v > 20) {
+        // Only the outside part of a slick brushes the flat painted strip.
+        const gap = Math.abs(side) - Math.sign(side) * offset;
+        c.edge = clamp((1.02 - gap) / 0.45, 0, 1) * clamp((gap + 0.3) / 0.6, 0, 1);
+      }
+    }
     const T = d.changeT[k],
       G = d.changeG[k];
     if (first) {
@@ -221,15 +254,17 @@ class Vegas extends AudioWorkletProcessor {
       dt = n / sampleRate,
       shift = this.read(c, this.t, first);
     if (first) {
-      c.blip = c.cut = c.scrape = c.fast = 0;
+      c.blip = c.cut = c.scrape = c.slide = c.grain = c.kerb = c.fast = 0;
       c.drive = c.load;
     }
     if (shift > 0) {
-      c.cut = 1;
+      // Under full load the ignition cut is much more audible. Coasting
+      // up a gear should barely interrupt the exhaust.
+      c.cut = 0.35 + 0.65 * c.load;
       c.fast = 0.08;
     }
     if (shift < 0) {
-      c.blip = 1;
+      c.blip = clamp(0.48 + (c.want - c.rpm) / 3900, 0.45, 1);
       c.fast = 0.115;
     }
     c.rpm0 = c.rpm;
@@ -240,9 +275,9 @@ class Vegas extends AudioWorkletProcessor {
     // On the grid the driver holds high revs with very little pedal travel.
     const revs = clamp((c.rpm - 5000) / 6000, 0, 1);
     const standing = clamp(1 - c.v / 85, 0, 1) * revs;
-    c.drive = clamp(Math.max(c.load, standing, 0.86 * c.blip) * (1 - 0.73 * c.cut), 0, 1);
+    c.drive = clamp(Math.max(c.load, standing, 0.94 * c.blip) * (1 - 0.92 * c.cut), 0, 1);
     c.fast -= dt;
-    c.cut *= Math.exp(-dt / 0.033);
+    c.cut *= Math.exp(-dt / 0.041);
     c.blip *= Math.exp(-dt / 0.074);
 
     // Tiny uncorrelated speed variations stop the stationary field beating in
@@ -258,12 +293,21 @@ class Vegas extends AudioWorkletProcessor {
     c.run = run;
     const amp = run * (0.28 + (0.72 * rpm) / 11500) * (0.46 + 0.54 * c.drive) * (1 - 0.26 * c.cut) * (1 + 0.18 * c.blip);
     const speed = Math.min(1.2, c.v / 300),
-      rush = 0.67 * speed ** 2.3;
-    const E = d.effects[c.i];
+      rush = 0.42 * speed ** 2.3;
+    const E = d.sparks[c.i];
     while (c.ei < E.length && E[c.ei + 1] < this.t) c.ei += 3;
-    const scrape = c.ei < E.length && E[c.ei] <= this.t ? E[c.ei + 2] : 0;
-    const sc0 = c.scrape;
-    c.scrape += (scrape - c.scrape) * (1 - Math.exp(-dt / 0.025));
+    // Play the existing tyre, road and metal beds independently. Give the
+    // paint, grit and individual floor strikes different attack and decay.
+    const sc0 = c.scrape, sl0 = c.slide, gr0 = c.grain, ke0 = c.kerb;
+    const roll = clamp(c.v / 65, 0, 1),
+      scrape = strength(E, this.t, c.ei) * (0.11 + 0.87 * Math.min(1, Math.abs(c.jitter) * 6)),
+      scrub = 0.085 * clamp((c.corner - 1.45) / 2.3, 0, 1) + 0.042 * c.brake * speed,
+      slide = roll * Math.max(scrub, strength(d.slides[c.i], this.t) * 0.92),
+      gritOnRoad = strength(d.dust[c.i], this.t) * speed;
+    c.scrape += (scrape - sc0) * (1 - Math.exp(-dt / 0.009));
+    c.slide += (slide - sl0) * (1 - Math.exp(-dt / 0.054));
+    c.grain += (gritOnRoad - gr0) * (1 - Math.exp(-dt / 0.04));
+    c.kerb += (c.edge * roll - ke0) * (1 - Math.exp(-dt / 0.028));
     const X = c.exh,
       A = c.air,
       p = this.pos;
@@ -272,8 +316,7 @@ class Vegas extends AudioWorkletProcessor {
         mask = exhaust.length - 1;
       const motor = this.scratch;
       this.motor(c, motor, n, d.exterior[c.i], d.bank.outside);
-      const surface = scrape < 0 || sc0 < 0 ? d.noise.slide : metal;
-      const grit = 1.01 + 1.12 * c.cut + 1.24 * c.blip + 0.72 * (1 - c.load);
+      const grit = 0.80 + 1.55 * c.cut + 1.56 * c.blip + 0.45 * (1 - c.load);
       const grit0 = c.grit ?? grit;
       c.grit = grit;
       for (let i = 0; i < n; i++) {
@@ -281,11 +324,14 @@ class Vegas extends AudioWorkletProcessor {
           j = p + i,
           x = j & MASK;
         const noise = (j + c.n1) & mask;
-        const combustion = motor[i] + (grit0 + (grit - grit0) * f) * exhaust[noise] + 0.116 * d.noise.rumble[noise];
+        const combustion = motor[i] + (grit0 + (grit - grit0) * f) * exhaust[noise] + 0.055 * d.noise.rumble[noise];
         X[x] = (c.amp + (amp - c.amp) * f) * combustion;
-        A[x] =
-          (c.rush + (rush - c.rush) * f) * (tyre[(j + c.n2) & mask] + 0.36 * d.noise.rumble[(j + c.n2) & mask]) +
-          Math.abs(sc0 + (c.scrape - sc0) * f) * surface[(j + c.n1) & mask];
+        const road = (j + c.n2) & mask;
+        A[x] = (c.rush + (rush - c.rush) * f) * (tyre[road] + 0.16 * d.noise.rumble[road]) +
+          (sc0 + (c.scrape - sc0) * f) * metal[noise] +
+          (sl0 + (c.slide - sl0) * f) * d.noise.slide[road] +
+          (gr0 + (c.grain - gr0) * f) * tyre[noise] +
+          (ke0 + (c.kerb - ke0) * f) * (0.14 * d.noise.rumble[road] + 0.06 * tyre[road]);
       }
     } else {
       for (let i = 0; i < n; i++) X[(p + i) & MASK] = A[(p + i) & MASK] = 0;
@@ -307,6 +353,7 @@ class Vegas extends AudioWorkletProcessor {
       aR: 1,
       lp: 0,
       lp2: 0,
+      bass: 0,
       zL: 0,
       zR: 0,
       yL: 0,
@@ -350,7 +397,7 @@ class Vegas extends AudioWorkletProcessor {
     const hush = (e.others ?? 1) * clamp((880 - r) / 260, 0, 1);
     // Let the exhaust open up as the car goes away. The front tyres and
     // displaced air arrive first, with the brightest rush just abeam.
-    const gx = near * (0.86 - 0.44 * front) * hush;
+    const gx = near * (0.98 - 0.52 * front) * hush;
     const ga = near * Math.min(1, 28 / (r + 8)) * (0.82 + 0.34 * front) * hush * (e.inside ? 0.5 : 1);
     const travel = Math.min(RING - 700, (r * sr) / soundSpeed + 4);
     const D0 = fresh || !q.d ? travel : q.d;
@@ -370,7 +417,10 @@ class Vegas extends AudioWorkletProcessor {
       al = (t) => 1.05 + 0.95 * Math.cos((t / 2.618) * Math.PI),
       aR = al(thR),
       aL = al(thL);
-    const fc = clamp(460000 / (r + 30), 700, 14500) * (ahead < 0 ? 1 + 0.35 * ahead : 1),
+    // The trackside mic rejects wind and low road vibration. Keep the
+    // midrange of a departing exhaust above the rush of displaced air.
+    const fc = clamp(360000 / (r + 42), 700, 10000) * (ahead < 0 ? 1 + 0.35 * ahead : 1),
+      hp = 1 - Math.exp((-TAU * 165) / sr),
       k = 1 - Math.exp((-TAU * fc) / sr),
       beta = (2 * C) / HEAD,
       kk = 2 * sr,
@@ -388,7 +438,7 @@ class Vegas extends AudioWorkletProcessor {
       gd0 = fresh ? G1 : q.gd,
       wet = 0.128 + 0.14 * Math.min(1, r / 100),
       ln = q.line;
-    let { lp, lp2, zL, zR, yL, yR, li } = q;
+    let { lp, lp2, bass, zL, zR, yL, yR, li } = q;
     for (let i = 0; i < n; i++) {
       const f = (i + 1) / n,
         d = D0 + (D1 - D0) * f,
@@ -412,7 +462,8 @@ class Vegas extends AudioWorkletProcessor {
         xg = x0 + (X[(j2 + 1) & MASK] - x0) * y2,
         ag = a0 + (A[(j2 + 1) & MASK] - a0) * y2;
       const s = a * (rd(X) + gG * xg) + b * (rd(A) + gG * ag);
-      lp += (s - lp) * k;
+      bass += (s - bass) * hp;
+      lp += (s - 0.93 * bass - lp) * k;
       lp2 += (lp - lp2) * Math.min(1, k * 1.6);
       const g = g0 + (g1 - g0) * f,
         v = lp2 * g;
@@ -447,6 +498,7 @@ class Vegas extends AudioWorkletProcessor {
     q.aL = aL;
     q.aR = aR;
     q.lp = lp;
+    q.bass = bass;
     q.lp2 = lp2;
     q.zL = zL;
     q.zR = zR;
@@ -467,14 +519,23 @@ class Vegas extends AudioWorkletProcessor {
     const mask = windLow.length - 1,
       speed = clamp(c.v / 330, 0, 1.15);
     const amp = c.run * (0.57 + (0.43 * c.rpm) / 11500) * (0.76 + 0.24 * c.drive) * (1 - 0.24 * c.cut) * (1 + 0.13 * c.blip);
-    const wind = (0.19 * c.run + 1.14 * speed ** 1.25) * (nose ? 1.32 : rear ? 0.66 : 0.94);
+    const wind = (0.12 * c.run + 1.06 * speed ** 1.5) * (nose ? 1.30 : rear ? 0.58 : visor ? 0.68 : 0.91);
     const a0 = e.amp ?? amp,
       w0 = e.wind ?? wind;
     const k = 1 - Math.exp((-TAU * (visor ? 2350 : nose ? 9600 : e.car < 0 ? 2700 : 15800)) / sampleRate);
-    const grit = (0.21 + 0.78 * c.cut + 0.76 * c.blip + 0.32 * (1 - c.drive)) * c.run;
-    const surface = c.scrape < 0 ? d.noise.slide : scrape;
+    const grit = (0.18 + 1.18 * c.cut + 0.85 * c.blip + 0.34 * (1 - c.drive)) * c.run;
     const grit0 = e.grit ?? grit;
     e.grit = grit;
+    // Read the car's own exhaust back from each wall. Limit delay changes
+    // across sudden gaps in the barrier so they don't bend the engine note.
+    const scale = 2 * sampleRate / C;
+    const leftWall = (rear ? c.wallR : c.wallL) ?? 12;
+    const rightWall = (rear ? c.wallL : c.wallR) ?? 12;
+    let dl = e.delayL ?? leftWall * scale, dr = e.delayR ?? rightWall * scale;
+    const dlStep = clamp((leftWall * scale - dl) / n, -0.055, 0.055);
+    const drStep = clamp((rightWall * scale - dr) / n, -0.055, 0.055);
+    const send = visor ? 0.42 : rear ? 1.12 : nose ? 0.56 : 0.86;
+    const reflectL = send / (4.5 + dl / scale), reflectR = send / (4.5 + dr / scale);
     const trans = c.v / sampleRate;
     let phase = e.trans ?? 0;
     for (let i = 0; i < n; i++) {
@@ -489,18 +550,30 @@ class Vegas extends AudioWorkletProcessor {
       const gears = 0.028 * Math.sin(phase * 47) + 0.019 * Math.sin(phase * 98) + 0.014 * Math.sin(phase * 134);
       phase += (TAU * trans) / 20;
       if (phase > TAU) phase -= TAU;
-      const rumble = d.noise.rumble[x] * (0.04 * c.run + 0.3 * speed * speed + 0.094 * c.brake * speed);
-      const core = a * m[i] + rumble + (grit0 + (grit - grit0) * f) * exhaust[x] + speed * gears + Math.abs(c.scrape) * surface[x] * 0.46;
+      const road = (this.pos + i + c.n2) & mask;
+      const rumble = d.noise.rumble[road] * (0.04 * c.run + 0.35 * speed * speed + 0.12 * c.brake * speed +
+        0.42 * c.kerb + 0.19 * c.cut + 0.12 * c.blip);
+      const surface = c.scrape * scrape[x] * 0.64 + c.slide * d.noise.slide[road] * (nose ? 0.84 : 0.57) +
+        (0.48 * c.grain + 0.075 * c.kerb) * d.noise.rush[x];
+      const core = a * m[i] + rumble + (grit0 + (grit - grit0) * f) * exhaust[x] + speed * gears + surface;
       const stereo = w * 0.36 * (left - right);
       const mono = core + w * 0.67 * (left + right);
       const gain = (g0 + (g1 - g0) * f) * (visor ? 0.9 : 0.78);
-      e.wL += (mono + stereo - e.wL) * k;
-      e.wR += (mono - stereo - e.wR) * k;
+      const pl = this.pos + i - dl, pr = this.pos + i - dr;
+      const il = Math.floor(pl), ir = Math.floor(pr);
+      const wallL = reflectL * sample(c.exh, 0, il & MASK, (il + 1) & MASK, pl - il);
+      const wallR = reflectR * sample(c.exh, 0, ir & MASK, (ir + 1) & MASK, pr - ir);
+      dl += dlStep;
+      dr += drStep;
+      e.wL += (mono + stereo + wallL + 0.24 * wallR - e.wL) * k;
+      e.wR += (mono - stereo + wallR + 0.24 * wallL - e.wR) * k;
       L[i] += e.wL * gain;
       R[i] += e.wR * gain;
       W[i] += mono * gain * 0.056;
     }
     e.wind = wind;
+    e.delayL = dl;
+    e.delayR = dr;
     e.amp = amp;
     e.trans = phase;
   }
@@ -536,6 +609,7 @@ class Vegas extends AudioWorkletProcessor {
         e.sy = e.y;
         e.sz = e.z;
         e.ox = e.oy = e.oz = e.amp = e.wind = e.mix = e.grit = undefined;
+        e.delayL = e.delayR = undefined;
         e.sfx = e.fx;
         e.sfz = e.fz;
         e.wL = e.wR = 0;

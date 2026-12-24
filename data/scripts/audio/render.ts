@@ -38,6 +38,8 @@ const msg = raceMessage(
   SR,
   js('public/audio/motors.json'),
   ab('public/audio/motors.bin'),
+  undefined,
+  js('public/data/track.json'),
 );
 send(msg);
 const idx = race.drivers.findIndex((d: any) => d.number === +a);
