@@ -32,3 +32,14 @@ blender/**/compare_*.jpg
 research/audio/src
 research/audio/wav
 research/audio/free
+
+# Keep rendered videos, cover images, Blender exports and Git backups local.
+*.mp4
+*.mov
+*.webm
+*.m4v
+*.mkv
+/*.blend
+/*Cover.jpg
+/*.bundle
+/local-backups/
